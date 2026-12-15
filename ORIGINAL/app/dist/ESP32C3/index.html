@@ -1,0 +1,3743 @@
+<!DOCTYPE html
+        PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="utf-8">
+    <title>天问Block</title>
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/vex.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/vex-theme-wireframe.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/font-awesome.min.css">
+    <!-- 引入新建的css样式表开始  -->
+    <link rel="stylesheet" type="text/css" href="static/css/hw-head.css" />
+    <link rel="stylesheet" type="text/css" href="../blockly/layout/ai_assistant_snap.css" />
+    <!-- 扩展库覆盖层样式 -->
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/library_overlay.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/iconfont.css" />
+
+    <link rel="stylesheet" href="../../web/static/css/loadingAnimation.css">
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/monitor.css" />
+    <link rel="stylesheet" type="text/css" href="../blockly/monitor/serial_monitor.css" />
+    <link rel="stylesheet" href="../../web/jstree/themes/default/style.min.css" />
+    <div><input type="text" id="shouji" value="pc" style="display: none;" />" </div>
+    <style>
+        /* .ace-merbivore .ace_print-margin,.ace-sqlserver .ace_print-margin{
+            background: inherit;
+        } */
+        .pyFileBottomMenu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+        }
+        .pyFileBottomMenu-right {
+            display: flex;
+            gap: 8px;
+        }
+        .pyFileBottomMenu .btn {
+            font-size: 1.4rem;
+            padding: 6px 16px;
+        }
+    </style>
+    <script rel="preload" src="../../web/static/js/util.js"></script>
+    <script rel="preload" src="../../web/static/js/qwebchannel.js"></script>
+</head>
+
+<body>
+    <script>
+        //判断是否为python作业
+        /* console.log(window.location.search.substr(1)); 获取地址栏传值
+             * [getUrlParam 获取地址栏传参]
+             * @param {[String]} paramname [参数名]
+             * @return {[String]}      [参数值]
+             */
+        function getUrlParam(paramname) {
+            var reg = new RegExp("(^|&)" + paramname + "=([^&]*)(&|$)");
+            // 查询匹配 substr(1)删除? match()匹配
+            var s = window.location.search.substr(1).match(reg);
+            if (s != null) {
+                return unescape(s[2]); // unescape() 函数可对通过 escape() 编码的字符串进行解码。
+            }
+            return null;
+        }
+        // ?id=6666&name=prosper getUrlParam('id'); // s的输出为["id=6666&","","6666","&"]
+        var schoolid = getUrlParam('schoolid') ? getUrlParam('schoolid') : 0;
+        var classid = getUrlParam('classid') ? getUrlParam('classid') : 0;
+        var workid = getUrlParam('workid') ? getUrlParam('workid') : 0;
+        // console.log(schoolid+'+++'+classid+'+++'+workid);
+
+        //读取python作业
+        var ispywork = getUrlParam('ispywork') ? getUrlParam('ispywork') : 0;
+    </script>
+    <script type="application/javascript">
+        // <!-- VERSION INFORMATION -->
+        // VERSION = "0.1.3";
+    </script>
+    <script id="load-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-upload"></i> <strong>{{ title }}</strong></h2>
+        <div class="load-drag-target" id="load-drag-target">
+            <p>{{ instructions }}</p>
+        </div>
+        <div class="load-form">
+            <form id="load-form-form" style="font-size:12.74px;">
+                <input type="file" name="load-form-file-upload" /><br/>
+                <input type="submit" value="{{ submit }}" />
+            </form>
+        </div>
+        <div id="load-alt">
+            <p><a href="#" class="load-form load-toggle">{{ toggle-drop }}</a></p>
+            <p><a href="#" class="load-drag-target load-toggle">{{ toggle-file }}</a></p>
+        </div>
+    </script>
+    <script id="snippet-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-cogs"></i> <strong>{{ title }}</strong></h2>
+        <p>{{ description }}</p>
+        <p>{{ instructions }}</p>
+
+        <table class="snippet-table">
+            <tr>
+                <th>trigger</th>
+                <th>description</th>
+            </tr>
+            {{#snippets}}
+            <tr class="snippet-selection">
+                <td>{{trigger}}<span class="snippet-name">{{name}}</span></td>
+                <td>{{#describe}}{{name}}{{/describe}}</td>
+            </tr>
+            {{/snippets}}
+        </table>
+
+    </script>
+    <script id="share-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-share-alt"></i> <strong>{{ title }}</strong></h2>
+        <div id="make-link" style="font-size:12.74px;">
+            <p>{{ instructions }}</p>
+            <p><label for="passphrase" class="share-label">{{ passphrase }}</label> <input id="passphrase" type="password" /></p>
+            <p><label for="hint" class="share-label">{{ hint }}</label> <input id="hint" /></p>
+            <p><button id="button-create-link">{{ button }}</button></p>
+        </div>
+        <div id="share-link">
+            <p>{{ description }}</p>
+            <textarea id="direct-link" readonly style="width:100%; height:200px;border:0;"></textarea>
+            <p id="shortener" style="display: none;">{{ shortener }}
+                <a href="#" id="short-link"></a>
+            </p>
+        </div>
+    </script>
+    <script id="decrypt-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-unlock-alt"></i> <strong>{{ title }}</strong></h2>
+        <p>{{ instructions }}</p>
+        <p><label for="passphrase" class="share-label">{{ passphrase }}</label> <input id="passphrase" type="password" /></p>
+        <p>{{ hint }}</p>
+        <p><button id="button-decrypt-link">{{ button }}</button></p>
+    </script>
+    <script id="addnew-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-unlock-alt"></i> <strong>{{ title }}</strong></h2>
+        <p>{{ instructions }}</p>
+        <p><label for="hint" class="share-label">{{ mac }}</label> <input id="hint" /></p>
+        <p><button id="button-decrypt-link">{{ button }}</button></p>
+    </script>
+    <script id="messagebar-template" type="x-tmpl-mustache">
+        <i class="fa fa-warning"></i> <strong>{{ title }}</strong>
+        <a href="#" id="messagebar-link">{{ link }}</a> {{ instructions }}
+        <a href="#" id="messagebar-close">{{ close }}</a>
+    </script>
+    <div id="main" class="vbox">
+        <div id="messagebar" class="hbox"></div>
+        <!-- 修改的头部html 开始 -->
+        <div class="menu-box">
+            <nav class="menu-nav">
+                <div class="menu-left">
+                    <div class="logo" id='hd-logo'>
+                        <a>
+                            <img src="../blockly/static/img/logo.png" alt="">
+                        </a>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" id='fileBox' type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="../blockly/static/img/icon/fileBox.png" alt="">
+                            <span class="h800">项目</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="fileBox">
+                            <li>
+                                <div class="build-new" id="command-new" tabindex="4">
+                                    <!-- <img src="../blockly/static/img/icon/hw-icon-02.png" alt=""> -->
+                                    <span>新建项目</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div id="command-open">
+                                    <a href="#" tabindex="3">
+                                        <!-- <img src="../blockly/static/img/icon/hw-icon-10.png" alt=""> -->
+                                        <span>打开项目</span>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div id="command-save">
+                                    <a href="#" tabindex="4">
+                                        <!-- <img src="../blockly/static/img/icon/hw-icon-09.png" alt="" title="积木图形程序文件保存到本地"> -->
+                                        <span>保存项目</span>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div id="command-save-as">项目另存为</div>
+                            </li>
+                            <li>
+                                <div id="command-recent"><a href="#" tabindex="5"><span>最近编辑</span></a></div>
+                                <ul class="dropdown-menu dropdown-menu-ex" id="recent-files-list"></ul>
+                            </li>
+                            <li>
+                                <div id="command-subWork">作业中心</div>
+                            </li>
+                            <li>
+                                <div id="command-classManage">班级管理</div>
+                            </li>
+                            <li class="divider" style="border-top:1px solid #ccc;margin:4px 0;"></li>
+                            <li>
+                                <div id="command-openProject">打开工程</div>
+                            </li>
+                            <li>
+                                <div id="command-saveProject">工程保存</div>
+                            </li>
+                            <li>
+                                <div id="command-newProject">重置工程</div>
+                            </li>
+                            <li class="divider" style="border-top:1px solid #ccc;margin:4px 0;"></li>
+                            <li>
+                                <div id="openOnlineRes">项目中心</div>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div id="command-personPage" class="dropdown">
+                        <a href="javascript:;" id='accountBox' type="button" data-hover="dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="./../../web/static/img/personPage.png" style="width: 2.4rem;height:2.4rem;" alt="" >
+                            <span class="h800">个人中心</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="accountBox" style="margin-top: -1.15rem;">
+                            <li>
+                                <div id="command-logIn">登录</div>
+                            </li>
+                            <li>
+                                <div id="command-recharge">充值中心</div>
+                            </li>
+                            <li>
+                                <div id="command-logOut">退出登录</div>
+                            </li>
+                            <!-- <li>
+                                <div id="openOnlinePersonPage">我的作品</div>
+                            </li> -->
+                        </ul>
+                    </div>
+                    <div class="local-example">
+                        <div class="row">
+                            <div class="form-group form-group-x" style="margin-bottom: 0;">
+                                <input type="hidden" name="category_id" id="category_id" value="" />
+                                <div class="dropdown">
+                                    <a id="local-example" role="button" data-toggle="dropdown" class="btn btn-white" data-target="#" href="javascript:;"><span
+                                                id="select-title">范例代码&nbsp;</span>
+                                        </a>
+                                    <ul class="dropdown-menu dropdown-menu-ex multi-level" role="menu" aria-labelledby="dropdownMenu">
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="text" id="filename" value='我的第一个程序' placeholder="我的第一个程序">
+                    <div class="share share1" id="exBtn">
+                        <a href="#" title="云保存" type="button" data-toggle="modal">
+                            <img src="../blockly/static/img/icon/share.png" alt="" />
+                            <span class="h800">云保存</span>
+                        </a>
+                    </div>
+                    <div class="share1" id="command-svgCut">
+                        <a href="#" title="截图">
+                            <img src="./../../web/static/img/cutImg.png" alt="">
+                            <span class="h800">截图</span>
+                        </a>
+                    </div>
+                    <div class="share1" id="command-search">
+                        <a href="#" title="搜索">
+                            <img src="./../../web/static/img/search.png" alt="">
+                            <span class="h800">搜索</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-middle">
+                        <div id="command-blockly" title="进入可视化编辑器" tabindex="4" class="active">
+                            <a href="#" class="character">
+                                <img class="h800" src="../blockly/static/img/icon/puzzle.png" alt="">
+                                <span id="tuxingwen2">图形编程</span>
+                            </a>
+                        </div>
+                        <div id="command-blockly1" title="进入可视化编辑器" tabindex="4">
+                            <a href="#" class="figure">
+                                <img class="h800" src="../blockly/static/img/icon/hw-icon-06.png" alt="">
+                                <span id="tuxingwen">字符编程</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-right">
+                    <div>
+                        <a href="#" id="monitor_serial">
+                            <img class="h800" src="./../../web/static/img/monitor.png" alt="">
+                            <span>串口监视器</span>
+                        </a>
+                    </div>
+                    <div id="command-download" tabindex="4">
+                        <a href="#">
+                            <img class="h800" src="../blockly/static/img/icon/running.png" alt="">
+                            <span>运行</span>
+                        </a>
+                    </div>
+                    <div id="command-download5" tabindex="4" style="display: none;">
+                        <a href="#">
+                            <img class="h800" src="../blockly/static/img/icon/running.png" alt="">
+                            <span>运行中...</span>
+                        </a>
+                    </div>
+                    <div id="com-choose" tabindex="4" class="dropdown">
+                        <a href="#" id='command-connecting-a' type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="h800" src="../blockly/static/img/icon/connect.png" alt="">
+                            <span id="comStatus">未连接</span>
+                        </a>
+                        <span style="display: none;" id="scanCom">扫描端口</span>
+                        <span style="display: none;" id="nextTodo">下一步操作</span>
+                        <ul class="dropdown-menu nav-li-hovershow" aria-labelledby="command-connecting-a"></ul>
+                    </div>
+
+                    <div id="command-setting" tabindex="4" class="dropdown">
+                        <a href="#" id='command-setting-a' type="button">
+                            <img class="h800" src="../blockly/static/img/icon/setting.png" alt="">
+                            <span>设备(ESP32C3)</span>
+                        </a>
+                    </div>
+                    <div tabindex="4" class="dropdown">
+                        <a href="#" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="../blockly/static/img/icon/question.png" alt="">
+                            <span class="h800">更多</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="command-help-a">
+                            <li class="editBook" id="editBook">
+                                <a>编程手册</a>
+                            </li>
+                            <li class="editBook" id="axiom_doc">
+                                <a>原理图</a>
+                            </li>
+                            <li class="editBook" id="coreBook">
+                                <a>芯片手册</a>
+                            </li>
+                            <li class="editBook" id="dataBook">
+                                <a>数据手册</a>
+                            </li>
+                            <li id="videoLearn">
+                                <a>视频学习</a>
+                            </li>
+                            <li id='command-datum'>
+                                <a>资料</a>
+                            </li>
+                            <li id='promptBtn' style="display: none;">
+                                <a>prompt</a>
+                            </li>
+                            <li id='command-community'>
+                                <a>开发者论坛</a>
+                            </li>
+                            <li onclick='liclick(this)' id='command-buy'>
+                                <a>购买</a>
+                            </li>
+                            <li id='installDrive'>
+                                <a>安装驱动</a>
+                            </li>
+                            <li id='burningBtn'>
+                                <a>烧录固件</a>
+                            </li>
+                            <!-- <li id='importLibFiles'>
+                                <a>导入库文件</a>
+                            </li> -->
+                            <!-- <li id='burningExtLibBtn'>
+                                <a>更新文件</a>
+                            </li> -->
+                            <!-- <li>
+                                <a title="快捷键" type="button" id="openKeyBoard" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">快捷键</a>
+                            </li> -->
+                            <li id='software-setting'>
+                                <a>设置</a>
+                            </li>
+                            <li id='checkPhoneBtn'>
+                                <a>实名认证</a>
+                            </li>
+                            <li>
+                                <a title="公告" type="button" id="openNotice" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">公告</a>
+                            </li>                            
+                            <li id="call_center">
+                                <a>服务咨询</a>
+                            </li>
+                            <li>
+                                <a title="意见反馈" type="button" id="openOpition" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">意见反馈</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+        <!-- 修改的头部html 结束 -->
+
+        <div class="hbox flex1 layout-pending" id="mainContent">
+            <!-- 左侧面板：图形模式=Blockly / 代码模式=编辑器（设备端文件树为覆盖层，见下方 #pyFileBox） -->
+            <div id="panelLeft">
+                <div id="blockly"></div>
+            </div>
+            <!-- 分隔条1：控制左侧面板宽度 -->
+            <div id="splitter1" class="layout-splitter"></div>
+            <!-- 中间面板：图形模式=代码预览(只读) / 代码模式=代码编辑器 -->
+            <div id="panelCenter">
+                <div id="editor" tabindex="-1"></div>
+            </div>
+            <!-- 分隔条2：控制串口面板宽度（串口关闭时隐藏） -->
+            <div id="splitter2" class="layout-splitter collapsed"></div>
+            <!-- 右侧面板：串口监视器（默认折叠，内联公共面板 DOM） -->
+            <div id="serialMonitorPanel" class="collapsed">
+                <!-- 面板 DOM 由 ../blockly/monitor/serial_monitor_panel.html 提供（此处内联，避免 file:// 下 XHR 限制） -->
+<!-- ===== 配置区（Grid 对齐） ===== -->
+<div class="sm-config-section">
+    <div class="sm-config-title-row">
+        <span class="sm-config-title"><span class="glyphicon glyphicon-cog sm-icon-cog" aria-hidden="true"></span> 串口配置</span>
+    </div>
+    <div class="sm-config-grid">
+        <!-- 第一行 -->
+        <div class="sm-config-row">
+            <div class="sm-config-fields">
+                <div class="sm-field">
+                    <span class="sm-field-label">端口号</span>
+                    <select id="smPort">
+                        <option value="">未连接</option>
+                    </select>
+                </div>
+                <div class="sm-field">
+                    <span class="sm-field-label">波特率</span>
+                    <select id="smBaudRate">
+                        <option value="1200">1200</option>
+                        <option value="2400">2400</option>
+                        <option value="4800">4800</option>
+                        <option value="9600">9600</option>
+                        <option value="19200">19200</option>
+                        <option value="38400">38400</option>
+                        <option value="57600">57600</option>
+                        <option value="115200" selected>115200</option>
+                        <option value="230400">230400</option>
+                        <option value="460800">460800</option>
+                        <option value="921600">921600</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="sm-config-row-right" style="justify-self: end;">
+            <button id="smConnectBtn">
+                <span class="sm-connect-dot sm-dot-disconnected"></span>
+                <span id="smConnectText">打开串口</span>
+            </button>
+        </div>
+
+        <!-- 第二行 -->
+        <div class="sm-config-row sm-config-row-nowrap">
+            <div class="sm-config-fields">
+                <div class="sm-field">
+                    <span class="sm-field-label">数据位</span>
+                    <select id="smDataBits">
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8" selected>8</option>
+                    </select>
+                </div>
+                <div class="sm-field">
+                    <span class="sm-field-label">停止位</span>
+                    <select id="smStopBits">
+                        <option value="1" selected>1</option>
+                        <option value="1.5">1.5</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+                <div class="sm-field">
+                    <span class="sm-field-label">校验</span>
+                    <select id="smParity">
+                        <option value="none" selected>无</option>
+                        <option value="odd">奇</option>
+                        <option value="even">偶</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="sm-config-row-right" style="justify-self: start;">
+            <label class="sm-signal-label">
+                <input type="checkbox" id="smDTR" /> DTR
+            </label>
+            <label class="sm-signal-label">
+                <input type="checkbox" id="smRTS" /> RTS
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 接收区 ===== -->
+<div class="sm-recv-section">
+    <div class="sm-section-header">
+        <span class="sm-section-title"><span class="glyphicon glyphicon-download-alt sm-icon-download" aria-hidden="true"></span> 接收区</span>
+        <div class="sm-tabs">
+            <button class="sm-tab active" data-tab="data">数据</button>
+            <button class="sm-tab" data-tab="waveform">波形</button>
+        </div>
+        <div class="sm-section-actions">
+            <span id="smDataModeActions">
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smHexRecv" /> HEX
+                </label>
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smTimestamp" /> 时间戳
+                </label>
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smShowSent" /> 显示发送的数据
+                </label>
+            </span>
+            <span id="smWaveModeActions" style="display:none;">
+                <button class="sm-tool-btn" id="smWaveResetBtn" title="复位波形视图"><span class="glyphicon glyphicon-refresh sm-icon-refresh" aria-hidden="true"></span> 复位</button>
+            </span>
+            <button class="sm-tool-btn" id="smClearRecvBtn"><span class="glyphicon glyphicon-trash sm-icon-trash" aria-hidden="true"></span> 清空</button>
+        </div>
+    </div>
+
+    <div class="sm-output-wrap">
+        <div id="smOutput"></div>
+        <canvas id="smWaveformCanvas"></canvas>
+    </div>
+</div>
+
+<!-- ===== 文件进度 ===== -->
+<div class="file-progress-wrap" id="fileProgressWrap">
+    <div class="file-progress-row">
+        <span style="font-size:12px;color:#008CFF;font-weight:500;"><span class="glyphicon glyphicon-time sm-icon-time" aria-hidden="true"></span> 发送中</span>
+        <span id="fileNameDisplay" style="font-size:11px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">file.bin</span>
+        <div style="flex:1;"></div>
+        <button id="smStopFileBtn">停止</button>
+    </div>
+    <div class="file-progress-row">
+        <div class="file-progress-bar-bg">
+            <div class="file-progress-bar-fill" id="progressFill"></div>
+        </div>
+        <span class="file-progress-text" id="progressPercent">0%</span>
+    </div>
+</div>
+
+<!-- ===== 发送区 ===== -->
+<div class="sm-send-section">
+    <div class="sm-section-header">
+        <span class="sm-section-title"><span class="glyphicon glyphicon-upload sm-icon-upload" aria-hidden="true"></span> 发送区</span>
+        <div class="sm-tabs">
+            <button class="sm-tab sm-send-tab active" data-send-tab="single">单条</button>
+            <button class="sm-tab sm-send-tab" data-send-tab="multi">多条</button>
+        </div>
+    </div>
+
+    <!-- 单条 -->
+    <div class="sm-send-content active" id="smSendSingleView">
+        <div class="sm-single-body">
+            <textarea id="smSendInput" placeholder="输入要发送的内容… (Enter 发送)"></textarea>
+            <div class="sm-single-buttons">
+                <button class="sm-btn-primary" id="smSendBtn">发送</button>
+                <button class="sm-btn-secondary" id="smClearSendBtn">清除</button>
+            </div>
+        </div>
+        <div class="sm-single-actions">
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smHexSend" /> HEX
+            </label>
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smSendNewLine" checked /> 换行
+            </label>
+            <span class="sm-auto-send-group">
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smAutoSend" /> 定时发送
+                </label>
+                <input type="number" id="smAutoSendInterval" value="1000" /> ms
+            </span>
+            <span id="selectedFileName" style="font-size:11px;color:#666;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;margin-left:auto;">未选择</span>
+            <button class="sm-tool-btn" id="smOpenFileBtn"><span class="glyphicon glyphicon-folder-open sm-icon-folder" aria-hidden="true"></span> 打开</button>
+            <button class="sm-tool-btn" id="smSendFileBtn"><span class="glyphicon glyphicon-upload sm-icon-upload" aria-hidden="true"></span> 文件</button>
+        </div>
+    </div>
+
+    <!-- 多条 -->
+    <div class="sm-send-content" id="smSendMultiView">
+        <div class="sm-multi-grid" id="multiGrid">
+            <!-- 动态生成 -->
+        </div>
+        <div class="sm-send-options sm-send-options-bordered">
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smHexSend2" /> HEX
+            </label>
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smSendNewLine2" checked /> 换行
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 底部状态栏 ===== -->
+<div class="sm-footer">
+    <div class="sm-footer-status">
+        <span id="smStatusIcon" class="sm-status-icon sm-status-disconnected"></span>
+        <span id="smStatusText">未连接</span>
+    </div>
+    <div class="sm-footer-stats">
+        <span>RX <b id="rxCount">0</b></span>
+        <span>TX <b id="txCount">0</b></span>
+    </div>
+                </div>
+                <!-- 隐藏 file input -->
+                <input type="file" id="fileInput" style="display:none;" />
+            </div>
+            <!-- 设备端文件管理覆盖列（保留原行内写法，不受 LayoutManager 控制） -->
+            <div id="pyFileBtn">
+                <span class="pyFileBtnTitle"></span>
+                <span class="pyFileBtnIcon iconfont icondayu"></span>
+            </div>
+
+            <div id="pyFileBox">
+                <h2 class="pyFileTitle">设备文件管理</h2>
+                <div id="pyFileConnectPlaceholder" class="pyFileConnectPlaceholder">
+                    <button id="pyFileConnectBtn" class="pyFileConnectBtn">连接设备</button>
+                </div>
+                <div id="pyFileList"></div>
+                <div class="pyFileBottomMenu">
+                    <div class="pyFileBottomMenu-left"></div>
+                    <div class="pyFileBottomMenu-right">
+                        <button class="btn btn-sm" id="importPyFile">导入</button>
+                        <button class="btn btn-sm btn-primary" id="refreshPyFile">刷新</button>
+                    </div>
+                </div>
+            </div>
+            <div id="libraryBox">
+                <span>添加扩展</span>
+            </div>
+
+            <div id="ajaxbar1">
+                <p id=title>正在烧写固件，请稍候...</p>
+                <div class="loader">
+                    <div class="loading-1"></div>
+                    <div class="loading-2">Loading...</div>
+                </div>
+
+            </div>
+        </div>
+        <div class="load-target" style="display: none;"></div>
+    </div>
+
+    <!-- <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css"> -->
+   <!-- <link rel="stylesheet" href="../../web/static/css/imageAnnotation.css"> -->
+
+   <!-- <script src="../../web/static/js/fabric.min.js"></script> -->
+   <!-- <script src="../../web/static/js/annotation.js"></script> -->
+   <!-- <script src="../../web/static/js/renderer.js"></script> -->
+
+    <div><input type="file" id="load" style="display: none;" /> </div>
+    <div><input type="file" multiple="multiple" id="loadPy" style="display: none;" /> </div>
+    <div class="renameFileMod"> <input class="fileNameInput" type="text" value="" placeholder="请输入文件名">
+        <div class="renameFileBtn" id="renameFileY">确定</div>
+        <div class="renameFileBtn renameFile_no">取消</div>
+    </div>
+    <div id="initBlock_02" style="display: none;"></div>
+    <div slot="onlineResourceModule"></div>
+    <div slot="subWorksModule"></div>
+    <div slot="workPreviewModule"></div>
+    <div slot="workCorrectModule"></div>
+    <div slot="selectBoard"></div>
+    <div slot="projectSave"></div>
+    <div slot="settingModal"></div>
+    <div slot="loginModal"></div>
+    <div slot="telLogModal"></div>
+    <div slot="cutKeyList"></div>
+    <div slot="opitionModule"></div>
+    <div slot="noticeModal"></div>
+    <div slot="right_bottom_memu"></div>
+    <div slot="imageAnnotationModule"></div>
+    <div slot="checkPhoneModal"></div>
+    <div slot="aiAgentModal"></div>
+    <script>
+        if (typeof module === 'object') {
+            window.module = module;
+            module = undefined;
+        }
+    </script>
+    <script src="../../web/ace/src-noconflict/ace.js" type="application/javascript" charset="utf-8"></script>
+    <script src="../../web/ace/src-noconflict/ext-language_tools.js" type="application/javascript" charset="utf-8"></script>
+    <script src="../blockly/static/js/jquery-2.1.4.min.js" type="application/javascript"></script>
+    <script src="../../web/jstree/jstree.min.js" type="application/javascript"></script>
+
+    <script src="../blockly/static/js/forge.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/FileSaver.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/vex.combined.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/encoding.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/mustache.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/bootstrap.min.js" type="application/javascript"></script>
+    <!-- <script src="../blockly/blockly_compressed.js"></script> -->
+    <script src="../blockly/blockly_compressed_py.js"></script>
+    <script src="blockly/blocks_compressed.js"></script>
+    <script src="blockly/python_compressed.js"></script>
+
+    <script src="wulinkpython_blocks/blocks/define_colors.js"></script>
+    <script src="wulinkpython_blocks/blocks/handbit.js"></script>
+    <script src="wulinkpython_blocks/generators/handbit.js"></script>
+    <script src="wulinkpython_blocks/blocks/music.js"></script>
+    <script src="wulinkpython_blocks/generators/music.js"></script>
+    <script src="wulinkpython_blocks/blocks/wifi.js"></script>
+    <script src="wulinkpython_blocks/generators/wifi.js"></script>
+    <script src="wulinkpython_blocks/blocks/radio.js"></script>
+    <script src="wulinkpython_blocks/generators/radio.js"></script>
+    <script src="wulinkpython_blocks/blocks/oled.js"></script>
+    <script src="wulinkpython_blocks/generators/oled.js"></script>
+    <script src="wulinkpython_blocks/blocks/tuple.js"></script>
+    <script src="wulinkpython_blocks/generators/tuple.js"></script>
+    <script src="wulinkpython_blocks/blocks/set.js"></script>
+    <script src="wulinkpython_blocks/generators/set.js"></script>
+    <script src="wulinkpython_blocks/blocks/basics.js"></script>
+    <script src="wulinkpython_blocks/generators/basics.js"></script>
+    <script src="wulinkpython_blocks/blocks/list.js"></script>
+    <script src="wulinkpython_blocks/generators/list.js"></script>
+    <script src="wulinkpython_blocks/blocks/dict.js"></script>
+    <script src="wulinkpython_blocks/generators/dict.js"></script>
+    <script src="wulinkpython_blocks/blocks/global_var.js"></script>
+    <script src="wulinkpython_blocks/generators/global_var.js"></script>
+    <script src="wulinkpython_blocks/blocks/i2c.js"></script>
+    <script src="wulinkpython_blocks/generators/i2c.js"></script>
+    <script src="wulinkpython_blocks/blocks/neopixel.js"></script>
+    <script src="wulinkpython_blocks/generators/neopixel.js"></script>
+    <script src="wulinkpython_blocks/blocks/new.js"></script>
+    <script src="wulinkpython_blocks/generators/new.js"></script>
+    <script src="wulinkpython_blocks/blocks/uart.js"></script>
+    <script src="wulinkpython_blocks/generators/uart.js"></script>
+    <script src="wulinkpython_blocks/blocks/spi.js"></script>
+    <script src="wulinkpython_blocks/generators/spi.js"></script>
+    <script src="wulinkpython_blocks/blocks/ESP32C3.js"></script>
+    <script src="wulinkpython_blocks/generators/ESP32C3.js"></script>
+    <script src="ext_blocks/blocks/control.js"></script>
+    <script src="ext_blocks/generators/control.js"></script>
+    <script src="wulinkpython_blocks/blocks/bytes.js"></script>
+    <script src="wulinkpython_blocks/generators/bytes.js"></script>
+    <script src="wulinkpython_blocks/blocks/bytearray.js"></script>
+    <script src="wulinkpython_blocks/generators/bytearray.js"></script>
+
+    <script src="wulinkpython_blocks/generators/python.js"></script>
+    <script src="blockly/msg/js/zh-hans.js"></script>
+    <script src="../blockly/static/js/ResizeSensor.js"></script>
+    <script src="../blockly/static/js/ElementQueries.js"></script>
+    <script src="../../web/board-common.js" type="application/javascript"></script>
+    <script src="../blockly/monitor/serial_monitor.js" type="application/javascript"></script>
+    <script src="../blockly/layout/layout_manager_pyboard.js" type="application/javascript"></script>
+    <script src="python-main.js" type="application/javascript"></script>
+
+    <script src="../../../ext_blocks/innerLib/ESP32C3/myblock.js" type="application/javascript"></script>
+    <script src="../../../ext_blocks/innerLib/ESP32C3/company_block.js" type="application/javascript"></script>
+
+    <script src="../../web/static/js/jquery.ba-resize.min.js"></script>
+    <script src="../../web/static/js/fabric.min.js"></script>
+    <script src="../../web/static/js/saveSvgAsPng.js" type="application/javascript" async></script>
+    <script>
+        vex.defaultOptions.className = 'vex-theme-wireframe';
+    </script>
+    <script>moduleLoad("../blockly/templates/PublicModule.html");</script>
+    <script src="../blockly/layout/ai_assistant_snap.js"></script>
+    <script>
+        // Call the web_editor function to start the editor running.
+        web_editor({
+            'translate': {
+                'code_snippets': {
+                    'title': '代码片段',
+                    'description': "代码片段是在自己的程序中重用的一小段代码。是微小的python程序中最为常用的小段代码。",
+                    'instructions': "选择下面的代码片段，或者输入代码片段的触发器，然后点击TAB键。",
+                    'trigger_heading': '名称',
+                    'description_heading': '描述',
+                    'docs': '创建注释来描述代码',
+                    'wh': '需要创建循环代码',
+                    'with': '使用想要使用的对象来执行一些操作。',
+                    'cl': '创建一个新类，可以定义新对象以及其属性。',
+                    'def': '定义一个函数，可设置需要的参数，并可选地添加一个描述。',
+                    'if': '判定某些条件是真的，那就执行代码。',
+                    'ei': '判定其他条件是真的，那就执行代码。',
+                    'el': '如果是其他的情况，那就执行这里的代码。',
+                    'for': '遍历所有的内容，当然可以对相应的内容做些操作。',
+                    'try': '尝试执行代码，并捕获代码发生的异常或错误。'
+                },
+                'share': {
+                    'title': '分享代码',
+                    'instructions': '使用密码和可选提示(帮助您记住密码)，以安全地创建一个链接，以便与他人共享代码。',
+                    'passphrase': '密码: ',
+                    'hint': '密码提示: ',
+                    'button': '创建链接',
+                    'description': '这个URL指向您的代码:',
+                    'shortener': '这是您的短链接:'
+                },
+                'decrypt': {
+                    'title': '解密源代码',
+                    'instructions': '输入密码来解密源代码。',
+                    'passphrase': '密码: ',
+                    'button': '解密'
+                },
+                'addnew': {
+                    'title': '添加新设备',
+                    'instructions': '序列号在产品标签上格式如：60-01-94-5B-1C-C8',
+                    'mac': '序列号: ',
+                    'button': '添加'
+                },
+                'alerts': {
+                    'download': '建议使用使用Firefox或Chrome，Safari中将被下载为一个未命名的文件。请将其重命名为以.hex结尾的文件',
+                    'save': '建议使用使用Firefox或Chrome，Safari中将被下载为一个未命名的文件。请将其重命名为以.py结尾的文件',
+                    'length': '代码长度过长，已超过内存限制',
+                    'snippets': '当启用了"可视化编辑"时，"代码片段"就会被禁用'
+                },
+                'confirms': {
+                    'quit': "有未保存的代码，确定要退出？",
+                    'blocks': "有未保存的代码，使用“可视化编辑”会改变代码，可能会造成代码丢失。你想继续吗？"
+                },
+                'code': {
+                    'start': "# 在这里添加Python代码\n" +
+                        "from microbit import *\n\n\n" +
+                        "while True:\n" +
+                        "    display.scroll('Hello, haohaodada!')\n" +
+                        "    display.show(Image.HEART)\n" +
+                        "    sleep(2000)\n\n" +
+                        "Image.HEART"
+                },
+                'drop': {
+                    'python': '从Python文件中提取',
+                    'hex': '从hex文件中提取'
+                },
+                'messagebar': {
+                    'title': '这个编辑器已经过时',
+                    'link': '点击这里',
+
+                    'instructions': '打开最新版本',
+                    'close': '关闭'
+                },
+                'load': {
+                    'title': '加载脚本或hex文件',
+                    'instructions': '拖拽并打开hex文件或py文件',
+                    'submit': '加载',
+                    'toggle-drop': '或拖拽一个文件',
+                    'toggle-file': '或选择一个文件'
+                }
+            },
+            'flags': {
+                'blocks': true,
+                'snippets': true,
+                'share': true
+            },
+        });
+    </script>
+    <xml id="blockly-toolbox" style="display: none">
+        <category ename="GPIO" name="GPIO" colour="32">
+            <block type="gpio_funmode_setup">
+                <value name="allPin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+            </block>
+            <!-- <block type="wulinkpython_set_pin_mode_out">
+                <value name="allPin">
+                    <shadow type="read_analog_pin"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_set_pin_mode_in">
+                <value name="allPin">
+                    <shadow type="read_analog_pin"></shadow>
+                </value>
+            </block> -->
+            <block type="wulinkpython_set_digital">
+                <value name="allPin">
+                    <shadow type="set_digital"></shadow>
+                </value>
+                <value name="num">
+                    <shadow type="wulinkpython_high_low"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_read_digital">
+                <value name="allPin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_toggle">
+                <value name="allPin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_Interrupt_pin_init">
+                <value name="Interrupt_pin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_Interrupt_pin">
+                <value name="Interrupt_pin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+            </block>
+            <!-- 测量引脚上的脉冲持续时间 -->
+            <block type="time_pulse_us">
+                <value name="allPin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+                <value name="TIMEOUT_US">
+                    <shadow type="math_number">
+                        <field name="NUM">1000000</field>
+                    </shadow>
+                </value>
+            </block>
+        </category>
+        <category ename="ADC" name="ADC" colour="#7F4100">
+            <block type="wulinkpython_set_pin_mode_adc">
+                <value name="allPin">
+                    <shadow type="read_analog_pin"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_read_analog">
+                <value name="allPin">
+                    <shadow type="read_analog_pin"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_read_voltage">
+                <value name="allPin">
+                    <shadow type="read_analog_pin"></shadow>
+                </value>
+            </block>
+        </category>
+        <category name="串口" colour="65">
+            <block type="text_print">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_print_inline">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_init">
+                <value name="tx">
+                    <shadow type="uart_tx_pin"></shadow>
+                </value>
+                <value name="rx">
+                    <shadow type="uart_rx_pin">
+                        <field name="uart_rx_pin">1</field>
+                    </shadow>
+                </value>
+                <value name="baudrate">
+                    <shadow type="wulinkpython_baudrate">
+                        <field name="baudrate">115200</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="uart_init">
+                <value name="baudrate">
+                    <shadow type="wulinkpython_baudrate"> </shadow>
+                </value>
+                <value name="tx">
+                    <shadow type="uart_tx_pin"></shadow>
+                </value>
+                <value name="rx">
+                    <shadow type="uart_rx_pin">
+                        <field name="uart_rx_pin">1</field>
+                    </shadow>
+                </value>
+                <value name="baudrate">
+                    <shadow type="wulinkpython_baudrate">
+                        <field name="baudrate">115200</field>
+                    </shadow>
+                </value>
+                <field name="bits">8</field>
+                <field name="stop">1</field>
+                <value name="timeout">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="wulinkpython_uart_write_str">
+                <value name="data">
+                    <shadow type="text">
+                        <field name="TEXT">abcdefg</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_get_write_str">
+                <value name="data">
+                    <shadow type="text">
+                        <field name="TEXT">abcdefg</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_write_byte">
+                <value name="write_one_byte">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_get_write_byte">
+                <value name="write_one_byte">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_write_bytes">
+                <value name="write_byte_arrays">
+                    <shadow type="text_list">
+                        <field name="TEXT">0x00, 0x10, 0xff</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_get_write_bytes">
+                <value name="write_byte_arrays">
+                    <shadow type="text_list">
+                        <field name="TEXT">0x00, 0x10, 0xff</field>
+                    </shadow>
+                </value>
+            </block> -->
+            <block type="wulinkpython_uart_write">
+                <value name="data">
+                    <shadow type="text_extend">
+                        <field name="TEXT">abcdefg</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_get_write">
+                <value name="data">
+                    <shadow type="text_extend">
+                        <field name="TEXT">abcdefg</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_write">
+                <value name="data">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <shadow type="text_list">
+                                <field name="TEXT">100</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_get_write">
+                <value name="data">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <shadow type="text_list">
+                                <field name="TEXT">100</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_write">
+                <value name="data">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <shadow type="text_list">
+                                <field name="TEXT">0x00, 0x10, 0xff</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_get_write">
+                <value name="data">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <shadow type="text_list">
+                                <field name="TEXT">0x00, 0x10, 0xff</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_has_data"> </block>
+            <block type="wulinkpython_uart_readline"> </block>
+            <block type="wulinkpython_uart_read"></block>
+            <block type="wulinkpython_uart_read_length">
+                <value name="read_length">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_uart_deinit"></block>
+            <!-- <block type="wulinkpython_uart_input"></block> -->
+        </category>
+        <category ename="Timer" name="定时器" colour="#500078">
+            <block type="wulinkpython_Timer">
+                <value name="Num">
+                    <shadow type="wulinkpython_timer_option"></shadow>
+                </value>
+                <value name="period">
+                    <shadow type="math_number">
+                        <field name="NUM">2000</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_Timer_callback">
+                <value name="Num">
+                    <shadow type="wulinkpython_timer_option"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_Timer_deinit">
+                <value name="Timer_num">
+                    <shadow type="wulinkpython_timer_option"></shadow>
+                </value>
+            </block>
+            <!-- <block type="wulinkpython_Timer_value">
+                <value name="Timer_num">
+                    <shadow type="wulinkpython_timer_option"></shadow>
+                </value>
+            </block> -->
+            <!-- <block type="wulinkpython_custom_event">
+                <value name="index">
+                    <shadow type="wulinkpython_event_option"></shadow>
+                </value>
+                <value name="condition">
+                    <block type="logic_compare">
+                        <field name="OP">GT</field>
+                        <value name="B">
+                            <block type="math_number">
+                                <field name="NUM">0</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block> -->
+        </category>
+        <category ename="PWM" name="PWM" colour="#00557F">
+            <block type="wulinkpython_set_pin_mode_pwm">
+                <value name="hz">
+                    <shadow type="math_number">
+                        <field name="NUM">1000</field>
+                    </shadow>
+                </value>
+                <value name="allPin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+                <value name="num">
+                    <shadow type="math_number">
+                        <field name="NUM">1023</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_set_analog">
+                <value name="allPin">
+                    <shadow type="set_analog"></shadow>
+                </value>
+                <value name="num">
+                    <shadow type="math_number">
+                        <field name="NUM">1023</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_set_freq">
+                <value name="allPin">
+                    <shadow type="set_analog"></shadow>
+                </value>
+                <value name="num">
+                    <shadow type="math_number">
+                        <field name="NUM">1000</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_set_pwm">
+                <value name="hz">
+                    <shadow type="math_number">
+                        <field name="NUM">1000</field>
+                    </shadow>
+                </value>
+                <value name="allPin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+                <value name="num">
+                    <shadow type="math_number">
+                        <field name="NUM">1023</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_pwm_deinit">
+                <value name="allPin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+            </block>
+        </category>
+        <category name="板载OLED" colour="#FFC003">
+            <!-- <block type="oled_init">
+                <value name="width">
+                    <shadow type="math_number">
+                        <field name="NUM">128</field>
+                    </shadow>
+                </value>
+                <value name="height">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="sda">
+                    <shadow type="all_pin">
+                        <field name="all_pin">5</field>
+                    </shadow>
+                </value>
+                <value name="scl">
+                    <shadow type="all_pin">
+                        <field name="all_pin">6</field>
+                    </shadow>
+                </value>
+                <value name="address">
+                    <shadow type="math_number">
+                        <field name="NUM">0x3C</field>
+                    </shadow>
+                </value>
+            </block> -->
+            <block type="oled_rotation">
+                <field name="rotation">1</field>
+            </block>
+            <block type="wulinkpython_display_fill"></block>
+            <block type="wulinkpython_display_Show"></block>
+            <block type="wulinkpython_display_DispChar_5lines">
+                <value name="DispChar_5lines">
+                    <shadow type="wulinkpython_4_lines"></shadow>
+                </value>
+                <value name="message">
+                    <shadow type="text">
+                        <field name="TEXT">Hello, world!</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_clear_dispchar_5lines">
+                <value name="DispChar_5lines">
+                    <shadow type="wulinkpython_4_lines"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_DispChar">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="message">
+                    <shadow type="text">
+                        <field name="TEXT">Hello, world!</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_pixel">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="display_pixel">
+                    <shadow type="wulinkpython_oled_pixel_option"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_ProgressBar">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">30</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">30</field>
+                    </shadow>
+                </value>
+                <value name="width">
+                    <shadow type="math_number">
+                        <field name="NUM">70</field>
+                    </shadow>
+                </value>
+                <value name="height">
+                    <shadow type="math_number">
+                        <field name="NUM">8</field>
+                    </shadow>
+                </value>
+                <value name="progress">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_stripBar">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="width">
+                    <shadow type="math_number">
+                        <field name="NUM">6</field>
+                    </shadow>
+                </value>
+                <value name="height">
+                    <shadow type="math_number">
+                        <field name="NUM">30</field>
+                    </shadow>
+                </value>
+                <value name="progress">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_hvline">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="length">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_line">
+                <value name="x1">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y1">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="x2">
+                    <shadow type="math_number">
+                        <field name="NUM">50</field>
+                    </shadow>
+                </value>
+                <value name="y2">
+                    <shadow type="math_number">
+                        <field name="NUM">50</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_shape_rect">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="w">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="h">
+                    <shadow type="math_number">
+                        <field name="NUM">15</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_RoundRect">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">40</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="w">
+                    <shadow type="math_number">
+                        <field name="NUM">50</field>
+                    </shadow>
+                </value>
+                <value name="h">
+                    <shadow type="math_number">
+                        <field name="NUM">30</field>
+                    </shadow>
+                </value>
+                <value name="r">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_shape_circle">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">32</field>
+                    </shadow>
+                </value>
+                <value name="radius">
+                    <shadow type="math_number">
+                        <field name="NUM">15</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_shape_triangle">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">60</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="x2">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="y2">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+                <value name="x3">
+                    <shadow type="math_number">
+                        <field name="NUM">40</field>
+                    </shadow>
+                </value>
+                <value name="y3">
+                    <shadow type="math_number">
+                        <field name="NUM">40</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_Bitmap">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="w">
+                    <shadow type="math_number">
+                        <field name="NUM">128</field>
+                    </shadow>
+                </value>
+                <value name="h">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="Bitmap">
+                    <shadow type="text_list">
+                        <field name="TEXT">0, 0, 0</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_get_pbm_data">
+                <value name="file_path">
+                    <shadow type="wulinkpython_pbm_image"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_get_pbm_data_custom">
+                <value name="file_path">
+                    <shadow type="text">
+                        <field name="TEXT">face/1.pbm</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_pbm_data">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">32</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="pbm_data">
+                    <block type="wulinkpython_get_pbm_data">
+                        <value name="file_path">
+                            <shadow type="wulinkpython_pbm_image"></shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_bitmap_from_file">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">32</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="w">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="h">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="pbm_data">
+                    <block type="wulinkpython_get_pbm_data">
+                        <value name="file_path">
+                            <shadow type="text">
+                                <field name="TEXT">face/1.pbm</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_display_font">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="message">
+                    <shadow type="text">
+                        <field name="TEXT">12:34</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_display_custom_font">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="message">
+                    <shadow type="text">
+                        <field name="TEXT">12:34</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_qr_code">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="str">
+                    <shadow type="text">
+                        <field name="TEXT">http://www.twen51.com</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_def_clock">
+                <value name="x">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="y">
+                    <shadow type="math_number">
+                        <field name="NUM">32</field>
+                    </shadow>
+                </value>
+                <value name="radius">
+                    <shadow type="math_number">
+                        <field name="NUM">30</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_settime_clock"></block>
+            <block type="wulinkpython_draw_clear_clock"></block>
+        </category>
+        <category name="Wi-Fi" colour="#13B013">
+            <block type="wulinkpython_init_wifi">
+                <value name="ssid">
+                    <shadow type="text">
+                        <field name="TEXT">请更换为你当前无线网名称，不支持中文和5G无线网，支持热点</field>
+                    </shadow>
+                </value>
+                <value name="password">
+                    <shadow type="text">
+                        <field name="TEXT">请更换为你当前无线网密码</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_dis_WiFi"></block>
+            <block type="wulinkpython_wifi_isconnected"></block>
+            <block type="wulinkpython_wifi_all_config"></block>
+            <block type="wulinkpython_WiFi_config"></block>
+            <block type="wulinkpython_enable_APWiFi">
+                <value name="essid">
+                    <shadow type="text">
+                        <field name="TEXT">twen51</field>
+                    </shadow>
+                </value>
+                <value name="password">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+                <value name="channel">
+                    <shadow type="wulinkpython_wifi_channel">
+                        <field name="channel">11</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wifi_ap_ifconfig">
+                <value name="IP">
+                    <shadow type="text">
+                        <field name="TEXT">192.168.0.1</field>
+                    </shadow>
+                </value>
+                <value name="SUBNET">
+                    <shadow type="text">
+                        <field name="TEXT">255.255.255.0</field>
+                    </shadow>
+                </value>
+                <value name="GATEWAY">
+                    <shadow type="text">
+                        <field name="TEXT">192.168.0.1</field>
+                    </shadow>
+                </value>
+                <value name="DNS">
+                    <shadow type="text">
+                        <field name="TEXT">8.8.8.8</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_wifi_ap_all_config"></block>
+            <block type="wulinkpython_WiFi_AP_config"></block>
+            <block type="wulinkpython_disable_APWiFi"></block>
+            <!-- <block type="wulinkpython_ntptime_settime"></block> -->
+            <block type="wulinkpython_mac_address"></block>
+        </category>
+        <category ename="Custom" name="自定义代码" colour="#333333">
+            <block type="c51_set_any">
+                <field name="NAME"></field>
+                <value name="value">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="c51_get_any">
+                <field name="NAME"></field>
+            </block>
+            <!-- <block type="block_with_define"></block> -->
+            <block type="block_with_textarea"></block>
+        </category>
+        <category ename="Control" name="控制" colour="120">
+            <block type="wulinkpython_sleep_ms">
+                <value name="duration">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="controls_repeat_forever"></block>
+            <block type="controls_repeat_ext">
+                <value name="TIMES">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="controls_whileUntil"></block>
+            <block type="controls_for">
+                <value name="FROM">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="TO">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+                <value name="BY">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="controls_forEach"></block>
+            <block type="controls_flow_statements"></block>
+            <block type="start_thread_with_arguments">
+                <field name="THREAD_NAME">thread_1</field>
+                <value name="ARGUMENTS">
+                    <block type="tuple_create_with_items_insert" inline="true">
+                        <mutation items="0"></mutation>
+                    </block>
+                </value>
+            </block>
+            <block type="thread_create_lock">
+                <value name="LOCK">
+                    <block type="variables_get">
+                        <field name="VAR">lock</field>
+                    </block>
+                </value>
+            </block>
+            <block type="thread_acquire_release_lock">
+                <value name="LOCK">
+                    <block type="variables_get">
+                        <field name="VAR">lock</field>
+                    </block>
+                </value>
+            </block>
+            <block type="procedures_defnoreturn">
+                <field name="NAME">thread_1</field>
+                <statement name="STACK">
+                    <block type="controls_repeat_forever">
+                        <statement name="DO">
+                            <block type="text_print">
+                                <value name="TEXT">
+                                    <shadow type="text">
+                                        <field name="TEXT">thread_1 is running!</field>
+                                    </shadow>
+                                </value>
+                                <next>
+                                    <block type="wulinkpython_sleep_ms">
+                                        <field name="ms_us">s</field>
+                                        <value name="duration">
+                                            <shadow type="math_number">
+                                                <field name="NUM">1</field>
+                                            </shadow>
+                                        </value>
+                                    </block>
+                                </next>
+                            </block>
+                        </statement>
+                    </block>
+                </statement>
+            </block>
+            <block type="wulinkpython_time_ticks"></block>
+            <block type="wulinkpython_time_difference">
+                <value name="time1">
+                    <block type="wulinkpython_time_ticks">
+                        <field name="time_ticks">ticks_ms</field>
+                    </block>
+                </value>
+                <value name="time2">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_machine_reset"></block>
+            <!-- 运行垃圾回收 -->
+            <block type="run_garbage_collection"></block>
+            <!-- 获取已使用的内存容量 -->
+            <block type="get_used_memory"></block>
+            <!-- 获取未使用的内存容量 -->
+            <block type="get_free_memory"></block>
+            <!-- 字节串转16进制字符 -->
+            <block type="bytes_to_hex">
+                <value name="BYTES">
+                    <block type="get_device_id"></block>
+                </value>
+            </block>
+            <block type="os_dupterm">
+                <value name="STREAM_OBJECT">
+                    <shadow type="logic_null"></shadow>
+                    <block type="variables_get">
+                        <field name="VAR">stream_object</field>
+                    </block>
+                </value>
+            </block>
+        </category>
+        <category ename="Logic" name="逻辑" colour="#D435D4">
+            <block type="controls_if"></block>
+            <block type="controls_if">
+                <mutation else="1"></mutation>
+            </block>
+            <!-- <block type="try_except">
+                <mutation elseif="1"></mutation>
+            </block> -->
+            <block type="logic_compare">
+                <value name="B">
+                    <block type="math_number">
+                        <field name="NUM">0</field>
+                    </block>
+                </value>
+            </block>
+            <block type="logic_operation"></block>
+            <block type="logic_negate"></block>
+            <block type="logic_boolean"></block>
+            <block type="logic_null"></block>
+            <block type="logic_ternary"></block>
+            <block type="wulinkpython_return"></block>
+            <block type="wulinkpython_try_except"></block>
+            <block type="wulinkpython_try_except_finally"></block>
+            <block type="python_try_except">
+                <value name="EXCEPT">
+                    <block type="sys_print_exception">
+                        <value name="EXCEPTION">
+                            <block type="variables_get">
+                                <field name="VAR">e</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="python_try_except_finally">
+                <value name="EXCEPT">
+                    <block type="sys_print_exception">
+                        <value name="EXCEPTION">
+                            <block type="variables_get">
+                                <field name="VAR">e</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="raise_exception">
+                <field name="EXCEPTION_TYPE">Exception</field>
+                <value name="ERROR_MESSAGE">
+                    <shadow type="text">
+                        <field name="TEXT">An error occurred</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_type"></block>
+            <block type="wulinkpython_type_is"></block>
+            <block type="wulinkpython_eval"></block>
+        </category>
+        <category ename="Math" name="数学" colour="#039A9A">
+            <block type="math_number" gap="32"></block>
+            <block type="math_arithmetic">
+                <value name="A">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="B">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_single">
+                <value name="NUM">
+                    <shadow type="math_number">
+                        <field name="NUM">9</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_trig">
+                <value name="NUM">
+                    <shadow type="math_angle">
+                        <field name="angle">45</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="math_trig">
+                <value name="NUM">
+                    <shadow type="math_number">
+                        <field name="NUM">45</field>
+                    </shadow>
+                </value>
+            </block> -->
+            <block type="math_constant"></block>
+            <block type="math_number_property">
+                <value name="NUMBER_TO_CHECK">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_round">
+                <value name="NUM">
+                    <shadow type="math_number">
+                        <field name="NUM">3.1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_keep_decimal">
+                <value name="NUM">
+                    <shadow type="math_number">
+                        <field name="NUM">3.1415926</field>
+                    </shadow>
+                </value>
+                <value name="PLACE">
+                    <shadow type="math_number">
+                        <field name="NUM">2</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_on_list"></block>
+            <block type="math_modulo">
+                <value name="DIVIDEND">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="DIVISOR">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_division_consult">
+                <value name="DIVIDEND">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="DIVISOR">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_constrain">
+                <value name="VALUE">
+                    <shadow type="math_number">
+                        <field name="NUM">50</field>
+                    </shadow>
+                </value>
+                <value name="LOW">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="HIGH">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="labplus_mapping">
+                <value name="inputNum">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+                <value name="bMin">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="bMax">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+                <value name="cMin">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="cMax">
+                    <shadow type="math_number">
+                        <field name="NUM">200</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_random_int">
+                <value name="FROM">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="TO">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_random_randrange">
+                <value name="start">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="stop">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+                <value name="step">
+                    <shadow type="math_number">
+                        <field name="NUM">2</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_random_float"></block>
+            <block type="math_convert"></block>
+            <block type="math_number_bits_ops">
+                <value name="A">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="B">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="bit_inversion">
+                <value name="data">
+                    <shadow type="math_number">
+                        <field name="NUM">60</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_ten_convert_to">
+                <value name="int_num">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_convert_to_ten">
+                <value name="convert_str">
+                    <shadow type="text">
+                        <field name="TEXT">11</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_ten_converted_to_bytes">
+                <value name="convert_num">
+                    <shadow type="math_number">
+                        <field name="NUM">11</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_int_to_chr">
+                <value name="convert_num">
+                    <shadow type="math_number">
+                        <field name="NUM">97</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_chr_to_int">
+                <value name="convert_chr">
+                    <shadow type="text">
+                        <field name="TEXT">a</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_str_to_hex">
+                <value name="convert_chr">
+                    <shadow type="text">
+                        <field name="TEXT">abcdfg</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_hex_to_bin_str">
+                <value name="convert_chr">
+                    <shadow type="text">
+                        <field name="TEXT">313233</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_data_to_base64">
+                <value name="data">
+                    <shadow type="text">
+                        <field name="TEXT">Python</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_base64_to_data">
+                <value name="data">
+                    <shadow type="text">
+                        <field name="TEXT">UHl0aG9u</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="wulinkpython_init_chart">
+                <mutation items="1"></mutation>
+                <value name="ADD0">
+                    <block type="text">
+                        <field name="TEXT">line1</field>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_print_to_chart">
+                <mutation items="1"></mutation>
+                <value name="ADD0">
+                    <block type="math_random_float"></block>
+                </value>
+            </block> -->
+        </category>
+        <category ename="Text" name="文本" colour="#257DB1">
+            <block type="text"></block>
+            <block type="text_extend"></block>
+            <block type="text_join">
+                <mutation items="1"></mutation>
+            </block>
+            <block type="text_join"></block>
+            <block type="text_format">
+                <value name="FORMAT">
+                    <shadow type="text">
+                        <field name="TEXT">Value: %.2f</field>
+                    </shadow>
+                </value>
+                <value name="CONTENT">
+                    <block type="tuple_create_with_items_insert">
+                        <mutation items="1"></mutation>
+                        <value name="ADD0">
+                            <block type="math_number">
+                                <field name="NUM">3.1415926</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="text_format2">
+                <value name="FORMAT">
+                    <shadow type="text">
+                        <field name="TEXT">Value: {:.3}</field>
+                    </shadow>
+                </value>
+                <value name="CONTENT">
+                    <block type="tuple_create_with_items_insert">
+                        <mutation items="1"></mutation>
+                        <value name="ADD0">
+                            <block type="math_number">
+                                <field name="NUM">3.1415926</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="text_append_text">
+                <value name="text_abc">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+                <value name="append_text">
+                    <shadow type="text">
+                        <field name="TEXT">def</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_is_number">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_length">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_isEmpty">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_indexOf">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+                <value name="FIND">
+                    <shadow type="text">
+                        <field name="TEXT">b</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_get_index">
+                <value name="STRING">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+                <value name="INDEX">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="text_charAt">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block> -->
+            <block type="text_replace">
+                <value name="STRING">
+                    <shadow type="text">
+                        <field name="TEXT">Hello {duty_cycle}!</field>
+                    </shadow>
+                </value>
+                <value name="PLACEHOLDER">
+                    <shadow type="text">
+                        <field name="TEXT">{duty_cycle}</field>
+                    </shadow>
+                </value>
+                <value name="REPLACEMENT">
+                    <shadow type="text">
+                        <field name="TEXT">50</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_split">
+                <value name="STRING">
+                    <shadow type="text">
+                        <field name="TEXT">Hello, World!</field>
+                    </shadow>
+                </value>
+                <value name="DELIMITER">
+                    <shadow type="text">
+                        <field name="TEXT">,</field>
+                    </shadow>
+                </value>
+                <value name="MAX_splits">
+                    <shadow type="math_number">
+                        <field name="NUM"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_get_slice">
+                <value name="STRING">
+                    <shadow type="text">
+                        <field name="TEXT">abcdef</field>
+                    </shadow>
+                </value>
+                <value name="START_INDEX">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+                <value name="END_INDEX">
+                    <shadow type="math_number">
+                        <field name="NUM">5</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="text_getSubstring">
+                <value name="STRING">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block> -->
+            <block type="text_changeCase">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_trim">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_bytes_decode">
+                <value name="bytes_decode"></value>
+            </block>
+            <block type="wulinkpython_ujson_dumps">
+                <value name="data">
+                    <shadow type="text_dict">
+                        <field name="TEXT">"Age":8</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_ujson_loads">
+                <value name="data">
+                    <shadow type="text">
+                        <field name="TEXT">{"Age":8}</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="wulinkpython_custom_code"></block> -->
+        </category>
+        <category ename="Variables" name="变量" colour="330" custom="VARIABLE"></category>
+        <category ename="Advanced" name="高级" colour="#EF5D5D">
+            <category ename="Functions" name="函数" colour="290" custom="PROCEDURE"></category>
+            <category ename="Lists" name="列表" colour="#035703">
+                <block type="variables_set">
+                    <field name="VAR">my_list</field>
+                    <value name="VALUE">
+                        <block type="lists_create_with">
+                            <mutation items="0"></mutation>
+                        </block>
+                    </value>
+                </block>
+                <block type="variables_set">
+                    <field name="VAR">my_list</field>
+                    <value name="VALUE">
+                        <block type="lists_create_with"></block>
+                    </value>
+                </block>
+                <block type="variables_set">
+                    <field name="VAR">my_list</field>
+                    <value name="VALUE">
+                        <block type="text_list">
+                            <field name="TEXT">0, 0, 0</field>
+                        </block>
+                    </value>
+                </block>
+                <!-- <block type="file_to_list">
+                    <value name="file_path">
+                        <shadow type="text">
+                            <field name="TEXT">1.txt</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <!-- <block type="wulinkpython_return_list">
+                    <value name="list_name">
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="list_items">
+                        <shadow type="text_list">
+                            <field name="TEXT">0, 0, 0</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <block type="list_order_item">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="list_order_item">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="lists_append">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="list_item_exist">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="list_item">
+                        <shadow type="text">
+                            <field name="TEXT">Python</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="lists_extend">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="extend_list">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="lists_clear">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="lists_repeat">
+                    <value name="ITEM">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="NUM">
+                        <shadow type="math_number">
+                            <field name="NUM">5</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="lists_length">
+                    <value name="VALUE">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="lists_isEmpty">
+                    <value name="VALUE">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="list_first_index">
+                    <value name="elem">
+                        <shadow type="text">
+                            <field name="TEXT">Python</field>
+                        </shadow>
+                    </value>
+                    <value name="my_list">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="set_list_order_item">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="list_order_item">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                    <value name="set_value">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="insert_list_order_item">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="list_order_item">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                    <value name="set_value">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="parts_of_list">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                    <value name="start_item">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                    <value name="end_item">
+                        <shadow type="math_number">
+                            <field name="NUM">2</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="lists_getIndex">
+                    <mutation statement="true" at="true"></mutation>
+                    <field name="MODE">REMOVE</field>
+                    <field name="WHERE">FROM_START</field>
+                    <value name="VALUE">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="lists_getIndex">
+                    <mutation statement="false" at="true"></mutation>
+                    <field name="MODE">GET_REMOVE</field>
+                    <field name="WHERE">FROM_START</field>
+                    <value name="VALUE">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_list</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="lists_split">
+                    <value name="DELIM">
+                        <shadow type="text">
+                            <field name="TEXT">,</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="lists_sort"></block>
+            </category>
+            <category ename="Bytes" name="字节串" colour="160">
+                <block type="variables_set">
+                    <field name="VAR">my_bytes</field>
+                    <value name="VALUE">
+                        <block type="bytes_create_empty"></block>
+                    </value>
+                </block>
+                <block type="variables_set">
+                    <field name="VAR">my_bytes</field>
+                    <value name="VALUE">
+                        <block type="bytes_create_length">
+                            <value name="LENGTH">
+                                <shadow type="math_number">
+                                    <field name="NUM">10</field>
+                                </shadow>
+                            </value>
+                        </block>
+                    </value>
+                </block>
+                <block type="create_bytes_with_encoding">
+                    <value name="STRING">
+                        <shadow type="text">
+                            <field name="TEXT">Hello</field>
+                        </shadow>
+                    </value>
+                    <value name="ENCODING">
+                        <shadow type="encoding_type_menu"></shadow>
+                    </value>
+                </block>
+                <block type="create_bytes_literal">
+                    <value name="BYTES_LITERAL">
+                        <shadow type="text">
+                            <field name="TEXT">\x01</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="create_bytes">
+                    <value name="ARRAY">
+                        <shadow type="text_list">
+                            <field name="TEXT">0, 0, 0</field>
+                            <shadow>
+                    </value>
+                </block>
+                <block type="create_bytes">
+                    <value name="ARRAY">
+                        <shadow type="text_tuple">
+                            <field name="TEXT">0, 0, 0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="text_to_byte"></block>
+                <!-- <block type="text_to_byte">
+                    <value name="TEXT">
+                        <shadow type="text">
+                            <field name="TEXT">Hello</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="text_to_byte">
+                    <value name="TEXT">
+                        <shadow type="text_list">
+                            <field name="TEXT">0, 0, 0</field>
+                        <shadow>
+                    </value>
+                </block>
+                <block type="text_to_byte">
+                    <value name="TEXT">
+                        <shadow type="text_tuple">
+                            <field name="TEXT">0, 0, 0</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <!-- <block type="create_bytes_fromhex">
+                    <value name="HEX_STRING">
+                        <shadow type="text">
+                            <field name="TEXT">48656c6c6f</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <!-- <block type="encode_decode_menu">
+                    <value name="STRING">
+                        <shadow type="text">
+                            <field name="TEXT">Hello</field>
+                        </shadow>
+                    </value>
+                    <value name="ENCODING">
+                        <shadow type="encoding_type_menu"></shadow>
+                    </value>
+                </block> -->
+                <block type="encode_string">
+                    <value name="STRING">
+                        <shadow type="text">
+                            <field name="TEXT">Hello</field>
+                        </shadow>
+                    </value>
+                    <value name="ENCODING">
+                        <shadow type="encoding_type_menu"></shadow>
+                    </value>
+                </block>
+                <block type="decode_bytes">
+                    <value name="BYTES">
+                        <shadow type="create_bytes">
+                            <value name="ARRAY">
+                                <shadow type="text_list">
+                                    <field name="TEXT">0, 0, 0</field>
+                                    <shadow>
+                            </value>
+                            <value name="ENCODING">
+                                <shadow type="encoding_type_menu"></shadow>
+                            </value>
+                        </shadow>
+                    </value>
+                    <value name="ENCODING">
+                        <shadow type="encoding_type_menu"></shadow>
+                    </value>
+                </block>
+                <!-- <block type="chardet_detect">
+                    <value name="BYTES">
+                        <shadow type="create_bytes_literal">
+                            <value name="BYTES_LITERAL">
+                                <shadow type="text">
+                                    <field name="TEXT">Hello</field>
+                                </shadow>
+                            </value>
+                        </shadow>
+                    </value>
+                </block> -->
+                <block type="bytes_get_index">
+                    <value name="BYTES">
+                        <block type="variables_get">
+                            <field name="VAR">my_bytes</field>
+                        </block>
+                    </value>
+                    <value name="INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="bytes_get_slice_to_end">
+                    <value name="BYTES">
+                        <block type="variables_get">
+                            <field name="VAR">my_bytes</field>
+                        </block>
+                    </value>
+                    <value name="START_INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="bytes_get_slice">
+                    <value name="BYTES">
+                        <block type="variables_get">
+                            <field name="VAR">my_bytes</field>
+                        </block>
+                    </value>
+                    <value name="START_INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                    <value name="END_INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">5</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="bytes_length">
+                    <value name="BYTES">
+                        <block type="variables_get">
+                            <field name="VAR">my_bytes</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="bytes_to_int">
+                    <value name="BYTES">
+                        <block type="variables_get">
+                            <field name="VAR">my_bytes</field>
+                        </block>
+                    </value>
+                </block>
+            </category>
+            <category ename="Bytearray" name="字节数组" colour="230">
+                <block type="variables_set">
+                    <field name="VAR">my_byte_array</field>
+                    <value name="VALUE">
+                        <block type="byte_array_create_empty"></block>
+                    </value>
+                </block>
+                <block type="variables_set">
+                    <field name="VAR">my_byte_array</field>
+                    <value name="VALUE">
+                        <block type="byte_array_create_length">
+                            <value name="LENGTH">
+                                <shadow type="math_number">
+                                    <field name="NUM">10</field>
+                                </shadow>
+                            </value>
+                        </block>
+                    </value>
+                </block>
+                <block type="byte_array_with_encoding">
+                    <value name="STRING">
+                        <shadow type="text">
+                            <field name="TEXT">Hello</field>
+                        </shadow>
+                    </value>
+                    <value name="ENCODING">
+                        <shadow type="encoding_type_menu"></shadow>
+                    </value>
+                </block>
+                <block type="byte_array_create">
+                    <value name="ARRAY">
+                        <shadow type="create_bytes_literal">
+                            <value name="BYTES_LITERAL">
+                                <shadow type="text">
+                                    <field name="TEXT">\x01</field>
+                                </shadow>
+                            </value>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="byte_array_create">
+                    <value name="ARRAY">
+                        <shadow type="text_list">
+                            <field name="TEXT">0, 0, 0</field>
+                            <shadow>
+                    </value>
+                </block>
+                <block type="byte_array_create">
+                    <value name="ARRAY">
+                        <shadow type="text_tuple">
+                            <field name="TEXT">0, 0, 0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="convert_bytearray"></block>
+                <!-- <block type="convert_bytearray">
+                    <value name="INPUT_LIST">
+                        <shadow type="text">
+                            <field name="TEXT">Hello</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <!-- <block type="convert_bytearray">
+                    <value name="INPUT_LIST">
+                        <shadow type="create_bytes_literal">
+                            <value name="BYTES_LITERAL">
+                                <shadow type="text">
+                                    <field name="TEXT">Hello</field>
+                                </shadow>
+                            </value>
+                        </shadow>
+                    </value>
+                </block> -->
+                <!-- <block type="convert_bytearray">
+                    <value name="INPUT_LIST">
+                        <shadow type="text_list">
+                            <field name="TEXT">0, 0, 0</field>
+                        <shadow>
+                    </value>
+                </block> -->
+                <!-- <block type="convert_bytearray">
+                    <value name="INPUT_LIST">
+                        <shadow type="text_tuple">
+                            <field name="TEXT">0, 0, 0</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <block type="decode_byte_array">
+                    <value name="BYTES">
+                        <shadow type="byte_array_create">
+                            <value name="ARRAY">
+                                <shadow type="text_list">
+                                    <field name="TEXT">0, 0, 0</field>
+                                <shadow>
+                            </value>
+                        </shadow>
+                    </value>
+                    <value name="ENCODING">
+                        <shadow type="encoding_type_menu"></shadow>
+                    </value>
+                </block>
+                <block type="byte_array_get_index">
+                    <value name="BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_byte_array</field>
+                        </block>
+                    </value>
+                    <value name="INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">1</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="byte_array_get_slice_to_end">
+                    <value name="BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_byte_array</field>
+                        </block>
+                    </value>
+                    <value name="START_INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="byte_array_get_slice">
+                    <value name="BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_byte_array</field>
+                        </block>
+                    </value>
+                    <value name="START_INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">1</field>
+                        </shadow>
+                    </value>
+                    <value name="END_INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">4</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="byte_array_set_index">
+                    <value name="BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_byte_array</field>
+                        </block>
+                    </value>
+                    <value name="INDEX">
+                        <shadow type="math_number">
+                            <field name="NUM">1</field>
+                        </shadow>
+                    </value>
+                    <value name="VALUE">
+                        <shadow type="math_number">
+                            <field name="NUM">87</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="byte_array_length">
+                    <value name="BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_byte_array</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="byte_array_append">
+                    <value name="BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_byte_array</field>
+                        </block>
+                    </value>
+                    <value name="BYTE">
+                        <shadow type="math_number">
+                            <field name="NUM">87</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="byte_array_extend">
+                    <value name="BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_byte_array</field>
+                        </block>
+                    </value>
+                    <value name="EXTEND_BYTEARRAY">
+                        <block type="variables_get">
+                            <field name="VAR">my_extend_byte_array</field>
+                        </block>
+                    </value>
+                </block>
+            </category>
+            <category ename="Tuple" name="元组" colour="#5454BF">
+                <block type="variables_set">
+                    <field name="VAR">my_tuple</field>
+                    <value name="VALUE">
+                        <block type="tuple_create_with_items_insert"></block>
+                    </value>
+                </block>
+                <block type="variables_set">
+                    <field name="VAR">my_tuple</field>
+                    <value name="VALUE">
+                        <block type="text_tuple">
+                            <field name="TEXT">"Python",</field>
+                        </block>
+                    </value>
+                </block>
+                <!-- <block type="tuple_create_with">
+                    <value name="tuple_name">
+                        <block type="variables_get">
+                            <field name="VAR">my_tuple</field>
+                        </block>
+                    </value>
+                    <value name="tuple_items">
+                        <shadow type="text_tuple">
+                            <field name="TEXT">"Python",</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <block type="tuple_order_item">
+                    <value name="tuple_name">
+                        <shadow type="text_tuple">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_tuple</field>
+                        </block>
+                    </value>
+                    <value name="tuple_order_item">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="tuple_min_max_len">
+                    <value name="tuple_name">
+                        <shadow type="text_tuple">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_tuple</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="tuple_item_exist">
+                    <value name="tuple_name">
+                        <shadow type="text_tuple">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_tuple</field>
+                        </block>
+                    </value>
+                    <value name="tuple_item">
+                        <shadow type="text">
+                            <field name="TEXT">Python</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="parts_of_tuple">
+                    <value name="tuple_name">
+                        <shadow type="text_tuple">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_tuple</field>
+                        </block>
+                    </value>
+                    <value name="tuple_item">
+                        <shadow type="math_number">
+                            <field name="NUM">2</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="parts_of_tuple2">
+                    <value name="tuple_name">
+                        <shadow type="text_tuple">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_tuple</field>
+                        </block>
+                    </value>
+                    <value name="start_item">
+                        <shadow type="math_number">
+                            <field name="NUM">0</field>
+                        </shadow>
+                    </value>
+                    <value name="end_item">
+                        <shadow type="math_number">
+                            <field name="NUM">2</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="list_to_tuple">
+                    <value name="list_name">
+                        <shadow type="text_list">
+                            <field name="TEXT"></field>
+                        </shadow>
+                    </value>
+                </block>
+            </category>
+            <category ename="Set" name="集合" colour="#BF3FBF">
+                <block type="variables_set">
+                    <field name="VAR">my_set</field>
+                    <value name="VALUE">
+                        <block type="set_create_with_items_insert"></block>
+                    </value>
+                </block>
+                <block type="variables_set">
+                    <field name="VAR">my_set</field>
+                    <value name="VALUE">
+                        <block type="text_set">
+                            <field name="TEXT">"string", 0.9, ("tuple",)</field>
+                        </block>
+                    </value>
+                </block>
+                <!-- <block type="set_create_with">
+                    <value name="set_name">
+                        <block type="variables_get">
+                            <field name="VAR">my_set</field>
+                        </block>
+                    </value>
+                    <value name="set_items">
+                        <shadow type="text_set">
+                            <field name="TEXT">"string", 0.9, ("tuple",)</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <block type="sets_update_ways">
+                    <value name="set_name">
+                        <block type="variables_get">
+                            <field name="VAR">my_set</field>
+                        </block>
+                    </value>
+                    <value name="set_1_name">
+                        <shadow type="text_set"></shadow>
+                    </value>
+                </block>
+                <block type="set_update_with">
+                    <value name="set_name">
+                        <shadow type="text_set"></shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_set</field>
+                        </block>
+                    </value>
+                    <value name="set_items"></value>
+                </block>
+                <block type="set_subset_superset">
+                    <value name="set_name">
+                        <shadow type="text_set"></shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_set</field>
+                        </block>
+                    </value>
+                    <value name="set_1_name">
+                        <shadow type="text_set"></shadow>
+                    </value>
+                </block>
+                <block type="intersection_of_sets">
+                    <value name="set_name">
+                        <shadow type="text_set"></shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_set</field>
+                        </block>
+                    </value>
+                    <value name="set_1_name">
+                        <shadow type="text_set"></shadow>
+                    </value>
+                </block>
+                <block type="len_of_sets">
+                    <value name="set_name">
+                        <shadow type="text_set"></shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_set</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="get_sets_pop">
+                    <value name="set_name">
+                        <shadow type="text_set"></shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_set</field>
+                        </block>
+                    </value>
+                </block>
+            </category>
+            <category ename="Dctionaries" name="字典" colour="#660066">
+                <block type="variables_set">
+                    <field name="VAR">my_dict</field>
+                    <value name="VALUE">
+                        <block type="dict_create_with_items_insert"></block>
+                    </value>
+                </block>
+                <block type="variables_set">
+                    <field name="VAR">my_dict</field>
+                    <value name="VALUE">
+                        <block type="text_dict">
+                            <field name="TEXT">"Age":8</field>
+                        </block>
+                    </value>
+                </block>
+                <!-- <block type="dict_create_with">
+                    <value name="dict_name">
+                        <block type="variables_get">
+                            <field name="VAR">my_dict</field>
+                        </block>
+                    </value>
+                    <value name="dict_items">
+                        <shadow type="text_dict">
+                            <field name="TEXT">"Age":8</field>
+                        </shadow>
+                    </value>
+                </block> -->
+                <block type="add_dict_key_value">
+                    <value name="dict_name">
+                        <shadow type="text_dict">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_dict</field>
+                        </block>
+                    </value>
+                    <value name="dict_items">
+                        <shadow type="text">
+                            <field name="TEXT">Age</field>
+                        </shadow>
+                    </value>
+                    <value name="add_value">
+                        <shadow type="math_number">
+                            <field name="NUM">10</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="dict_key_value">
+                    <value name="dict_name">
+                        <shadow type="text_dict">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_dict</field>
+                        </block>
+                    </value>
+                    <value name="dict_items">
+                        <shadow type="text">
+                            <field name="TEXT">Age</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="dict_length">
+                    <value name="dict_name">
+                        <shadow type="text_dict">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_dict</field>
+                        </block>
+                    </value>
+                </block>
+                <block type="dict_key_exist">
+                    <value name="dict_name">
+                        <shadow type="text_dict">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_dict</field>
+                        </block>
+                    </value>
+                    <value name="dict_items">
+                        <shadow type="text">
+                            <field name="TEXT">Age</field>
+                        </shadow>
+                    </value>
+                </block>
+                <block type="dict_key_or_val_list">
+                    <value name="dict_name">
+                        <shadow type="text_dict">
+                            <field name="TEXT"></field>
+                        </shadow>
+                        <block type="variables_get">
+                            <field name="VAR">my_dict</field>
+                        </block>
+                    </value>
+                </block>
+            </category>
+        </category>
+        <category ename="I2C" name="I2C" colour="65">
+            <!-- <block type="machine_time_pulse_us">
+                <value name="pin">
+                    <shadow type="all_pin"></shadow>
+                </value>
+                <value name="pulse">
+                    <shadow type="wulinkpython_high_low"></shadow>
+                </value>
+            </block> -->
+            <!-- <block type="wulinkpython_i2c_init">
+                <value name="freq">
+                    <shadow type="wulinkpython_i2c_baudrate"></shadow>
+                </value>
+            </block> -->
+            <block type="wulinkpython_dev_i2c_init">
+                <value name="scl">
+                    <shadow type="i2c_pin">
+                        <field name="i2c_pin">6</field>
+                    </shadow>
+                </value>
+                <value name="sda">
+                    <shadow type="i2c_pin">
+                        <field name="i2c_pin">5</field>
+                    </shadow>
+                </value>
+                <value name="freq">
+                    <shadow type="wulinkpython_i2c_baudrate"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_i2c_read_write">
+                <value name="adr">
+                    <shadow type="math_number">
+                        <field name="NUM">0x38</field>
+                    </shadow>
+                </value>
+                <value name="data">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <block type="text_list">
+                                <field name="TEXT">0, 0, 0</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_i2c_readfrom">
+                <value name="adr">
+                    <shadow type="math_number">
+                        <field name="NUM">0x38</field>
+                    </shadow>
+                </value>
+                <value name="num">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_i2c_scan"></block>
+            <block type="wulinkpython_dev_softi2c_init">
+                <value name="name">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="scl">
+                    <shadow type="i2c_pin">
+                        <field name="i2c_pin">6</field>
+                    </shadow>
+                </value>
+                <value name="sda">
+                    <shadow type="i2c_pin">
+                        <field name="i2c_pin">5</field>
+                    </shadow>
+                </value>
+                <value name="freq">
+                    <shadow type="wulinkpython_i2c_baudrate"></shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_softi2c_read_write">
+                <value name="name">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="adr">
+                    <shadow type="math_number">
+                        <field name="NUM">0x38</field>
+                    </shadow>
+                </value>
+                <value name="data">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <block type="text_list">
+                                <field name="TEXT">0, 0, 0</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="wulinkpython_softi2c_readfrom">
+                <value name="name">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="adr">
+                    <shadow type="math_number">
+                        <field name="NUM">0x38</field>
+                    </shadow>
+                </value>
+                <value name="num">
+                    <shadow type="math_number">
+                        <field name="NUM">20</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="wulinkpython_softi2c_scan">
+                <value name="name">
+                    <shadow type="number_values"></shadow>
+                </value>
+            </block>
+        </category>
+        <category ename="SPI" name="SPI" colour="90">
+            <block type="hardspi_init">
+                <value name="BAUDRATE">
+                    <shadow type="math_number">
+                        <field name="NUM">100000</field>
+                    </shadow>
+                </value>
+                <value name="SCK">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">0</field>
+                    </shadow>
+                </value>
+                <value name="MOSI">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">2</field>
+                    </shadow>
+                </value>
+                <value name="MISO">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">4</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="hardspi_init_params">
+                <value name="BAUDRATE">
+                    <shadow type="math_number">
+                        <field name="NUM">100000</field>
+                    </shadow>
+                </value>
+                <value name="SCK">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">0</field>
+                    </shadow>
+                </value>
+                <value name="MOSI">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">2</field>
+                    </shadow>
+                </value>
+                <value name="MISO">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">4</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="hardspi_read">
+                <value name="BYTES">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="hardspi_read_with_output">
+                <value name="BYTES">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+                <value name="OUTPUT">
+                    <shadow type="math_number">
+                        <field name="NUM">0xff</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="variables_set">
+                <field name="VAR">buf</field>
+                <value name="VALUE">
+                    <block type="create_buffer">
+                        <value name="BUFFER_SIZE">
+                            <shadow type="math_number">
+                                <field name="NUM">50</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="variables_set">
+                <field name="VAR">buf</field>
+                <value name="VALUE">
+                    <block type="byte_array_create_length">
+                        <value name="LENGTH">
+                            <shadow type="math_number">
+                                <field name="NUM">50</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block> -->
+            <block type="hardspi_read_into_buffer">
+                <value name="BUFFER">
+                    <block type="variables_get">
+                        <field name="VAR">buf</field>
+                    </block>
+                </value>
+            </block>
+            <block type="hardspi_read_into_buffer_with_output">
+                <value name="BUFFER">
+                    <block type="variables_get">
+                        <field name="VAR">buf</field>
+                    </block>
+                </value>
+                <value name="OUTPUT">
+                    <shadow type="math_number">
+                        <field name="NUM">0xff</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="hardspi_write">
+                <value name="DATA">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <block type="text_list">
+                                <field name="TEXT">0, 0, 0</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="hardspi_write_read_buffer">
+                <value name="DATA">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <block type="text_list">
+                                <field name="TEXT">0, 0, 0</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+                <value name="BUFFER">
+                    <block type="variables_get">
+                        <field name="VAR">buf</field>
+                    </block>
+                </value>
+            </block>
+            <block type="softspi_init">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="BAUDRATE">
+                    <shadow type="math_number">
+                        <field name="NUM">1000000</field>
+                    </shadow>
+                </value>
+                <value name="SCK">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">0</field>
+                    </shadow>
+                </value>
+                <value name="MOSI">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">2</field>
+                    </shadow>
+                </value>
+                <value name="MISO">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">4</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="softspi_init_params">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="BAUDRATE">
+                    <shadow type="math_number">
+                        <field name="NUM">1000000</field>
+                    </shadow>
+                </value>
+                <value name="SCK">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">0</field>
+                    </shadow>
+                </value>
+                <value name="MOSI">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">2</field>
+                    </shadow>
+                </value>
+                <value name="MISO">
+                    <shadow type="spi_pin">
+                        <field name="spi_pin">4</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="softspi_read">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="BYTES">
+                    <shadow type="math_number">
+                        <field name="NUM">8</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="softspi_read_with_output">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="BYTES">
+                    <shadow type="math_number">
+                        <field name="NUM">8</field>
+                    </shadow>
+                </value>
+                <value name="OUTPUT">
+                    <shadow type="math_number">
+                        <field name="NUM">0xff</field>
+                    </shadow>
+                </value>
+            </block>
+            <!-- <block type="variables_set">
+                <field name="VAR">buf</field>
+                <value name="VALUE">
+                    <block type="create_buffer">
+                        <value name="BUFFER_SIZE">
+                            <shadow type="math_number">
+                                <field name="NUM">50</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="variables_set">
+                <field name="VAR">buf</field>
+                <value name="VALUE">
+                    <block type="byte_array_create_length">
+                        <value name="LENGTH">
+                            <shadow type="math_number">
+                                <field name="NUM">50</field>
+                            </shadow>
+                        </value>
+                    </block>
+                </value>
+            </block> -->
+            <block type="softspi_read_into_buffer">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="BUFFER">
+                    <block type="variables_get">
+                        <field name="VAR">buf</field>
+                    </block>
+                </value>
+            </block>
+            <block type="softspi_read_into_buffer_with_output">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="BUFFER">
+                    <block type="variables_get">
+                        <field name="VAR">buf</field>
+                    </block>
+                </value>
+                <value name="OUTPUT">
+                    <shadow type="math_number">
+                        <field name="NUM">0xff</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="softspi_write">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="DATA">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <block type="text_list">
+                                <field name="TEXT">0, 0, 0</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+            </block>
+            <block type="softspi_write_read_buffer">
+                <value name="NAME">
+                    <shadow type="number_values"></shadow>
+                </value>
+                <value name="DATA">
+                    <block type="convert_bytearray">
+                        <value name="INPUT_LIST">
+                            <block type="text_list">
+                                <field name="TEXT">0, 0, 0</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+                <value name="BUFFER">
+                    <block type="variables_get">
+                        <field name="VAR">buf</field>
+                    </block>
+                </value>
+            </block>
+        </category>
+        <category id="otherLib" ename="otherLib" name="扩展" colour="" expanded="true">
+        </category>
+    </xml>
+    <script>
+        try {
+            if (company_block != null) {
+                $('#otherLib').append(company_block);
+            }
+            if (myblock != null) {
+                $('#otherLib').append(myblock);
+            }
+        } catch (error) {
+            
+        }
+    </script>
+    <div id="firmware" style="display: none;">:020000040000FA :1000000000400020ED530100295401002B54010051 ::::::::::::::::::::::::::::::::::::::::::: :04000005000153EDB6 :00000001FF
+    </div>
+    <script>
+        if (typeof module === 'object') {
+            window.module = module;
+            module = undefined;
+        }
+        $(function() {
+            //$("#command-blockly").click();
+            //var blockly = $('#blockly');
+
+            $("#blockly").height($("#blockly").parent().height());
+            //$("#blockly").width("20%");
+            $('.flex1').resize(function() {
+                $("#blockly").css('height', '100%');
+            });
+            $("#command-blockly").click();
+            // $("#tuxing-couldsave").click();
+
+            // 加载初始程序结构
+            // var xml = Blockly.Xml.textToDom(
+            //     // "<xml xmlns=\"http://www.w3.org/1999/xhtml\"><block type=\"procedures_defnoreturn\" id=\"|??nIsoh,^RXY%q{3_WI\" x=\"126\" y=\"88\"><field name=\"NAME\">main</field><comment pinned=\"false\" h=\"80\" w=\"160\">描述该功能...</comment></block></xml>"
+            //     "<xml xmlns=\"http://www.w3.org/1999/xhtml\"><block type=\"controls_repeat_forever\" id=\"RuM;tWUw/;B)J?~_jJrx\" x=\"144\" y=\"97\"></block></xml>"
+            // );
+            // Blockly.Xml.domToWorkspace(Blockly.mainWorkspace, xml);
+        });
+    </script>
+
+    <!-- 扩展库全屏覆盖层（Overlay，与主界面同一 DOM / 同一全局作用域，非 iframe） -->
+    <div id="extLibraryOverlay">
+        <div class="ext-overlay-mask" id="extLibraryOverlayMask"></div>
+        <div class="ext-overlay-panel">
+            <!-- 库顶栏：返回 + 标签切换 + 搜索（固定在顶部，不随内容滚动） -->
+            <div class="libraryTop">
+                <div class="topLeft" id="topLeft">
+                    <i class="back"><i class="iconfont iconfanhui"></i></i>
+                    <span class="officialLib active">官方库</span>
+                    <span class="shareLib">共享库</span>
+                    <span class="localLib">用户库</span>
+                    <span class="newBuildLib" id="newBuildLib">新建库</span>
+                    <span class="aiBuildLib" id="aiBuildLib">AI新建库</span>
+                </div>
+                <div class="libtype_btns_box" style="display: none;"></div>
+                <div><input type="file" id="addFileLibrary" style="display: none;" accept="json" /></div>
+                <div class="topRight">
+                    <input type="text" id="searchLibInput" placeholder="请输入要搜索的内容">
+                    <span class="iconfont iconsousuo" id="searchLibBtn"></span>
+                </div>
+            </div>
+            <!-- 可滚动内容区 -->
+            <div class="ext-overlay-body">
+                <!-- 库列表 -->
+                <div class="libraryDetail" id="libraryList">
+                    <!-- 用户库 -->
+                    <div class="allLibList"><ul></ul></div>
+                    <!-- 官方库 -->
+                    <div class="officialLibList active"><ul></ul></div>
+                    <!-- 共享库 -->
+                    <div class="shareLibList"><ul></ul></div>
+                    <!-- 搜索结果 -->
+                    <div class="searchLibList"><h3>搜索结果</h3><ul></ul></div>
+                </div>
+                <!-- 本地导入（仅在用户库标签下显示） -->
+                <div class="addBox" style="display:none;">
+                    <span class="btn btn-lg btn-primary localAddBtn" id="localAddBtn">本地导入</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 覆盖层逻辑：复用主界面已注册的 python 对象，不重新初始化 QWebChannel -->
+    <script src="../../web/static/js/library_overlay.js"></script>
+
+</body>
+
+</html>

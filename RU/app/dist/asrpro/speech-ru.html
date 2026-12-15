@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASRPRO · Русская речь</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f8;color:#19354b;font:15px/1.5 "Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:20px}section{margin:15px 0;padding:16px;background:white;border-radius:12px;border:1px solid #d6e2eb}h1,h2,p{margin:0 0 9px}h1{font-size:25px}h2{font-size:18px}button,input{font:inherit;border:1px solid #b5cbd6;border-radius:6px;padding:7px;min-width:0}button{background:#e8f4f4;color:#075d5a;cursor:pointer;margin:2px}button:hover{background:#cee8e8}button.primary{color:white;background:#066967}input{width:100%;color:#142f48}small{color:#46667b}.row{display:grid;grid-template-columns:68px 1fr 1fr 42px;gap:6px;align-items:center;margin:5px 0}.row:first-child{background:#ecf4fa;padding:5px 0}#status{color:#884608;position:sticky;bottom:0;background:#fff6da;padding:8px}#status:empty{display:none}b{color:#086763}summary{cursor:pointer}#guide{padding:10px 0;font-size:19px}#close{float:right}
+</style><main>
+<button id="close" hidden>Закрыть ×</button>
+<small>TWENBLOCK　/　ASRPRO　/　САМООБУЧЕНИЕ</small><h1>Русская речь</h1>
+<p>Запишите здесь, что хотите говорить и слышать. Затем обучите плату своим голосом. Этот список не изменяет прошивку.</p>
+<section><h2>1. Составьте список фраз</h2>
+<p>Свяжите действия в проекте с указанными ID. Слова можно менять. Кнопка ▶ произносит ответ голосом браузера при наличии русского голоса.</p>
+<div class="row"><b>ID</b><b>Вы говорите</b><b>Ответ платы</b></div><div id="rows"></div>
+<button id="save" class="primary">Сохранить список JSON</button><button id="load">Открыть список</button><input type="file" id="file" accept=".json" hidden><button id="copy">Копировать JSON</button>
+<small id="state"></small></section>
+<section><h2>2. Подготовьте ответы</h2>
+<p>Сгенерируйте модель в проекте с блоком «Самообучение речи». Для озвучивания сохраните список как <b>phrases.json</b> рядом с <b>MakeVoice.cmd</b> и запустите его. Проверьте полученные WAV перед установкой по инструкции. Можно использовать свои записи.</p></section>
+<section><h2>3. Обучите плату</h2>
+<p>После загрузки проекта активируйте плату штатной фразой. Произнесите служебную команду или нажмите её для воспроизведения через динамики компьютера, если доступен китайский голос. Для каждого режима сначала активируйте плату.</p>
+<div id="zh"></div><p>Дождитесь запроса, скажите русскую фразу в микрофон платы и повторите по подсказке. Переключайте строки вручную после подтверждения. Пропуск строки здесь не меняет номер на плате.</p>
+<div id="guide"></div><button id="prev">← Назад</button><button id="next" class="primary">Далее →</button></section>
+<div role="status" id="status"></div>
+</main><script>
+const $=id=>document.getElementById(id),msg=t=>$('status').textContent=t;
+const defaults=[['Привет, помощник','Слушаю вас'],['Включи свет','Свет включён'],['Выключи свет','Свет выключен'],['Включи вентилятор','Вентилятор включён'],['Выключи вентилятор','Вентилятор выключен'],['Сделай громче','Увеличиваю громкость'],['Сделай тише','Уменьшаю громкость'],['Включи подсветку','Подсветка включена'],['Выключи подсветку','Подсветка выключена'],['Ночной режим','Ночной режим включён'],['Доброе утро','Доброе утро']];
+let step=0;
+function speak(t,lang){
+ if(!t.trim())return msg('Введите текст ответа.');
+ const voice=window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().replace('_','-').startsWith(lang));
+ if(!voice)return msg('Нет доступного голоса '+lang+'. Попробуйте открыть файл в Edge с установленным голосом.');
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.onerror=()=>msg('Не удалось воспроизвести речь.');msg('');speechSynthesis.speak(u)
+}
+window.speechSynthesis?.getVoices();
+const rows=defaults.map(([a,b],i)=>{
+ const id=i?10301+i:10300,d=document.createElement('div');d.className='row';
+ d.innerHTML='<b>'+id+'</b><input maxlength="100"><input maxlength="180"><button title="Прослушать ответ">▶</button>';
+ const [q,r]=d.querySelectorAll('input');q.value=a;r.value=b;q.setAttribute('aria-label','Команда '+id);r.setAttribute('aria-label','Ответ '+id);
+ d.lastChild.onclick=()=>speak(r.value,'ru');$('rows').append(d);return {id,q,r}
+});
+function draw(){const x=rows[step];$('guide').textContent=(step?'Команда '+step+' из 10':'Активация')+' · '+x.id+' · '+(x.q.value||'Фраза не задана');$('prev').disabled=!step;$('next').disabled=step===10}
+$('prev').onclick=()=>{step--;draw()};$('next').onclick=()=>{step++;draw()};
+for(const [a,b,c,i] of [['Обучить активации','学习唤醒词','сюэ си хуань син цы',0],['Обучить командам','学习命令词','сюэ си мин лин цы',1],['Завершить','退出学习','туй чу сюэ си',-1]]){
+ let btn=document.createElement('button');btn.textContent=a+' · '+b+' ('+c+')';btn.onclick=()=>{if(i>=0){step=i;draw()}speak(b,'zh-cn')};$('zh').append(btn)
+}
+function data(){return JSON.stringify(rows.map(x=>({id:x.id,phrase:x.q.value.trim(),reply:x.r.value.trim()})),null,2)}
+function fill(arr){if(!Array.isArray(arr)||arr.length!==11||!arr.every((x,i)=>x&&x.id===rows[i].id&&typeof x.phrase==='string'&&typeof x.reply==='string'&&x.phrase.length<=100&&x.reply.length<=180))throw Error();arr.forEach((x,i)=>{rows[i].q.value=x.phrase;rows[i].r.value=x.reply});draw()}
+function keep(){draw();try{localStorage.setItem('twen-asr-ru-v1',data());$('state').textContent='Черновик сохранён локально'}catch{$('state').textContent='Сохраните список в файл'}}
+try{fill(JSON.parse(localStorage.getItem('twen-asr-ru-v1')))}catch{}draw();$('rows').oninput=keep;
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data()],{type:'application/json'}));a.download='phrases.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);msg('Если файл не появился, откройте speech-ru.html отдельно в Edge или скопируйте JSON в файл UTF-8.')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(data());msg('Скопировано. Сохраните как phrases.json в UTF-8.')}catch{prompt('Скопируйте текст',data())}};
+$('load').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error();fill(JSON.parse(await f.text()));keep();msg('Список открыт.')}catch{msg('Проверьте формат списка и ID.')}finally{e.target.value=''}};
+if(parent!==window){$('close').hidden=false;$('close').onclick=()=>parent.postMessage('close-asr-ru','*')}
+</script></html>

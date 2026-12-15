@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="static/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="static/css/library.css" />
+    <link rel="stylesheet" type="text/css" href="static/css/iconfont.css" />
+    <script rel="preload" src="static/js/util.js"></script>
+    <script rel="preload" src="static/js/qwebchannel.js"></script>
+    <script>
+        window.setImmediate = window.setTimeout;
+    </script>
+    <title>Расширения</title>
+</head>
+
+<body>
+    <div class="libraryTop">
+        <div class="topLeft" id="topLeft">
+            <i class="back">
+                <!-- <a class="back" href="javascript:history.back(-1)"> -->
+                <i class="iconfont iconfanhui"></i>
+            <!-- <span>返回</span> -->
+            </i>
+            <span class="officialLib active">Официальные</span>
+            <!-- <span class="shareLib">共享库</span> -->
+            <span class="shareLib">Общие</span>
+                    <span class="localLib">Мои библиотеки</span>
+            <span class="newBuildLib" id="newBuildLib">Новая библиотека</span>
+            <span class="aiBuildLib" id="aiBuildLib">Создать с ИИ</span>
+            <!-- <span class="alreadyInLib">已安装</span>
+            <span class="unInLib">未安装</span> -->
+        </div>
+        <div class="libtype_btns_box" style="display: none;">
+            <div class="btn-group btn-group-justified libtype_btns" role="group" aria-label="...">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-default " data-type="显示">Отображение</button>
+                </div>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-default " data-type="通讯">Связь</button>
+                </div>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-default " data-type="传感器">Датчики</button>
+                </div>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-default " data-type="存储">Память</button>
+                </div>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-default " data-type="IO">IO</button>
+                </div>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-default " data-type="执行">Выполнить</button>
+                </div>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-default " data-type="其它">Прочее</button>
+                </div>
+            </div>
+        </div>
+        <div><input type="file" id="addFileLibrary" style="display: none;" accept="json" /> </div>
+        <div class="topRight">
+            <input type="text" id='searchLibInput' placeholder="Введите запрос">
+            <span class="iconfont iconsousuo" id='searchLibBtn'></span>
+        </div>
+    </div>
+    <!-- <div class="libraryMenu"></div> -->
+    <div class="libraryDetail" id="libraryList">
+        <!-- 用户库 -->
+        <div class="allLibList">
+            <ul>
+                <!-- <li>
+                <img src="./static/img/microbit.jpg" alt="">
+                <h3>Vortest</h3>
+                <p>基于microbitd的创意机器人1</p>
+                <button class="btn btn-success btn-md">加载</button>
+                </li> -->
+            </ul>
+        </div>
+        <!-- 官方库 -->
+        <div class="officialLibList active">
+            <ul>
+            </ul>
+        </div>
+        <!-- 共享库 -->
+        <div class="shareLibList">
+            <ul>
+            </ul>
+        </div>
+        <!-- <div class="alreadyInLibList">
+    <ul>
+    </ul>
+    </div>
+    <div class="unInLibList">
+    <ul>
+    </ul>
+    </div> -->
+        <div class="searchLibList">
+            <h3>Результаты поиска</h3>
+            <ul>
+            </ul>
+        </div>
+    </div>
+    <div class="addBox" style='display:none;'>
+        <!-- <div class="webAddBox">
+            <input id="webInput" type="text" value="" placeholder="请输入项目网址...">
+            <span class="iconfont iconsousuo" id="webAddBtn" style="display: block;"></span>
+            <span id="inputClearBtn" style="display: none;">X</span>
+        </div>
+        <div class="warnTxt">注意：本功能在实验中，可能存在稳定性问题，<a onclick="liclick(this)" id='command-help'>点击这里</a>查看帮助</div> -->
+        <span class="btn btn-lg btn-primary localAddBtn" id="localAddBtn">
+            Импорт с диска
+        </span>
+    </div>
+</body>
+<script>
+    if (typeof module === 'object') {
+        window.module = module;
+        module = undefined;
+    }
+</script>
+<script src="./static/js/jquery-2.1.4.min.js" type="application/javascript"></script>
+<script>
+    // const shell = require('electron').shell
+    function liclick(self) { //这里self接收节点中定义的this
+        // alert(self.id);//获取当前点击的li的id，这里会弹出id的值是test
+        switch (self.id) {
+            case "command-help":
+                // window.system_opener.open('https://haohaodada.com/new/learning_show.php?id=353');
+                break;
+        }
+    }
+</script>
+
+</html>

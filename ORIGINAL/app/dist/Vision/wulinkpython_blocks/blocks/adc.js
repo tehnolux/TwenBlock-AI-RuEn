@@ -1,0 +1,1 @@
+Blockly.Blocks.adc_read_analog={init:function(){this.jsonInit({message0:"读取 ADC0 (P7) 模拟值",output:"Number",colour:32,tooltip:"读取ADC0引脚的模拟输入值（对应P7）",helpUrl:""})}};

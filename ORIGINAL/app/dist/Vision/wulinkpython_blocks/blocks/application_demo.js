@@ -1,0 +1,1 @@
+goog.require("Blockly.Blocks"),Blockly.Blocks.app_back_handle={init:function(){this.jsonInit({message0:"应用返回",previousStatement:null,nextStatement:null,colour:135,tooltip:"应用返回相关处理",helpUrl:""})}};

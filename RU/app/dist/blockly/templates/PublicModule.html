@@ -1,0 +1,1224 @@
+<templates>
+    <template id="loginModal">
+    <div class="modal bs-example-modal-sm" id='myModalLog' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h4 class="modal-title">Войти</h4>
+          </div>
+          <div class="modal-body">
+            <div class="inputItem">
+              <label for="">Имя пользователя</label>
+              <input type="text" class="sign-in-username">
+            </div>
+            <div class="inputItem">
+              <label for="">Пароль</label>
+              <input type="password" class="sign-in-psd">
+            </div>
+            <div class="inputItem savePsdBox">
+              <div class="remember-password">
+                <input type="checkbox" name="savePsd" id="savePsd">
+                <label for="">Запомнить пароль</label>
+              </div>
+              <a href="javascript:void(0)" class="forgetPassword">Забыли пароль?</a>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning signIn" id="signIn">Войти</button>
+            <button type="button" class="btn btn-warning telLogin">Войти по телефону</button>
+            <button type="button" class="btn registBtn" id="registBtn">Регистрация</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </template>
+    <template id="checkPhoneModal">
+    <div class="modal bs-example-modal" id='checkPhone' tabindex="-1" role="dialog">
+      <div class="modal-dialog checkPhoneBox" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h4 class="modal-title">Подтверждение по телефону</h4>
+          </div>
+          <div class="modal-body">
+            <div class="tel-box">
+              <label for="">Номер телефона</label>
+              <input data-val="true" data-val-required="Введите номер телефона" id="phone" name="phone" type="text" value="" />
+            </div>
+            <div class="code-boxs">
+              <label for="">Код проверки</label>
+              <input type="text" id="checkCode" name="checkCode" size="6" />
+              <input id="btnSendCode" class="btn btn-warning" type="button" value="Получить код" />
+            </div>
+            <div class="code-boxs">
+              <input class="checkPhoneBtn btn btn-info" type="submit" value="ОК" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+  </template>
+
+
+    <template id="cutKeyList">
+    <div class="modal bs-example-modal" id='keyBoard' tabindex="-1" role="dialog">
+      <div class="modal-dialog modal" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Сочетания клавиш</h4>
+          </div>
+          <div class="modal-body">
+            <h3>Горячие клавиши для блоков и кода</h3>
+            <p>
+              Копировать — Ctrl-C <br>
+              Вставить — Ctrl-V <br>
+              Вырезать — Ctrl-X <br>
+              Удалить — Delete <br>
+              Отменить — Ctrl-Z <br>
+              Повторить — Ctrl-Shift-Z <br>
+            </p>
+            <h3> Горячие клавиши редактора кода</h3>
+            <p>
+              Выделить всё — Ctrl-A <br>
+              Найти далее — Ctrl-K <br>
+              Найти предыдущее — Ctrl-Shift-K <br>
+              Выделить или найти далее — Alt-K <br>
+              Выделить или найти предыдущее — Alt-Shift-K <br>
+              Поиск — Ctrl-F <br>
+              Выделить до начала — Ctrl-Shift-Home <br>
+              В начало — Ctrl-Home <br>
+              Выделить вверх — Shift-Up <br>
+              Строкой выше — Up <br>
+              Выделить до конца — Ctrl-Shift-End <br>
+              В конец — Ctrl-End <br>
+              Выделить вниз — Shift-Down <br>
+              Строкой ниже — Down <br>
+              Развернуть или свернуть — Alt-Shift-L <br>
+              В начало строки — Home <br>
+              Влево — Left <br>
+              В конец строки — End <br>
+              Вправо — Right <br>
+              Прокрутить вверх — Ctrl-Up <br>
+              Прокрутить вниз — Ctrl-Down <br>
+              Выделить до начала строки — Shift-Home <br>
+              Выделить до конца строки — Shift-End <br>
+              К парной скобке — Ctrl-P <br>
+              Выделить до парной скобки — Ctrl-Shift-P <br>
+              Расширить до парной скобки — Ctrl-Shift-M <br>
+              Удалить строку — Ctrl-D <br>
+              Дублировать строку — Ctrl-Shift-D <br>
+              Сортировать строки — Ctrl-Alt-S <br>
+              Комментарий строки — Ctrl-/ <br>
+              Комментарий блока — Ctrl-Shift-/ <br>
+              Увеличить число на 1 — Ctrl-Shift-Up <br>
+              Уменьшить число на 1 — Ctrl-Shift-Down <br>
+              Заменить — Ctrl-H <br>
+              Копировать строку вверх — Alt-Shift-Up <br>
+              Переместить строку вверх — Alt-Up <br>
+              Копировать строку вниз — Alt-Shift-Down <br>
+              Переместить строку вниз — Alt-Down <br>
+              Стереть слева — Backspace <br>
+              Вырезать или удалить — Shift-Delete <br>
+              Удалить до начала строки — Alt-Backspace <br>
+              Удалить до конца строки — Alt-Delete <br>
+              Удалить слово слева — Ctrl-Backspace <br>
+              Удалить слово справа — Ctrl-Delete <br>
+              Уменьшить отступ — Shift-Tab <br>
+              Увеличить отступ — Tab <br>
+              Сдвинуть блок влево — Ctrl-[ <br>
+              Сдвинуть блок вправо — Ctrl-] <br>
+              В верхний регистр — Ctrl-U <br>
+              В нижний регистр — Ctrl-Shift-U <br>
+              Выделить строку — Ctrl-Shift-L <br>
+              Добавить курсор выше — Ctrl-Alt-Up <br>
+              Добавить курсор ниже — Ctrl-Alt-Down <br>
+              Перенести курсор выше — Ctrl-Alt-Shift-Up <br>
+              Перенести курсор ниже — Ctrl-Alt-Shift-Down <br>
+              Выделить предыдущее — Ctrl-Alt-Shift-Left <br>
+              Выделить следующее — Ctrl-Alt-Shift-Right <br>
+              Найти всё — Ctrl-Alt-K <br>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template id="noticeModal">
+    <div class="modal bs-example-modal" id='noticeBox' tabindex="-1" role="dialog" data-backdrop="static"
+      data-keyboard="false" style="overflow: hidden;">
+      <div class="modal-dialog modal modal-lg" role="document">
+        <div class="modal-content" style="padding-bottom: 2rem;">
+          <div class="modal-header">
+            <button type="button" class="close notice_close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Объявления<span class="lastTime"></span></h4>
+            <div id="historyNotice" class="historyNotice">Архив объявлений</div>
+          </div>
+          <div class="modal-body" id="noticeList" style="height: 640px; overflow-y: auto;padding-bottom: 0px;">
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="right_bottom_memu">
+      <div class="right_bottom_menu_top">
+        <div class="corner corner_top"></div>
+        <div class="rectangle_bottom"></div>
+      </div>
+      <div class="right_bottom_menu_bottom" style="display: none;">
+        <div class="corner corner_bottom"></div>
+      </div>
+      <div class="jdc-side" style="display: none;">
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_6" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconzuoyepigai"></i><span>Проверить задание</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>Проверить задание</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_4" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconwendang"></i><span>Мои задания</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>Мои задания</p>
+          </div>
+        </div>
+  
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_2" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconfenxiang"></i><img class="hotGif"
+              src="../../web/static/img/hot.gif"><span>Поделиться программой</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>Поделиться программой</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_3">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconyijianfankui"></i><span>Обратная связь</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>Обратная связь</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_7" title="Размер 640 × 480" style="display: block;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont icontianjia"></i><span>Изменить фон</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>Изменить фон</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_8" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconshanchu"></i><span>Убрать фон</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>Убрать фон</p>
+          </div>
+        </div>
+        <div class="mod_hang_appeal">
+          <div class="mod_hang_appeal_btn"><i class="iconfont iconico"></i> <span>Отсканируйте код для вступления в группу</span></div>
+          <div class="mod_hang_appeal_show">
+            <ul>
+              <li>
+                <div class="erweima_box">
+                  <img src="../../web/static/img/qq_ico.jpg" alt="">
+                </div>
+                <div class="text_box">
+                  <p>Группа поддержки Twen51 в QQ</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="el-dialog__wrapper" style="display: none;">
+          <div class="el-dialog el-dialog--small" style="top: 15%;">
+            <div class="el-dialog__header"><span class="el-dialog__title"></span>
+              <div type="button" class="el-dialog__headerbtn"><i class="el-dialog__close el-icon el-icon-close"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template id="selectBoard">
+    <div class="modal" id='boardSelect' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">Выбрать плату</h4>
+          </div>
+          <div class="modal-body">
+            <div class="board-category-nav" id="boardCategoryNav">
+              <button class="board-category-btn active" data-category="all">Все</button>
+              <button class="board-category-btn" data-category="asr">Серия ASR</button>
+              <button class="board-category-btn" data-category="apm">Серия APM</button>
+              <button class="board-category-btn" data-category="stc">Серия STC</button>
+              <button class="board-category-btn" data-category="qinheng">Серия WCH</button>
+              <button class="board-category-btn" data-category="tianwen">Серия TW</button>
+              <button class="board-category-btn" data-category="espressif">Серия ESP</button>
+            </div>
+            <div class="adminmoban-scratch-ul" id="boardList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="monitorModule">
+    <div id="side-bar" style="display:none">
+
+      <div id="box-canvans" class="toggel-display">
+        <b class="side-bar-close iconfont iconshanchu"></b>
+        <div class="box-canvans-menu">
+          <!-- 最大值 ：  最小值：   -->
+          <button id="text-model" class="btn-default btn">В текстовый режим</button>
+          <div class="ySet">
+            <div class="com-choose-x com-choose-x-switch">
+              <a href="#" class="conState usb-line">
+                <img src="../../web/static/img/usb-line.png" alt="">
+              </a>
+              <a href="#" class="conState usb-line-no">
+                <img src="../../web/static/img/usb-line-no.png" alt="">
+              </a>
+            </div>
+            <label for="yMax">
+              <i>Максимум по Y</i>
+              <input type="number" class="numSet" id="yMax">
+            </label>
+            <label for="yMin">
+              <i>Минимум по Y</i>
+              <input type="number" class="numSet" id="yMin">
+            </label>
+            <label for="xWidth">
+              <i>Число отсчётов</i>
+              <input type="number" class="numSet" id="xWidth">
+            </label>
+            <button id="subSet" class="btn-default btn">ОК</button>
+            <button id="exportImg" class="btn-default btn">Экспорт изображения</button>
+            <button id="chearEchartData" class="btn-default btn">Очистить буфер</button>
+          </div>
+        </div>
+        <div id="drawCanvans" style="height:330px;width:100%;margin-left:10px; margin:0 auto;"></div>
+      </div>
+
+      <div id="box-text">
+        <b class="side-bar-close iconfont iconshanchu" title="Закрыть монитор порта"></b>
+        <div class="box-text-container">
+          <div>
+            <div id="com-choose-b" tabindex="4" class="dropdown com-choose-x">
+              <a href="#" class="com-choose-x-a" title="Подключить" id='command-connecting-b' type="button"
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <img src="../blockly/static/img/icon/connect.png" alt="">
+                <span id="comListen">Выбор порта</span>
+              </a>
+              <ul id="listenComlist" class="dropdown-menu nav-li-hovershow" aria-labelledby="command-connecting-b"></ul>
+
+            </div>
+            <button class="btn-renewCom" id="renewCom">Обновить</button>
+            <div class="com-choose-x com-choose-x-switch">
+              <a href="#" id="usbListenStart" class="conState usb-line">
+                <img src="../../web/static/img/usb-line.png" alt="">
+              </a>
+              <a href="#" class="conState usb-line-no">
+                <img src="../../web/static/img/usb-line-no.png" alt="">
+              </a>
+            </div>
+            <p class="editor-sendmsg">
+              <input id="sendIpc_hex_chk" type="checkbox">
+              <label class="label_hex_send" for="sendIpc_hex_chk">Отправка HEX</label>
+              <input type="text" id="sendIpc_val">
+              <button class="sendIpc_btn">Отправить</button>
+              <button class="sendIpc_btn_hex clear_sendIpc_val">Очистить</button>
+            </p>
+          </div>
+          <div class="show-board-msg"></div>
+          <!-- <button id="start-timeout">开始</button>
+    <button id="clear-timeout">结束</button> -->
+          <div class="control-div">
+            <p>
+              <label for="recvDataNum">Приём</label>
+              <input id="recvDataNum" class="recvDataNum" readonly>
+              <button class="btn btn-default" id="clearRecvDataNum">Обнулить</button>
+            </p>
+            <p>
+              <input type="checkbox" id="auot-scroll" checked>
+              <label for="auot-scroll">Автопрокрутка</label>
+            </p>
+            <p>
+              <input id="hexOf16" type="checkbox">
+              <label for="">Показать HEX</label>
+              &nbsp;&nbsp;
+              <label for="baudRate">Скорость, бод</label>
+              <select id="baudRate"></select>
+              <!-- <select id="baudRate" disabled="true"></select> -->
+
+              <select id="ipc-param">
+                <option value="no" selected>no</option>
+                <option value="\n">\n</option>
+                <option value="\r">\r</option>
+                <option value="\r\n">\r\n</option>
+              </select>
+
+            </p>
+            <p><button class="btn btn-default" id="canvas-model">График</button></p>
+            <p><button class="btn btn-default" id="data-download">Скачать данные</button></p>
+            <p><button class="btn btn-default" id="clear-show-board-msg">Очистить буфер</button></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </template>
+    <template id="onlineResourceModule">
+    <div class="modal" id='OnlineResource' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">Центр проектов</h4>
+          </div>
+          <div class="modal-body adminmoban-scratch-ul" id="resourceBox">
+            <ul class="select-content-box programming-active" style="margin-top:2rem;" id="ul-for-js"> </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="subWorksModule">
+    <div class="modal" id='worksList' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">Задания</h4>
+          </div>
+          <div class="modal-body" id="worksListBox">
+            <div class="switch_btn_mywork">
+              <button id="_curBoardBtn" class="btn btn-warning">Мои задания</button>
+              <!-- <button id="_otherBoardBtn" class="btn btn-info">其他作业</button> -->
+              <button id="correctWorksBtn" class="btn btn-danger">Проверить задание</button>
+            </div>
+            <ul class="" id="myWorks"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="workPreviewModule">
+    
+    <div class="modal workContentnModal" id='workContent' data-backdrop="static" tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">Условия задания</h4>
+          </div>
+          <div class="modal-body">
+            <ul class="" id="workDetails"></ul>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" id="exitSubWorks" data-dismiss="modal">Выйти из режима сдачи</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </template>
+    <template id="workCorrectModule">
+    
+    <div class="modal workContentnModal2" id='workContent2' data-backdrop="static" tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">Проверить задание</h4>
+          </div>
+          <div class="modal-body">
+            <div class="" id="workDetails3"></div>
+            <ul class="" id="workDetails2"></ul>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning btn-default" id="backCorrectWorks" data-dismiss="modal">Назад</button>
+            <button type="button" class="btn btn-danger" id="exitCorrectWorks" data-dismiss="modal">Выйти из режима проверки</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </template>
+    <template id="opitionModule">
+    <div class="modal" id='opitionForm' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">Обратная связь</h4>
+          </div>
+          <div class="modal-body">
+            <div class="opinion-text">
+              <p>
+                <label for="#opinion-text-title">Заголовок <span>*</span></label>
+                <input id="opinion-text-title" type="text" placeholder="Введите заголовок">
+              </p>
+              <p>
+                <label for="#opinion-text-textarea" style="vertical-align: top;">Содержание <span>*</span></label>
+                <textarea name="" id="opinion-text-textarea" maxlength="400"
+                  placeholder="Опишите проблему и укажите проект или страницу. Технические вопросы можно задать в группе QQ 595508425."></textarea>
+              </p>
+              <!--设置input的position为absolute，使其不按文档流排版，并设置其包裹整个布局 -->
+              <!-- 设置opactity为0，使input变透明 -->
+              <!-- 只接受jpg，gif和png格式 -->
+              <!-- 自定义按钮效果 -->
+              <div style="position: relative;">
+                <input name="imgs" id="upload-input"
+                  style="position: absolute; top: 0; bottom: 0; left: 0;right: 0; opacity: 0;" type="file"
+                  accept="image/gif, image/jpg, image/png, image/jpeg" onchange="showImg(this)" multiple />
+                <div style="text-align: top">
+                  <span style="font-size: 12px;">Добавить изображение</span>
+                  <img id="upload" src="../../web/static/img/uploadImg.png"
+                    style="width: 40px; height: 40px; vertical-align: middle;" />
+                </div>
+              </div>
+              <div id="imgContainer" style="margin-top: 10px;"></div>
+              <p>
+                <label for="#opinion-text-phone">Контактные данные <span>*</span></label>
+                <input id="opinion-text-phone" class="opinion-text-phone" type="text" placeholder="Эл. почта">
+              </p>
+              <button class="btn btn-success" id="opinion-btn">Отправить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </template>
+    <template id="settingModal">
+      <div class="modal bs-example-modal-lg" id='setting_soft' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Настройки</h4>
+          </div>
+          <div class="modal-body setting_soft_box">
+            <div class="setting_soft_left">
+              <div class="inputItem stc32g_compile_type">
+                <div>Параметры сборки</div>
+              </div>
+              <div class="inputItem asrpro_optimize_type">
+                <div>Оптимизация модели</div>
+              </div>
+              <div class="inputItem asrpro_compile_type">
+                <div>Режим сборки</div>
+              </div>
+              <!-- <div class="inputItem asreasy_compile_type">
+                <div>Режим сборки</div>
+              </div> -->
+              <!-- <div class="inputItem Air001_compile_type">
+                <div>Режим сборки</div>
+              </div> -->
+              <div class="inputItem asrpro_sdk_backups" style="display: none;">
+                <div>Копии SDK</div>
+              </div>
+              <div class="inputItem sunOrNight_left active">
+                <div>Тема оформления</div>
+              </div>
+              <div class="inputItem httpmode_left httpmode_list">
+                <div>Протокол сети</div>
+              </div>
+              <div class="inputItem autoSave_left" style="display: none;">
+                <div>Автосохранение</div>
+              </div>
+              <div class="inputItem fontSet_left">
+                <div>Шрифт</div>
+              </div>
+              <div class="inputItem drive_install_left">
+                <div>Драйверы</div>
+              </div>
+              <div class="inputItem clearStorage_left">
+                <div>Очистка кеша</div>
+              </div>
+              <div class="inputItem uninstall" style="display: none;">
+                <div>Удаление программы</div>
+              </div>
+              <!-- <div class="inputItem controlBoardSet" id="controlBoardSet">
+                <div>控制台</div>
+              </div> -->
+              <div class="inputItem concatUs">
+                <div>Контакты</div>
+              </div>
+              <div class="inputItem" style="display: none;">
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning" id="logOut">Выйти из аккаунта</button>
+                </div>
+              </div>
+            </div>
+            <div class="setting_soft_right">
+              <div class="inputItem stc32g_compile_type_list">
+                <div class="stc32g_cfg_section stc32g_toolchain_path_box">
+                  <div class="stc32g_cfg_title">Путь к компилятору</div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="text" class="form-control stc32g_toolchain_path_input" placeholder="Выберите папку компилятора (Keil_C251\C251\BIN)" style="flex:1;" readonly />
+                    <button type="button" class="btn btn-warning stc32g_toolchain_path_btn">Обзор…</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_model_box">
+                  <div class="stc32g_cfg_title">Модель памяти</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_model_btn stc32g_model_large" data-value="LARGE">LARGE</button>
+                    <button type="button" class="btn stc32g_model_btn stc32g_model_xsmall" data-value="XSMALL">XSMALL</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_mem_range_box">
+                  <div class="stc32g_cfg_title">Режим сборки</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_mem_btn stc32g_mem_64k" data-value="64K">Сборка 64 КБ</button>
+                    <button type="button" class="btn stc32g_mem_btn stc32g_mem_128k" data-value="128K">Сборка 128 КБ</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_mdu32_box">
+                  <div class="stc32g_cfg_title">Аппаратное умножение и деление</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_mdu32_btn stc32g_mdu32_on" data-value="ON">Вкл.</button>
+                    <button type="button" class="btn stc32g_mdu32_btn stc32g_mdu32_off" data-value="OFF">Выкл.</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_fpmu_box">
+                  <div class="stc32g_cfg_title">Аппаратные вычисления с плавающей точкой одинарной точности</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_fpmu_btn stc32g_fpmu_on" data-value="ON">Вкл.</button>
+                    <button type="button" class="btn stc32g_fpmu_btn stc32g_fpmu_off" data-value="OFF">Выкл.</button>
+                  </div>
+                </div>
+              </div>
+              <div class="inputItem asrpro_optimize_type_list">
+                <div>Оптимизация модели<span style="color: #f00;"> (только для китайского языка)</span></div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning asrpro_optimize_on">Вкл.</button>
+                  <button type="button" class="btn btn-default asrpro_optimize_off">Выкл.</button>
+                </div>
+                <div class="">
+                  <p>
+                    <span class="iconfont iconyiwen optimize_desc"></span>
+                  Оптимизация предназначена для серийного выпуска. Новый алгоритм повышает точность распознавания речи и экономит флеш-память. Создание модели занимает 10–30 минут и требует больше сетевых ресурсов. Между запусками нужно выждать 10 минут. Во время отладки отключите оптимизацию. Включите её для создания окончательной модели после проверки проекта.
+                  </p>
+                  <p style="font-weight:bold ;">Для подключения оптимизации обратитесь к администратору по телефону 19106777237.</p>
+                </div>
+              </div>
+              <div class="inputItem asrpro_compile_type_list">
+                <div>Объём флеш-памяти ASRPRO</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning compile_type_2M">Сборка и загрузка (2 МБ)</button>
+                  <button type="button" class="btn btn-default compile_type_4M">Сборка и загрузка (4 МБ)</button>
+                </div>
+                <div class="asrpro_compile_type_list_item2">Стирание памяти ASRPRO</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning erase_burn_prograss">Только область программы</button>
+                  <button type="button" class="btn btn-default erase_burn_all">Стереть всю память</button>
+                </div>
+                <div class="buildBtns">
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">Прерывание по фразе активации (без самообучения)</div>
+                    <button type="button" id="compile_type_set_break" class="btn btn-warning compile_type_set_break">Включить и собрать</button>
+                    <p style="margin-top: 1rem;">Фраза активации прерывает воспроизведение.</p>
+                    </div>
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">Работа без прерывания</div>
+                    <button type="button" id="compile_type_set_unbreak" class="btn btn-warning compile_type_set_unbreak">Отключить и собрать</button>
+                    <p style="margin-top: 1rem;">Фраза активации не прерывает воспроизведение.</p>
+                  </div>
+                </div>
+                <div class="buildBtns">
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">Полная пересборка для устранения ошибок</div>
+                  <button type="button" id="compile_type_rebuild" class="btn btn-warning compile_type_rebuild">Пересобрать всё</button>
+                  </div>
+                </div>
+              </div>
+              <div class="inputItem asreasy_compile_type_list">
+                <div>Пересобрать всё</div>
+                <div class="buildBtns">
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">Пересобрать всё</div>
+                  <button type="button" id="compile_type_rebuild_asreasy" class="btn btn-warning compile_type_rebuild">Пересобрать всё</button>
+                  <p style="margin-top: 1rem;">Повторно компилирует все файлы для устранения ошибок.</p>
+                  </div>
+                  <div>
+                    <div class="asrpro_compile_type_list_item4">Собрать изменения</div>
+                    <button type="button" id="compile_type_build_asreasy" class="btn btn-warning compile_type_build">Собрать изменения</button>
+                    <p style="margin-top: 1rem;">
+                      Компилирует только изменённые файлы.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+              <div class="inputItem Air001_compile_type_list">
+                <div class="asrpro_compile_type_list_item3">Пересобрать всё</div>
+                <button type="button" id="compile_type_rebuild_Air001" class="btn btn-warning compile_type_rebuild_Air001">Пересобрать всё</button>
+                <p style="margin-top: 1rem;">Повторно компилирует все файлы для устранения ошибок.</p>
+                <div class="asrpro_compile_type_list_item4">Собрать изменения</div>
+                  <button type="button" id="compile_type_build_Air001" class="btn btn-warning compile_type_build_Air001">Собрать изменения</button>
+                  <p style="margin-top: 1rem;">
+                    Компилирует только изменённые файлы.
+                  </p>
+              </div>
+              <div class="inputItem asrpro_sdk_backup_list">
+                <div>Резервное копирование и восстановление SDK</div>
+                <div class="">
+                  <div class="btns_box_top">
+                    <button type="button" class="btn btn-info asrpro_sdk_backup">Создать копию</button>
+                    <button type="button" class="btn btn-primary sdkCloudPush">Отправить записи в облако без SDK</button>
+                    <button type="button" class="btn btn-primary sdkCloudPull">Получить записи из облака</button>
+                  </div>
+                  <div class="sdk_backup_input_box" id="creatSdkLabelBox">
+                    <div class="close close_backup">×</div>
+                    <div class="form-inline">
+                      <div class="form-group">
+                        <label for="exampleInputName2">Создать метку SDK</label>
+                        <input type="text" class="form-control" id="sdkLabel" placeholder="Введите метку SDK">
+                        <button class="btn btn-default" id="creatSdkLabelBtn">ОК</button>
+                      </div>
+                    </div>
+                    <div class="progressBox">
+                      <div class="sdkLabelName" id="sdkLabelName"></div>
+                      <div class="progress">
+                        <div class="progress-bar progress-bar-info progress-bar-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: 10%" id="sdkProgress">
+                          <!-- <span class="sr-only">20% Complete</span> -->
+                          10%
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <button type="button" class="btn btn-danger asrpro_sdk_recover">SDK 恢复</button> -->
+                </div>
+                <div class="manageSdk">
+                  <!-- <button type="button" class="btn btn-info manageSdkBtn">Управление копиями SDK</button> -->
+                  <h5 class="manageSdkBtn">Управление копиями SDK</h5>
+                  <ul class="sdk_list" id="sdk_list">
+                    <li>
+                      <div>
+                        <h6>Восстановление данных</h6>
+                        <div>
+                          <span>Последняя копия</span>
+                          <span class="backupTime">13.02.2024 15:36</span>
+                        </div>
+                      </div>
+                      <div class="handleBtn" data-dir="">
+                        <button class="btn btn-danger">Удалить</button>
+                        <button class="btn btn-success">Восстановить</button>
+                      </div>
+                    </li>
+                    <!-- <li class="delSdk">
+                        <button class="btn btn-danger">删除备份</button>
+                    </li> -->
+                  </ul>
+                </div>
+                <p style="margin-top: 3rem;">
+                  SDK — комплект средств разработки приложений для определённой платформы, операционной системы или программной среды.
+                </p>
+                <p>
+                  Готовые компоненты SDK позволяют быстрее реализовать функции устройства.
+                </p>
+              </div>
+              <div class="inputItem sunOrNight_list active">
+                <div>Тема оформления</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning sun_modal">Светлая</button>
+                  <button type="button" class="btn btn-default night_modal">Тёмная</button>
+                </div>
+                <p style="margin-top: 3rem;">Выберите светлую или тёмную тему оформления.</p>
+              </div>
+              <div class="inputItem httpmode_list httpmode_list_list">
+                <div>Протокол сети</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning httpmode_https">https</button>
+                  <button type="button" class="btn btn-default httpmode_http">http</button>
+                </div>
+                <p style="margin-top: 3rem;">
+                  Если не загружаются расширения или не создаются модели, попробуйте сменить сетевой протокол. Обычно достаточно настроек по умолчанию.
+                </p>
+              </div>
+              <div class="inputItem autoSave_list">
+                <div>Автосохранение</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning autoSave_modal">Да</button>
+                  <button type="button" class="btn btn-default unautoSave_modal">Нет</button>
+                </div>
+                <p style="margin-top: 3rem;">
+                  Открытые с диска и сохранённые на компьютере проекты автоматически сохраняются каждые 5 минут. Выберите «Нет», чтобы отключить автосохранение.
+                </p>
+              </div>
+              <div class="inputItem font_set_list">
+                <div>Размер шрифта</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning font_big">Крупный</button>
+                  <button type="button" class="btn btn-default font_middle">Средний</button>
+                  <button type="button" class="btn btn-default font_small">Мелкий</button>
+                </div>
+                <p style="margin-top: 3rem;">
+                  Размер текста в редакторе кода.
+                </p>
+              </div>
+              <div class="inputItem drive_install_list">
+                <div>Драйверы</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning" id="installDriverFast">Установить драйверы</button>
+                </div>
+                <p style="margin-top: 3rem;">Поддерживаемые микросхемы — CH340 и CP210x.</p>
+              </div>
+              <div class="inputItem clearStorage_list">
+                <div>Очистка кеша</div>
+                <div>
+                  <button type="button" class="btn btn-warning" id="clearLibsStorage">Очистить кеш расширений</button>
+                  <button type="button" class="btn btn-warning" id="clearSoftWareStorage" style="margin-left: 1rem;">Очистить кеш программы</button>
+                  <p style="margin-top: 3rem;">
+                    Очистка кеша расширений сбрасывает все расширения. Используйте её, если не открывается список расширений, отсутствуют файлы или заголовки, на панели появились чёрные блоки либо нужно удалить все расширения сразу.
+                  </p>
+                  <p>
+                    Очистка кеша программы может помочь при ошибках входа и сетевых запросов. Из AppData будут удалены сохранённые данные, включая логин и пароль.
+                  </p>
+                </div>
+              </div>
+              <div class="inputItem uninstall_list">
+                <div>Удаление программы</div>
+                <div>
+                  <button type="button" class="btn btn-warning" id="uninstall">Удалить программу</button>
+                </div>
+              </div>
+              <!-- <div class="inputItem controlBoardSet_list" id="controlBoardSet">
+                <div>控制台</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-default" id="controlBoardOpen">Вкл.</button>
+                  <button type="button" class="btn btn-warning" id="controlBoardClose">Выкл.</button>
+                </div>
+                
+              </div> -->
+              <div class="inputItem concatUs_list">
+                <!-- <div>Контакты</div> -->
+                <div class="concatUsInfo">
+                  <div class="logoBox">
+                    <img class="logo" src="../blockly/static/img/logo.png" alt="Логотип Twen51">
+                    <span class="title">TwenBlock</span>
+                  </div>
+                  <p class="info_01">Официальный сайт<span class="company_website" data-href="http://twen51.com">http://twen51.com</span></p>
+                  <p class="info_01">Группа поддержки QQ 954461599</p>
+                  <p class="info_01">Официальный WeChat — Twen51</p>
+                  <p class="info_01">Официальный Douyin — Twen51</p>
+                  <div class="info_02">
+                    <div class="">
+                      <img src="http://www.twen51.com/new/twen51/static/images/qq_club/51qqq.png" alt="Группа поддержки QQ">
+                      <!-- <img src="../../../web/static/img/qq_ico.jpg" alt="Группа поддержки QQ"> -->
+                      <span>Группа QQ</span>
+                    </div>
+                    <div class="">
+                      <img src="../../../app/web/static/img/wechat.jpg" alt="Официальный WeChat">
+                      <span>Канал WeChat</span>
+                    </div>
+                    <div class="">
+                      <img src="../../../app/web/static/img/twen51_douyin.png" alt="Официальный Douyin">
+                      <span>Douyin</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- <style>
+      #setting_soft .inputItem{
+        margin-bottom: 1rem;
+      }
+    </style>
+    
+    <div class="modal bs-example-modal-sm" id='setting_soft' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Настройки</h4>
+          </div>
+          <div class="modal-body">
+            <div class="inputItem download_type">
+              <div>下载模式</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning download_mode_serial">串口下载</button>
+                <button type="button" class="btn btn-default download_mode_udisk">U盘下载</button>
+              </div>
+            </div>
+            <div class="inputItem">
+              <div>Тема оформления</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning sun_modal">Светлая</button>
+                <button type="button" class="btn btn-default night_modal">Тёмная</button>
+              </div>
+            </div>
+            <div class="inputItem httpmode_list">
+              <div>联网下载协议选择</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning httpmode_https">https</button>
+                <button type="button" class="btn btn-default httpmode_http">http</button>
+              </div>
+            </div>
+            <div class="inputItem">
+              <div>Автосохранение</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning autoSave_modal">Да</button>
+                <button type="button" class="btn btn-default unautoSave_modal">Нет</button>
+              </div>
+            </div>
+            <div class="inputItem" style="display: none;">
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning" id="logOut">Выйти из аккаунта</button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Выкл.</button>
+          </div>
+        </div>
+      </div>
+    </div> -->
+  </template>
+    <template id="projectSave">
+    <div class="modal bs-example-modal-sm" id='myModalWorkname' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">Сохранить проект</h4>
+          </div>
+          <div class="modal-body">
+            <div class="inputItem">
+              <label for="">
+                Название проекта
+              </label>
+              <input type="text" class="sign-in-workname">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id='command-couldsave' type="button" class="btn btn-primary workSave">Сохранить</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Закрыть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+  </template>
+    <template id="officeLibModal">
+    <div class="modal" id='officeLibs' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">Официальные</h4>
+          </div>
+          <div class="modal-body">
+            <div class="libraryDetail" id="libraryList">
+              <!-- 用户库 -->
+              <div class="allLibList">
+                <ul></ul>
+              </div>
+              <!-- 官方库 -->
+              <div class="officialLibList active">
+                <ul>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="selectDisk">
+      <div class="modalselectDiskBox" id="selectDiskBox" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document" style="margin-top: 120px;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+              <h4 class="modal-title">Выбрать устройство</h4>
+            </div>
+            <div class="modal-body">
+              <div class="diskList" id="diskList">
+                <!-- <div class="diskListItem" data-path="">
+                  <div class="scratch-ul-img">
+                    <img src="../../web/static/images/moban/HaodaPython.jpg" alt="">
+                  </div>
+                  <p class="scratch-p">HaodaPython</p>
+                </div>
+                <div class="diskListItem">
+                  <div class="scratch-ul-img">
+                    <img src="../../web/static/images/moban/HaodaPython.jpg" alt="">
+                  </div>
+                  <p class="scratch-p">HaodaPython</p>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </template>
+    <template id="selectDiskRun">
+    <div class="modalselectDiskBox" id="selectDiskBoxRun" tabindex="-1" role="dialog">
+      <div class="modal-dialog" role="document" style="margin-top: 120px;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Выбрать устройство</h4>
+          </div>
+          <div class="modal-body">
+            <div class="diskList" id="diskListRun">
+              <!-- <div class="diskListItem" data-path="">
+                <div class="scratch-ul-img">
+                  <img src="../../../web/static/images/moban/HaodaPython.jpg" alt="">
+                </div>
+                <p class="scratch-p">HaodaPython</p>
+              </div>
+              <div class="diskListItem">
+                <div class="scratch-ul-img">
+                  <img src="../../../web/static/images/moban/HaodaPython.jpg" alt="">
+                </div>
+                <p class="scratch-p">HaodaPython</p>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</template>
+    <template id="choose_board_modal">
+  <div class="choose_board" id="choose_board">
+    <!-- 
+    <label for="stc8">
+      <input type="checkbox" value="stc8" name="twboard"> <i>STC8</i>
+    </label> -->
+  </div>
+  
+</template>
+<template id="aiAgentModal">
+  <div class="ai-assistant-icon" id="aiAssistantIcon"><img src="../blockly/static/img/aiEditor.png"></div>
+    <div class="ai-assistant-modal" id="aiAssistantModal">
+        <div class="ai-assistant-backdrop"></div>
+        <div class="ai-assistant-window" id="aiAssistantWindow">
+        <div class="ai-assistant-header" id="aiAssistantHeader">
+            <h4>Помощник по программированию</h4>
+            <div class="ai-assistant-controls">
+                <!-- 「−」隐藏：只藏窗口，会话保留。
+                     ai_assistant_snap.js 按 #aiAssistantHeader button 把按钮排除在拖拽逻辑外，
+                     新增按钮请沿用 button 标签。 -->
+                <button class="ai-assistant-hide" id="aiAssistantHide" onclick="closeAiAssistant()" title="Скрыть окно. Нажмите значок ИИ, чтобы продолжить диалог.">&minus;</button>
+            </div>
+        </div>
+        <div class="ai-assistant-body">
+            <iframe id="aiAssistantFrame" src="../blockly/Agent/chat_template.html"></iframe>
+        </div>
+        <div class="ai-assistant-resize ai-assistant-resize--tl" data-dir="nw" title="Изменить размер окна"></div>
+        <div class="ai-assistant-resize ai-assistant-resize--tr" data-dir="ne" title="Изменить размер окна"></div>
+        <div class="ai-assistant-resize ai-assistant-resize--bl" data-dir="sw" title="Изменить размер окна"></div>
+        <div class="ai-assistant-resize ai-assistant-resize--br" data-dir="se" title="Изменить размер окна"></div>
+        </div>
+    </div>
+    
+</template>
+    <template id="speechConversionModule">
+    <style>
+        /* 主板选择弹窗：去掉 Bootstrap 的 fade/slide 过渡，避免弱机上显示/关闭时卡顿顿挫感 */
+        #boardSelect.modal {
+            transition: none !important;
+        }
+        #boardSelect.modal .modal-dialog {
+            transform: none;
+            transition: none !important;
+        }
+        /* 背景遮罩也立即出现/消失，不渐变 */
+        .modal-backdrop { transition: none !important; }
+        /* 整体模态框设置 */
+        #speechConversionOut .modal-lg { width: 900px; }
+        
+        /* 列表容器：改为 Flex 纵向布局，统一控制滚动 */
+        #speechConversionOut .file-list { 
+            display: flex; 
+            flex-direction: column;
+            height: 320px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        /* 表头样式 */
+        #speechConversionOut .file-list-header {
+            display: flex;
+            background: #f7f7f7;
+            border-bottom: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+        #speechConversionOut .file-list-header > div {
+            flex: 1;
+            padding: 10px 15px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* 内容区域：左右并列，共用同一个滚动条 */
+        #speechConversionOut .file-list-body {
+            display: flex;
+            flex: 1;
+            overflow-y: auto; 
+        }
+        #speechConversionOut .file-list-body > div {
+            flex: 1;
+            min-width: 0; /* 防止文件名过长导致布局错乱 */
+            border-right: 1px solid #eee;
+        }
+        #speechConversionOut .file-list-body > div:last-child {
+            border-right: none;
+        }
+
+        /* 列表项基础样式 */
+        #audioContainer, #audioContainerNew { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+        }
+        
+        /* 核心对齐逻辑：让新旧列表项具备相同的最小高度、边距和边框 */
+        .audio-item, .audio-item-new { 
+            padding: 8px 15px; 
+            border-bottom: 1px solid #eee; 
+            display: flex; 
+            align-items: center;
+            justify-content: space-between; 
+            min-height: 42px; /* 统一最小高度，保证完美对齐 */
+            box-sizing: border-box;
+        }
+        .audio-item:hover { background: #f9f9f9; }
+        
+        .audio-item .name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-right: 10px;
+        }
+        
+        /* 替换按钮样式优化 */
+        .btn-replace { 
+            padding: 3px 12px; 
+            font-size: 12px; 
+            cursor: pointer; 
+            border: 1px solid #ccc;
+            background: #fff;
+            border-radius: 3px;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .btn-replace:hover {
+            background: #e6e6e6;
+            border-color: #aaa;
+        }
+        
+        /* 替换成功状态样式 */
+        .success { 
+            color: #28a745; 
+            font-weight: bold; 
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* 进度条容器 */
+        #progressContainer { margin-top: 15px; }
+        .pending { color: #999; font-size: 12px; font-style: italic; }
+
+    </style>
+
+    <div class="modal" id="speechConversionOut" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Замена голоса</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="file-list">
+                        <!-- 表头：固定在顶部 -->
+                        <div class="file-list-header">
+                            <div>Исходные файлы</div>
+                            <div>Файлы для замены (MP3, WAV, M4A)</div>
+                        </div>
+                        <!-- 内容区：左右两列共用同一个滚动条 -->
+                        <div class="file-list-body">
+                            <!-- 左侧：原文件 -->
+                            <div class="col-left">
+                                <ul id="audioContainer"></ul>
+                            </div>
+                            <!-- 右侧：替换后的文件 -->
+                            <div class="col-right">
+                                <ul id="audioContainerNew"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="progressContainer" style="display:none; margin-top:15px;">
+                        <div class="progress">
+                            <div id="progressBar" class="progress-bar" style="width:0%">0%</div>
+                        </div>
+                        <p id="progressMessage" class="text-center"></p>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button class="btn btn-success" id="coverVoiceFileBtn">Заменить всё</button>
+                        <button class="btn btn-warning" id="delVoiceFileBtn">Сброс</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+    <!-- 引入 JS -->
+    <!--  -->
+    
+</template>
+
+<template id="telLogModal">
+    <div class="modal bs-example-modal" id='telLog' tabindex="-1" role="dialog">
+      <div class="modal-dialog telLogBox" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Войти по телефону</h4>
+          </div>
+          <div class="modal-body">
+            <div class="tel-box">
+              <label for="">Номер телефона</label>
+              <input data-val="true" data-val-required="Введите номер телефона" id="log_phone" name="phone" type="text" value="" />
+            </div>
+            <div class="code-boxs">
+              <label for="">Код проверки</label>
+              <input type="text" id="checklogCode" name="checkCode" />
+              <input id="btnSendLogCode" class="btn btn-info" type="button" value="Получить код"
+                onClick="sendtelMessage('bd')" />
+            </div>
+            <div class="code-boxs savePsdBox">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning logTelBtn">Войти</button>
+            <button type="button" class="btn jumpToAccountLoginBtn">Войти по логину</button>
+          </div>
+        </div>
+      </div>
+
+  </template>
+
+</templates>

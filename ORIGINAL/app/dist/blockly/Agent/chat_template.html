@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天问 AI Agent</title>
+    <link rel="stylesheet" href="chat_style.css">
+    <script src="marked.min.js"></script>
+    <script src="qwebchannel.js"></script>
+    <script src="chat_script.js"></script>
+</head>
+<body>
+    <div class="settings-bar" id="settingsBar">
+        <div class="conn-group" id="connGroup"></div>
+        <div class="settings-right">
+            <button class="btn btn-settings" id="historyBtn" onclick="toggleHistoryPanel()">🕘 历史记录</button>
+            <button class="btn btn-settings" id="settingsBtn" onclick="toggleSettings()">⚙️ 设置</button>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome">
+                    <div class="welcome-icon"><img src="../static/img/aiEditor.png"><h1>天问 AI Agent</h1></div>
+                    <p id="welcomeText">开始对话吧！输入您的指令，AI 将为您提供帮助。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-container">
+            <div class="input-box" id="inputBox">
+                <div class="input-editor" id="inputArea" contenteditable="true" data-placeholder="输入指令... (Shift+Enter换行，Enter发送)"></div>
+                <div class="attach-list" id="attachList"></div>
+            </div>
+            <div class="button-bar">
+                <button class="btn btn-attach" id="attachBtn" onclick="selectFiles()" title="附加图片/PDF/TXT">📎 附件</button>
+                <button class="btn btn-prompts" id="promptsBtn" onclick="togglePromptPanel()" title="快捷提示词">💡 提示词</button>
+                <div class="model-select-wrap" id="modelSelectWrap">
+                    <button type="button" class="model-select-btn" id="modelSelectBtn" disabled title="选择大模型类型">
+                        <span class="model-select-name" id="modelSelectName">加载中...</span>
+                        <span class="model-select-ratio" id="modelSelectRatio" style="display:none;"></span>
+                        <span class="model-select-caret">▾</span>
+                    </button>
+                    <!-- 隐藏 select 仍是唯一状态源：value/options/change 事件均由它承载 -->
+                    <select id="modelSelect" style="display:none;">
+                        <option value="">加载中...</option>
+                    </select>
+                    <div class="model-menu" id="modelMenu"></div>
+                </div>
+                <button class="btn btn-run" id="runBtn" onclick="runTask()">执行</button>
+                <button class="btn btn-stop" id="stopBtn" onclick="stopTask()" disabled>停止</button>
+                <button class="btn btn-clear" id="clearBtn" onclick="newChat()">新对话</button>
+            </div>
+            <!-- 快捷提示词面板 -->
+            <div class="prompt-panel" id="promptPanel">
+                <div class="prompt-panel-header">
+                    <span>💡 快捷提示词</span>
+                    <button class="prompt-panel-close" onclick="togglePromptPanel()">×</button>
+                </div>
+                <div class="prompt-panel-body" id="promptPanelBody"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="status-bar" id="statusBar">
+        <span id="statusText">就绪</span>
+        <div class="context-usage" id="contextUsage">
+            <span class="context-usage-label">📊 上下文</span>
+            <div class="context-usage-track">
+                <div class="context-usage-fill" id="contextUsageFill"></div>
+            </div>
+            <span class="context-usage-text" id="contextUsageText">0 / 1M</span>
+            <span class="context-usage-percent" id="contextUsagePercent">0%</span>
+        </div>
+    </div>
+    
+    <!-- 设置界面 -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h2>设置</h2>
+            <button class="btn btn-close" onclick="toggleSettings()">×</button>
+        </div>
+        <div class="settings-content">
+            <div class="settings-section">
+                <h3>外观设置</h3>
+                <div class="setting-item">
+                    <label>字体大小:</label>
+                    <select id="fontSizeSelect">
+                        <option value="12">12px</option>
+                        <option value="13">13px</option>
+                        <option value="14" selected>14px</option>
+                        <option value="15">15px</option>
+                        <option value="16">16px</option>
+                        <option value="18">18px</option>
+                        <option value="20">20px</option>
+                    </select>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>模型设置</h3>
+                <div class="setting-item">
+                    <label>思考模式:</label>
+                    <label class="switch">
+                        <input type="checkbox" id="thinkingModeToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item setting-hint">
+                    <span>开启后模型会展示推理过程，关闭可加快响应</span>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3>上下文压缩</h3>
+                <div class="setting-item">
+                    <label>压缩阈值:</label>
+                    <select id="compressionThresholdSelect">
+                        <option value="131072">128K</option>
+                        <option value="262144">256K</option>
+                        <option value="524288">512K</option>
+                        <option value="1048576" selected>1M</option>
+                    </select>
+                </div>
+                <div class="setting-item setting-hint">
+                    <span>达到阈值的 70% 时自动压缩早期对话</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 历史记录界面 -->
+    <div class="history-panel" id="historyPanel">
+        <div class="history-header">
+            <h2>🕘 历史记录</h2>
+            <div class="history-header-actions">
+                <button class="btn btn-history-refresh" id="historyRefreshBtn" onclick="loadHistoryList()">刷新</button>
+                <button class="btn btn-close" onclick="toggleHistoryPanel()">×</button>
+            </div>
+        </div>
+        <div class="history-tip">最多显示 50 条会话 · 点击会话可继续对话</div>
+        <div class="history-list" id="historyList">
+            <div class="history-loading">加载中...</div>
+        </div>
+    </div>
+
+    <!-- 历史记录界面遮罩 -->
+    <div class="settings-overlay" id="historyOverlay" onclick="toggleHistoryPanel()"></div>
+
+    <!-- 设置界面遮罩 -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="toggleSettings()"></div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>h2b - 头文件转积木库生成器</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ════════════ 左栏：设置 ════════════ -->
+        <aside id="settings-panel">
+            <div class="panel-title">设置</div>
+            <div class="panel-body">
+                <div class="form-row" id="row-headers">
+                    <label>头文件: <span class="required-star">*</span></label>
+                    <button id="btn-select-headers" class="file-btn">选择头文件...</button>
+                    <div id="header-label" class="hint">未选择（可多选）</div>
+                    <div id="header-list" class="header-list"></div>
+                </div>
+                <div class="form-row" id="row-label">
+                    <label for="label-input">中文名称: <span class="required-star">*</span></label>
+                    <input type="text" id="label-input" placeholder="如: ST7789彩屏, DS18B20">
+                </div>
+                <div class="form-row" id="row-libname">
+                    <label for="libname-input">英文名称: <span class="required-star">*</span></label>
+                    <input type="text" id="libname-input" placeholder="自动提取文件名">
+                </div>
+                <div class="form-row" id="row-core">
+                    <label for="core-select">MCU核心: <span class="required-star">*</span></label>
+                    <select id="core-select"><option value="">加载中...</option></select>
+                </div>
+                <div class="form-row">
+                    <label for="lang-input">目标语言:<span class="required-star">*</span></label>
+                    <select id="lang-input">
+                        <option value="arduino">C/C++</option>
+                        <option value="python">Python</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>封面图片:</label>
+                    <div id="cover-preview-wrap">
+                        <img id="cover-preview" src="" alt="">
+                        <button id="btn-select-cover" class="file-btn">选择封面...</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="author-input">作者:</label>
+                    <input type="text" id="author-input" placeholder="可选">
+                </div>
+                <div class="form-row">
+                    <label for="color-input">颜色色相:</label>
+                    <input type="number" id="color-input" min="0" max="360" value="260">
+                </div>
+            </div>
+            <div class="panel-footer">
+                <div id="progress-label" class="hint">就绪</div>
+                <div id="progress-bar"><div id="progress-fill"></div></div>
+                <button id="btn-start" class="primary-btn">开始生成</button>
+                <button id="btn-import-lib" class="secondary-btn">导入库修改</button>
+                <button id="btn-export" class="secondary-btn" disabled>导出用户库</button>
+            </div>
+        </aside>
+
+        <!-- ════════════ 中栏：AI 对话 ════════════ -->
+        <main id="chat-panel">
+            <div class="panel-title">AI 对话</div>
+            <div id="chat-scroll">
+                <div id="chat-container">
+                    <div class="chat-welcome">
+                        <div class="chat-welcome-icon">🤖</div>
+                        <p>选择头文件并点击"开始生成"，或使用下方输入区与 AI 对话修改积木</p>
+                    </div>
+                </div>
+            </div>
+            <div id="input-area">
+                <div id="input-box">
+                    <textarea id="chat-input" placeholder="输入修改意见或问题... (Shift+Enter换行, Enter发送)" rows="2"></textarea>
+                </div>
+                <div id="input-buttons">
+                    <button id="btn-send" class="primary-btn">发送</button>
+                    <button id="btn-stop-chat" class="danger-btn" style="display:none;">停止</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ════════════ 右栏：文件预览 ════════════ -->
+        <aside id="viewer-panel">
+            <div class="panel-title">
+                <span>预览 (⚠️：积木预览状态只显示单个引脚名称，其他引脚在真实应用中可见。)</span>
+                <button id="btn-refresh-preview" class="title-btn" title="重新注入积木并刷新预览">刷新预览</button>
+            </div>
+            <div id="tabs">
+                <div class="tab active" data-tab="preview">积木预览</div>
+                <div class="tab" data-tab="blocks.js">blocks.js</div>
+                <div class="tab" data-tab="generators.js">generators.js</div>
+                <div class="tab" data-tab="toolbox.xml">toolbox.xml</div>
+                <div class="tab" data-tab="config.json">config.json</div>
+            </div>
+            <div id="tab-content">
+                <div class="code-pane active" data-tab="preview" id="preview-pane">
+                    <div id="preview-error"></div>
+                    <div id="blockly-container"></div>
+                    <div id="code-header"><span>生成的代码</span></div>
+                    <pre id="code-output">// 拖拽积木到工作区查看生成的代码</pre>
+                </div>
+                <pre class="code-pane editable" data-tab="blocks.js" contenteditable="true"></pre>
+                <pre class="code-pane editable" data-tab="generators.js" contenteditable="true"></pre>
+                <pre class="code-pane editable" data-tab="toolbox.xml" contenteditable="true"></pre>
+                <pre class="code-pane editable" data-tab="config.json" contenteditable="true"></pre>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Blockly 核心（复用本工程已有资源） -->
+    <script src="../blockly/static/js/jquery-2.1.4.min.js"></script>
+    <script src="../blockly/blockly_compressed.js"></script>
+    <script src="../blockly/blocks_compressed.js"></script>
+    <script src="../blockly/msg/js/zh-hans.js"></script>
+    <!-- Markdown 渲染 -->
+    <script src="../blockly/Agent/marked.min.js"></script>
+    <!-- QWebChannel 桥接 -->
+    <script src="qwebchannel.js"></script>
+    <!-- 登录态统一同步模块（主界面与 h2b 共用） -->
+    <script src="../../web/static/js/login-sync.js"></script>
+    <!-- h2b 前端逻辑 -->
+    <script src="pin-blocks.js"></script>
+    <script src="app.js"></script>
+
+    <!-- 账号登录模态框 -->
+    <div class="modal bs-example-modal-sm" id='myModalLog' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h4 class="modal-title">登录</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="inputItem">
+                        <label for="">用户名</label>
+                        <input type="text" class="sign-in-username">
+                    </div>
+                    <div class="inputItem">
+                        <label for="">密码</label>
+                        <input type="password" class="sign-in-psd">
+                    </div>
+                    <div class="inputItem savePsdBox">
+                        <div class="remember-password">
+                            <input type="checkbox" name="savePsd" id="savePsd">
+                            <label for="">记住密码</label>
+                        </div>
+                        <a href="javascript:void(0)" id="forgetPassword" class="forgetPassword">忘记密码</a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-warning signIn">登录</button>
+                    <button type="button" class="btn btn-warning telLogin">手机号登录</button>
+                    <button type="button" class="btn registBtn">免费注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- 手机号登录模态框 -->
+        <div class="modal bs-example-modal" id="telLog" tabindex="-1" role="dialog">
+            <div class="modal-dialog telLogBox" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h4 class="modal-title">手机号登录</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="tel-box">
+                            <label for="">手机号码</label>
+                            <input data-val="true" data-val-required="请输入手机号码" id="log_phone" name="phone" type="text" value="" />
+                        </div>
+                        <div class="code-boxs">
+                            <label for="">验证码</label>
+                            <input type="text" id="checklogCode" name="checkCode" />
+                            <input id="btnSendLogCode" class="btn btn-info" type="button" value="获取验证码" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-warning logTelBtn">登录</button>
+                        <button type="button" class="btn jumpToAccountLoginBtn">使用帐号登录</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 实名认证模态框 -->
+        <div class="modal bs-example-modal" id="checkPhone" tabindex="-1" role="dialog">
+            <div class="modal-dialog checkPhoneBox" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h4 class="modal-title">手机号实名认证</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="tel-box">
+                            <label for="">手机号码</label>
+                            <input data-val="true" data-val-required="请输入手机号码" id="phone" name="phone" type="text" value="" />
+                        </div>
+                        <div class="code-boxs">
+                            <label for="">验证码</label>
+                            <input type="text" id="checkCode" name="checkCode" />
+                            <input id="btnSendCode" class="btn btn-warning" type="button" value="获取验证码" />
+                        </div>
+                        <div class="code-boxs">
+                            <input class="checkPhoneBtn btn btn-info" type="submit" value="确定" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

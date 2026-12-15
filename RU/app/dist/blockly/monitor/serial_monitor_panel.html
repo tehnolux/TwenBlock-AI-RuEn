@@ -1,0 +1,265 @@
+<!--
+  serial_monitor_panel.html
+  串口监视器面板 DOM 片段（公共模块）—— 从 tw32f003/index.html 抽取
+
+  说明：
+  - 本文件是「IDE 内嵌串口监视器面板」的单一可信源（single source of truth）。
+  - 各主板（ch32v003 / tw32f003 / ...）的 index.html 直接内联本片段内容到
+    <div id="serialMonitorPanel" class="collapsed"> ... </div> 中，
+    即可复用同一套面板，无需在每个板页面重复维护。
+  - 之所以内联而非运行时 XHR 注入：主板页面以 file:// 协议加载（见 main.py
+    browser.load(QUrl("file:///" + ...))），浏览器对 file:// 的 XHR 同源限制
+    会导致运行时注入失败，内联是最可靠的复用方式。
+  - 面板内所有 id（smPort / smBaudRate / ...）由 serial_monitor.js 的
+    SerialMonitor.init() 绑定，必须原样保留。
+
+  布局依赖（由对应主板 index.html 的 .flex1 提供）：
+    #panelLeft | #splitter1 | #panelCenter | #splitter2 | #serialMonitorPanel
+-->
+<!-- ===== 波形交互样式（cursor 提示 + 右键菜单） ===== -->
+<style>
+    #smWaveformCanvas.active { cursor: crosshair; }
+    #smWaveformCanvas.active.dragging { cursor: ew-resize; }
+    #smWaveformCanvas.active.dragging-y { cursor: ns-resize; }
+
+    .sm-wave-ctx-menu {
+        position: fixed; /* 相对视口定位，与 clientX/clientY 一致；配合 JS 里的视口边界 clamp 防止菜单溢出被裁切 */
+        z-index: 99999;
+        min-width: 150px;
+        padding: 4px 0;
+        background: #1e2430;
+        border: 1px solid #3a4252;
+        border-radius: 6px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+        font-size: 13px;
+        color: #e6e9ef;
+        user-select: none;
+    }
+    .sm-wave-ctx-item {
+        padding: 7px 16px;
+        cursor: pointer;
+        white-space: nowrap;
+        line-height: 1.3;
+    }
+    .sm-wave-ctx-item:hover {
+        background: #2a3343;
+        color: #fff;
+    }
+
+    /* 波形点击查看坐标：提示框 */
+    .sm-wave-tip {
+        position: fixed;
+        z-index: 99998;
+        pointer-events: none;
+        padding: 6px 10px;
+        background: rgba(20, 26, 38, 0.92);
+        border: 1px solid #4a90d9;
+        border-radius: 6px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+        font-size: 12px;
+        line-height: 1.5;
+        color: #eaf2ff;
+        white-space: nowrap;
+        user-select: none;
+    }
+    .sm-wave-tip .tip-frame { color: #8fd3ff; font-weight: 600; }
+    .sm-wave-tip .tip-ch { color: #c9d4e3; }
+</style>
+
+<!-- ===== 配置区（Grid 对齐） ===== -->
+<div class="sm-config-section">
+    <div class="sm-config-title-row">
+        <span class="sm-config-title"><span class="glyphicon glyphicon-cog sm-icon-cog" aria-hidden="true"></span> Настройки порта</span>
+    </div>
+    <div class="sm-config-grid">
+        <!-- 第一行 -->
+        <div class="sm-config-row">
+            <div class="sm-config-fields">
+                <div class="sm-field">
+                    <span class="sm-field-label">Порт</span>
+                    <select id="smPort">
+                        <option value="">Нет связи</option>
+                    </select>
+                </div>
+                <div class="sm-field">
+                    <span class="sm-field-label">Скорость, бод</span>
+                    <select id="smBaudRate">
+                        <option value="1200">1200</option>
+                        <option value="2400">2400</option>
+                        <option value="4800">4800</option>
+                        <option value="9600">9600</option>
+                        <option value="19200">19200</option>
+                        <option value="38400">38400</option>
+                        <option value="57600">57600</option>
+                        <option value="115200" selected>115200</option>
+                        <option value="230400">230400</option>
+                        <option value="460800">460800</option>
+                        <option value="921600">921600</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="sm-config-row-right" style="justify-self: end;">
+            <button id="smConnectBtn">
+                <span class="sm-connect-dot sm-dot-disconnected"></span>
+                <span id="smConnectText">Открыть порт</span>
+            </button>
+        </div>
+
+        <!-- 第二行 -->
+        <div class="sm-config-row sm-config-row-nowrap">
+            <div class="sm-config-fields">
+                <div class="sm-field">
+                    <span class="sm-field-label">Биты данных</span>
+                    <select id="smDataBits">
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8" selected>8</option>
+                    </select>
+                </div>
+                <div class="sm-field">
+                    <span class="sm-field-label">Стоп-биты</span>
+                    <select id="smStopBits">
+                        <option value="1" selected>1</option>
+                        <option value="1.5">1.5</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+                <div class="sm-field">
+                    <span class="sm-field-label">Чётность</span>
+                    <select id="smParity">
+                        <option value="none" selected>Нет</option>
+                        <option value="odd">Нечётная</option>
+                        <option value="even">Чётная</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="sm-config-row-right" style="justify-self: start;">
+            <label class="sm-signal-label">
+                <input type="checkbox" id="smDTR" /> DTR
+            </label>
+            <label class="sm-signal-label">
+                <input type="checkbox" id="smRTS" /> RTS
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 接收区 ===== -->
+<div class="sm-recv-section">
+    <div class="sm-section-header">
+        <span class="sm-section-title"><span class="glyphicon glyphicon-download-alt sm-icon-download" aria-hidden="true"></span> Приём</span>
+        <div class="sm-tabs">
+            <button class="sm-tab active" data-tab="data">Данные</button>
+            <button class="sm-tab" data-tab="waveform">График</button>
+        </div>
+        <div class="sm-section-actions">
+            <span id="smDataModeActions">
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smHexRecv" /> HEX
+                </label>
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smTimestamp" /> Метки времени
+                </label>
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smShowSent" /> Показывать отправленные данные
+                </label>
+            </span>
+            <span id="smWaveModeActions" style="display:none;">
+                <button class="sm-tool-btn" id="smWaveResetBtn" title="Сбросить вид графика"><span class="glyphicon glyphicon-refresh sm-icon-refresh" aria-hidden="true"></span> Сброс</button>
+            </span>
+            <button class="sm-tool-btn" id="smClearRecvBtn"><span class="glyphicon glyphicon-trash sm-icon-trash" aria-hidden="true"></span> Очистить</button>
+        </div>
+    </div>
+
+    <div class="sm-output-wrap">
+        <div id="smOutput"></div>
+        <canvas id="smWaveformCanvas"></canvas>
+    </div>
+</div>
+
+<!-- ===== 文件进度 ===== -->
+<div class="file-progress-wrap" id="fileProgressWrap">
+    <div class="file-progress-row">
+        <span style="font-size:12px;color:#008CFF;font-weight:500;"><span class="glyphicon glyphicon-time sm-icon-time" aria-hidden="true"></span> Отправка</span>
+        <span id="fileNameDisplay" style="font-size:11px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">file.bin</span>
+        <div style="flex:1;"></div>
+        <button id="smStopFileBtn">Стоп</button>
+    </div>
+    <div class="file-progress-row">
+        <div class="file-progress-bar-bg">
+            <div class="file-progress-bar-fill" id="progressFill"></div>
+        </div>
+        <span class="file-progress-text" id="progressPercent">0%</span>
+    </div>
+</div>
+
+<!-- ===== 发送区 ===== -->
+<div class="sm-send-section">
+    <div class="sm-section-header">
+        <span class="sm-section-title"><span class="glyphicon glyphicon-upload sm-icon-upload" aria-hidden="true"></span> Передача</span>
+        <div class="sm-tabs">
+            <button class="sm-tab sm-send-tab active" data-send-tab="single">Одна</button>
+            <button class="sm-tab sm-send-tab" data-send-tab="multi">Несколько</button>
+        </div>
+    </div>
+
+    <!-- 单条 -->
+    <div class="sm-send-content active" id="smSendSingleView">
+        <div class="sm-single-body">
+            <textarea id="smSendInput" placeholder="Введите сообщение и нажмите Enter"></textarea>
+            <div class="sm-single-buttons">
+                <button class="sm-btn-primary" id="smSendBtn">Отправить</button>
+                <button class="sm-btn-secondary" id="smClearSendBtn">Очистить</button>
+            </div>
+        </div>
+        <div class="sm-single-actions">
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smHexSend" /> HEX
+            </label>
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smSendNewLine" checked /> Новая строка
+            </label>
+            <span class="sm-auto-send-group">
+                <label class="sm-checkbox-label">
+                    <input type="checkbox" id="smAutoSend" /> По таймеру
+                </label>
+                <input type="number" id="smAutoSendInterval" value="1000" /> ms
+            </span>
+            <span id="selectedFileName" style="font-size:11px;color:#666;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;margin-left:auto;">Не выбрано</span>
+            <button class="sm-tool-btn" id="smOpenFileBtn"><span class="glyphicon glyphicon-folder-open sm-icon-folder" aria-hidden="true"></span> Открыть</button>
+            <button class="sm-tool-btn" id="smSendFileBtn"><span class="glyphicon glyphicon-upload sm-icon-upload" aria-hidden="true"></span> Файл</button>
+        </div>
+    </div>
+
+    <!-- 多条 -->
+    <div class="sm-send-content" id="smSendMultiView">
+        <div class="sm-multi-grid" id="multiGrid">
+            <!-- 动态生成 -->
+        </div>
+        <div class="sm-send-options sm-send-options-bordered">
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smHexSend2" /> HEX
+            </label>
+            <label class="sm-checkbox-label">
+                <input type="checkbox" id="smSendNewLine2" checked /> Новая строка
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 底部状态栏 ===== -->
+<div class="sm-footer">
+    <div class="sm-footer-status">
+        <span id="smStatusIcon" class="sm-status-icon sm-status-disconnected"></span>
+        <span id="smStatusText">Нет связи</span>
+    </div>
+    <div class="sm-footer-stats">
+        <span>RX <b id="rxCount">0</b></span>
+        <span>TX <b id="txCount">0</b></span>
+    </div>
+</div>
+<!-- 隐藏 file input -->
+<input type="file" id="fileInput" style="display:none;" />

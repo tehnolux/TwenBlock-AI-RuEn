@@ -1,0 +1,1 @@
+Blockly.Blocks.adc_read_analog={init:function(){this.jsonInit({message0:"Читать ADC0 (P7) аналоговое значение",output:"Number",colour:32,tooltip:"Прочитайте аналоговое входное значение для вывода ADC0 GPIO (соответствует P7)",helpUrl:""})}};

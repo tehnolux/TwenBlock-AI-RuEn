@@ -1,0 +1,1225 @@
+<templates>
+    <template id="loginModal">
+    <div class="modal bs-example-modal-sm" id='myModalLog' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h4 class="modal-title">登录</h4>
+          </div>
+          <div class="modal-body">
+            <div class="inputItem">
+              <label for="">用户名</label>
+              <input type="text" class="sign-in-username">
+            </div>
+            <div class="inputItem">
+              <label for="">密码</label>
+              <input type="password" class="sign-in-psd">
+            </div>
+            <div class="inputItem savePsdBox">
+              <div class="remember-password">
+                <input type="checkbox" name="savePsd" id="savePsd">
+                <label for="">记住密码</label>
+              </div>
+              <a href="javascript:void(0)" class="forgetPassword">忘记密码</a>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning signIn" id="signIn">登录</button>
+            <button type="button" class="btn btn-warning telLogin">手机号登录</button>
+            <button type="button" class="btn registBtn" id="registBtn">免费注册</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </template>
+    <template id="checkPhoneModal">
+    <div class="modal bs-example-modal" id='checkPhone' tabindex="-1" role="dialog">
+      <div class="modal-dialog checkPhoneBox" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h4 class="modal-title">手机号实名认证</h4>
+          </div>
+          <div class="modal-body">
+            <div class="tel-box">
+              <label for="">手机号码</label>
+              <input data-val="true" data-val-required="请输入手机号码" id="phone" name="phone" type="text" value="" />
+            </div>
+            <div class="code-boxs">
+              <label for="">验证码</label>
+              <input type="text" id="checkCode" name="checkCode" size="6" />
+              <input id="btnSendCode" class="btn btn-warning" type="button" value="获取验证码" />
+            </div>
+            <div class="code-boxs">
+              <input class="checkPhoneBtn btn btn-info" type="submit" value="确定" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+  </template>
+
+
+    <template id="cutKeyList">
+    <div class="modal bs-example-modal" id='keyBoard' tabindex="-1" role="dialog">
+      <div class="modal-dialog modal" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">快捷键</h4>
+          </div>
+          <div class="modal-body">
+            <h3>图形编程&字符编程快捷键</h3>
+            <p>
+              复制 copy : Ctrl-C <br>
+              粘贴 paste : Ctrl-V <br>
+              剪切 cut : Ctrl-X <br>
+              删除 delete :Delete <br>
+              撤销 undo : Ctrl-Z <br>
+              恢复 redo : Ctrl-Shift-Z <br>
+            </p>
+            <h3> 字符编程快捷键</h3>
+            <p>
+              全选 selectall : Ctrl-A <br>
+              查找下一个 findnext : Ctrl-K <br>
+              查找上一个 findprevious : Ctrl-Shift-K <br>
+              选择或查找下一个 selectOrFindNext : Alt-K <br>
+              选择或查找上一个 selectOrFindPrevious : Alt-Shift-K <br>
+              查找 find : Ctrl-F <br>
+              选择到开头 selecttostart : Ctrl-Shift-Home <br>
+              前往开头 gotostart : Ctrl-Home <br>
+              向上选择 selectup : Shift-Up <br>
+              向上一行 golineup : Up <br>
+              选择到结尾 selecttoend : Ctrl-Shift-End <br>
+              前往结尾 gotoend : Ctrl-End <br>
+              向下选择 selectdown : Shift-Down <br>
+              向下一行 golinedown : Down <br>
+              展开/折叠 unfold/fold : Alt-Shift-L <br>
+              前往这行开头 gotolinestart : Home <br>
+              向左移动 gotoleft : Left <br>
+              前往这行结尾 gotolineend : End <br>
+              向右移动 gotoright : Right <br>
+              向上滚动页面 scrollup : Ctrl-Up <br>
+              向下滚动页面 scrolldown : Ctrl-Down <br>
+              选择到这行开头 selectlinestart : Shift-Home <br>
+              选择到这行结尾 selectlineend : Shift-End <br>
+              跳转至匹配的括号 jumptomatching : Ctrl-P <br>
+              选择匹配的括号 selecttomatching : Ctrl-Shift-P <br>
+              扩展至匹配的括号 expandToMatching : Ctrl-Shift-M <br>
+              删除一行 removeline : Ctrl-D <br>
+              复制一行 duplicateSelection : Ctrl-Shift-D <br>
+              排列行 sortlines : Ctrl-Alt-S <br>
+              注释行 togglecomment : Ctrl-/ <br>
+              注释块 toggleBlockComment : Ctrl-Shift-/ <br>
+              将选中的数字加一 modifyNumberUp : Ctrl-Shift-Up <br>
+              将选中的数字减一 modifyNumberDown : Ctrl-Shift-Down <br>
+              替换 replace : Ctrl-H <br>
+              向上复制这一行 copylinesup : Alt-Shift-Up <br>
+              将这行向上移动 movelinesup : Alt-Up <br>
+              向下复制这一行 copylinesdown : Alt-Shift-Down <br>
+              将这一行向下移动 movelinesdown : Alt-Down <br>
+              退格 backspace : Backspace <br>
+              剪切或删除 cut_or_delete : Shift-Delete <br>
+              删除至行首 removetolinestart : Alt-Backspace <br>
+              删除至行尾 removetolineend : Alt-Delete <br>
+              删除左边的单词 removewordleft : Ctrl-Backspace <br>
+              删除右边的单词 removewordright : Ctrl-Delete <br>
+              向左缩进 outdent : Shift-Tab <br>
+              向右缩进 indent : Tab <br>
+              整行向左缩进 blockoutdent : Ctrl-[ <br>
+              整行向右缩进 blockindent : Ctrl-] <br>
+              转为大写 touppercase : Ctrl-U <br>
+              转为小写 tolowercase : Ctrl-Shift-U <br>
+              选中整行 expandtoline : Ctrl-Shift-L <br>
+              在上方插入指针 addCursorAbove : Ctrl-Alt-Up <br>
+              在下方插入指针 addCursorBelow : Ctrl-Alt-Down <br>
+              在上方插入唯一指针 addCursorAboveSkipCurrent : Ctrl-Alt-Shift-Up <br>
+              在下方插入唯一指针 addCursorBelowSkipCurrent : Ctrl-Alt-Shift-Down <br>
+              选择前一个 selectNextBefore : Ctrl-Alt-Shift-Left <br>
+              选择后一个 selectNextAfter : Ctrl-Alt-Shift-Right <br>
+              查找全部 findAll : Ctrl-Alt-K <br>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template id="noticeModal">
+    <div class="modal bs-example-modal" id='noticeBox' tabindex="-1" role="dialog" data-backdrop="static"
+      data-keyboard="false" style="overflow: hidden;">
+      <div class="modal-dialog modal modal-lg" role="document">
+        <div class="modal-content" style="padding-bottom: 2rem;">
+          <div class="modal-header">
+            <button type="button" class="close notice_close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">公告<span class="lastTime"></span></h4>
+            <div id="historyNotice" class="historyNotice">往期公告</div>
+          </div>
+          <div class="modal-body" id="noticeList" style="height: 640px; overflow-y: auto;padding-bottom: 0px;">
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="right_bottom_memu">
+      <div class="right_bottom_menu_top">
+        <div class="corner corner_top"></div>
+        <div class="rectangle_bottom"></div>
+      </div>
+      <div class="right_bottom_menu_bottom" style="display: none;">
+        <div class="corner corner_bottom"></div>
+      </div>
+      <div class="jdc-side" style="display: none;">
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_6" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconzuoyepigai"></i><span>批改作业</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>批改作业</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_4" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconwendang"></i><span>我的作业</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>我的作业</p>
+          </div>
+        </div>
+  
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_2" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconfenxiang"></i><img class="hotGif"
+              src="../../web/static/img/hot.gif"><span>软件分享</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>软件分享</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_3">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconyijianfankui"></i><span>意见反馈</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>意见反馈</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_7" title="图片大小 640*480" style="display: block;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont icontianjia"></i><span>更换背景</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>更换背景</p>
+          </div>
+        </div>
+        <div class="mod_hang_qrcode jdc_feedback_qrcode rbm_8" style="display: none;">
+          <div class="mod_hang_qrcode_btn"><i class="iconfont iconshanchu"></i><span>清除背景</span></div>
+          <div class="mod_hang_qrcode_show">
+            <p>清除背景</p>
+          </div>
+        </div>
+        <div class="mod_hang_appeal">
+          <div class="mod_hang_appeal_btn"><i class="iconfont iconico"></i> <span>扫码进群</span></div>
+          <div class="mod_hang_appeal_show">
+            <ul>
+              <li>
+                <div class="erweima_box">
+                  <img src="../../web/static/img/qq_ico.jpg" alt="">
+                </div>
+                <div class="text_box">
+                  <p>天问五幺技术交流QQ群</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="el-dialog__wrapper" style="display: none;">
+          <div class="el-dialog el-dialog--small" style="top: 15%;">
+            <div class="el-dialog__header"><span class="el-dialog__title"></span>
+              <div type="button" class="el-dialog__headerbtn"><i class="el-dialog__close el-icon el-icon-close"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template id="selectBoard">
+    <div class="modal" id='boardSelect' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">选择主板</h4>
+          </div>
+          <div class="modal-body">
+            <div class="board-category-nav" id="boardCategoryNav">
+              <button class="board-category-btn active" data-category="all">全部</button>
+              <button class="board-category-btn" data-category="asr">ASR系列</button>
+              <button class="board-category-btn" data-category="apm">APM系列</button>
+              <button class="board-category-btn" data-category="stc">STC系列</button>
+              <button class="board-category-btn" data-category="qinheng">WCH系列</button>
+              <button class="board-category-btn" data-category="tianwen">TW系列</button>
+              <button class="board-category-btn" data-category="espressif">ESP系列</button>
+            </div>
+            <div class="adminmoban-scratch-ul" id="boardList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="monitorModule">
+    <div id="side-bar" style="display:none">
+
+      <div id="box-canvans" class="toggel-display">
+        <b class="side-bar-close iconfont iconshanchu"></b>
+        <div class="box-canvans-menu">
+          <!-- 最大值 ：  最小值：   -->
+          <button id="text-model" class="btn-default btn">返回文本模式</button>
+          <div class="ySet">
+            <div class="com-choose-x com-choose-x-switch">
+              <a href="#" class="conState usb-line">
+                <img src="../../web/static/img/usb-line.png" alt="">
+              </a>
+              <a href="#" class="conState usb-line-no">
+                <img src="../../web/static/img/usb-line-no.png" alt="">
+              </a>
+            </div>
+            <label for="yMax">
+              <i>最大值(Y轴)</i>
+              <input type="number" class="numSet" id="yMax">
+            </label>
+            <label for="yMin">
+              <i>最小值(Y轴)</i>
+              <input type="number" class="numSet" id="yMin">
+            </label>
+            <label for="xWidth">
+              <i>采样点数量</i>
+              <input type="number" class="numSet" id="xWidth">
+            </label>
+            <button id="subSet" class="btn-default btn">确定</button>
+            <button id="exportImg" class="btn-default btn">导出图片</button>
+            <button id="chearEchartData" class="btn-default btn">清除缓存数据</button>
+          </div>
+        </div>
+        <div id="drawCanvans" style="height:330px;width:100%;margin-left:10px; margin:0 auto;"></div>
+      </div>
+
+      <div id="box-text">
+        <b class="side-bar-close iconfont iconshanchu" title="关闭串口监视器"></b>
+        <div class="box-text-container">
+          <div>
+            <div id="com-choose-b" tabindex="4" class="dropdown com-choose-x">
+              <a href="#" class="com-choose-x-a" title="连接" id='command-connecting-b' type="button"
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <img src="../blockly/static/img/icon/connect.png" alt="">
+                <span id="comListen">串口选择</span>
+              </a>
+              <ul id="listenComlist" class="dropdown-menu nav-li-hovershow" aria-labelledby="command-connecting-b"></ul>
+
+            </div>
+            <button class="btn-renewCom" id="renewCom">刷新</button>
+            <div class="com-choose-x com-choose-x-switch">
+              <a href="#" id="usbListenStart" class="conState usb-line">
+                <img src="../../web/static/img/usb-line.png" alt="">
+              </a>
+              <a href="#" class="conState usb-line-no">
+                <img src="../../web/static/img/usb-line-no.png" alt="">
+              </a>
+            </div>
+            <p class="editor-sendmsg">
+              <input id="sendIpc_hex_chk" type="checkbox">
+              <label class="label_hex_send" for="sendIpc_hex_chk">十六进制发送</label>
+              <input type="text" id="sendIpc_val">
+              <button class="sendIpc_btn">发送</button>
+              <button class="sendIpc_btn_hex clear_sendIpc_val">清除</button>
+            </p>
+          </div>
+          <div class="show-board-msg"></div>
+          <!-- <button id="start-timeout">开始</button>
+    <button id="clear-timeout">结束</button> -->
+          <div class="control-div">
+            <p>
+              <label for="recvDataNum">接收</label>
+              <input id="recvDataNum" class="recvDataNum" readonly>
+              <button class="btn btn-default" id="clearRecvDataNum">清零</button>
+            </p>
+            <p>
+              <input type="checkbox" id="auot-scroll" checked>
+              <label for="auot-scroll">自动滚屏</label>
+            </p>
+            <p>
+              <input id="hexOf16" type="checkbox">
+              <label for="">十六进制显示</label>
+              &nbsp;&nbsp;
+              <label for="baudRate">波特率</label>
+              <select id="baudRate"></select>
+              <!-- <select id="baudRate" disabled="true"></select> -->
+
+              <select id="ipc-param">
+                <option value="no" selected>no</option>
+                <option value="\n">\n</option>
+                <option value="\r">\r</option>
+                <option value="\r\n">\r\n</option>
+              </select>
+
+            </p>
+            <p><button class="btn btn-default" id="canvas-model">绘图模式</button></p>
+            <p><button class="btn btn-default" id="data-download">数据下载</button></p>
+            <p><button class="btn btn-default" id="clear-show-board-msg">清除缓存数据</button></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </template>
+    <template id="onlineResourceModule">
+    <div class="modal" id='OnlineResource' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">项目中心</h4>
+          </div>
+          <div class="modal-body adminmoban-scratch-ul" id="resourceBox">
+            <ul class="select-content-box programming-active" style="margin-top:2rem;" id="ul-for-js"> </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="subWorksModule">
+    <div class="modal" id='worksList' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">作业中心</h4>
+          </div>
+          <div class="modal-body" id="worksListBox">
+            <div class="switch_btn_mywork">
+              <button id="_curBoardBtn" class="btn btn-warning">我的作业</button>
+              <!-- <button id="_otherBoardBtn" class="btn btn-info">其他作业</button> -->
+              <button id="correctWorksBtn" class="btn btn-danger">批改作业</button>
+            </div>
+            <ul class="" id="myWorks"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="workPreviewModule">
+    
+    <div class="modal workContentnModal" id='workContent' data-backdrop="static" tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">作业要求</h4>
+          </div>
+          <div class="modal-body">
+            <ul class="" id="workDetails"></ul>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" id="exitSubWorks" data-dismiss="modal">退出作业提交模式</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </template>
+    <template id="workCorrectModule">
+    
+    <div class="modal workContentnModal2" id='workContent2' data-backdrop="static" tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">批改作业</h4>
+          </div>
+          <div class="modal-body">
+            <div class="" id="workDetails3"></div>
+            <ul class="" id="workDetails2"></ul>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning btn-default" id="backCorrectWorks" data-dismiss="modal">返回</button>
+            <button type="button" class="btn btn-danger" id="exitCorrectWorks" data-dismiss="modal">退出批改作业模式</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </template>
+    <template id="opitionModule">
+    <div class="modal" id='opitionForm' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">意见反馈</h4>
+          </div>
+          <div class="modal-body">
+            <div class="opinion-text">
+              <p>
+                <label for="#opinion-text-title">标题 <span>*</span></label>
+                <input id="opinion-text-title" type="text" placeholder="请输入标题">
+              </p>
+              <p>
+                <label for="#opinion-text-textarea" style="vertical-align: top;">内容 <span>*</span></label>
+                <textarea name="" id="opinion-text-textarea" maxlength="400"
+                  placeholder="请填写具体内容（如：哪个作品或哪个页面，有哪些问题）帮助我们了解你的意见与建议，创作、技术问题请加QQ群：595508425"></textarea>
+              </p>
+              <!--设置input的position为absolute，使其不按文档流排版，并设置其包裹整个布局 -->
+              <!-- 设置opactity为0，使input变透明 -->
+              <!-- 只接受jpg，gif和png格式 -->
+              <!-- 自定义按钮效果 -->
+              <div style="position: relative;">
+                <input name="imgs" id="upload-input"
+                  style="position: absolute; top: 0; bottom: 0; left: 0;right: 0; opacity: 0;" type="file"
+                  accept="image/gif, image/jpg, image/png, image/jpeg" onchange="showImg(this)" multiple />
+                <div style="text-align: top">
+                  <span style="font-size: 12px;">添加图片文件：</span>
+                  <img id="upload" src="../../web/static/img/uploadImg.png"
+                    style="width: 40px; height: 40px; vertical-align: middle;" />
+                </div>
+              </div>
+              <div id="imgContainer" style="margin-top: 10px;"></div>
+              <p>
+                <label for="#opinion-text-phone">联系方式 <span>*</span></label>
+                <input id="opinion-text-phone" class="opinion-text-phone" type="text" placeholder="邮箱">
+              </p>
+              <button class="btn btn-success" id="opinion-btn">提交</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </template>
+    <template id="settingModal">
+      <div class="modal bs-example-modal-lg" id='setting_soft' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">设置</h4>
+          </div>
+          <div class="modal-body setting_soft_box">
+            <div class="setting_soft_left">
+              <div class="inputItem stc32g_compile_type">
+                <div>编译配置</div>
+              </div>
+              <div class="inputItem asrpro_optimize_type">
+                <div>模型优化</div>
+              </div>
+              <div class="inputItem asrpro_compile_type">
+                <div>编译模式</div>
+              </div>
+              <!-- <div class="inputItem asreasy_compile_type">
+                <div>编译模式</div>
+              </div> -->
+              <!-- <div class="inputItem Air001_compile_type">
+                <div>编译模式</div>
+              </div> -->
+              <div class="inputItem asrpro_sdk_backups" style="display: none;">
+                <div>SDK 备份</div>
+              </div>
+              <div class="inputItem sunOrNight_left active">
+                <div>亮暗模式</div>
+              </div>
+              <div class="inputItem httpmode_left httpmode_list">
+                <div>网络协议</div>
+              </div>
+              <div class="inputItem autoSave_left" style="display: none;">
+                <div>自动保存</div>
+              </div>
+              <div class="inputItem fontSet_left">
+                <div>字体设置</div>
+              </div>
+              <div class="inputItem drive_install_left">
+                <div>驱动安装</div>
+              </div>
+              <div class="inputItem clearStorage_left">
+                <div>清除缓存</div>
+              </div>
+              <div class="inputItem uninstall" style="display: none;">
+                <div>软件卸载</div>
+              </div>
+              <!-- <div class="inputItem controlBoardSet" id="controlBoardSet">
+                <div>控制台</div>
+              </div> -->
+              <div class="inputItem concatUs">
+                <div>联系我们</div>
+              </div>
+              <div class="inputItem" style="display: none;">
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning" id="logOut">退出登录</button>
+                </div>
+              </div>
+            </div>
+            <div class="setting_soft_right">
+              <div class="inputItem stc32g_compile_type_list">
+                <div class="stc32g_cfg_section stc32g_toolchain_path_box">
+                  <div class="stc32g_cfg_title">编译器路径</div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="text" class="form-control stc32g_toolchain_path_input" placeholder="请选择编译器路径（Keil_C251\C251\BIN）" style="flex:1;" readonly />
+                    <button type="button" class="btn btn-warning stc32g_toolchain_path_btn">选择路径</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_model_box">
+                  <div class="stc32g_cfg_title">Memory Model</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_model_btn stc32g_model_large" data-value="LARGE">LARGE</button>
+                    <button type="button" class="btn stc32g_model_btn stc32g_model_xsmall" data-value="XSMALL">XSMALL</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_mem_range_box">
+                  <div class="stc32g_cfg_title">编译模式</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_mem_btn stc32g_mem_64k" data-value="64K">64K编译</button>
+                    <button type="button" class="btn stc32g_mem_btn stc32g_mem_128k" data-value="128K">128K编译</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_mdu32_box">
+                  <div class="stc32g_cfg_title">硬件乘除单元</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_mdu32_btn stc32g_mdu32_on" data-value="ON">打开</button>
+                    <button type="button" class="btn stc32g_mdu32_btn stc32g_mdu32_off" data-value="OFF">关闭</button>
+                  </div>
+                </div>
+                <div class="stc32g_cfg_section stc32g_fpmu_box">
+                  <div class="stc32g_cfg_title">单精度浮点运行单元</div>
+                  <div class="btn-group" role="group" aria-label="...">
+                    <button type="button" class="btn stc32g_fpmu_btn stc32g_fpmu_on" data-value="ON">打开</button>
+                    <button type="button" class="btn stc32g_fpmu_btn stc32g_fpmu_off" data-value="OFF">关闭</button>
+                  </div>
+                </div>
+              </div>
+              <div class="inputItem asrpro_optimize_type_list">
+                <div>模型优化<span style="color: #f00;">（仅支持中文）</span></div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning asrpro_optimize_on">打开</button>
+                  <button type="button" class="btn btn-default asrpro_optimize_off">关闭</button>
+                </div>
+                <div class="">
+                  <p>
+                    <span class="iconfont iconyiwen optimize_desc"></span>
+                  模型优化主要用于产品的批量生产，模型优化是指在生成模型时，使用最新的语音识别算法，提升语音识别精确度，更加节省Flash空间。生成模型时间会持续10-30分钟，会消耗更多网络资源，两次生成模型会有10分钟等待限制。建议在项目调试阶段关闭模型优化，在项目修改完成，确认无误后使用优化模型模式生成最终模型文件。
+                  </p>
+                  <p style="font-weight:bold ;">申请开通模型优化权限，请联系管理员，联系电话：19106777237。</p>
+                </div>
+              </div>
+              <div class="inputItem asrpro_compile_type_list">
+                <div>ASRPRO存储容量（Flash 大小）</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning compile_type_2M">2M编译下载</button>
+                  <button type="button" class="btn btn-default compile_type_4M">4M编译下载</button>
+                </div>
+                <div class="asrpro_compile_type_list_item2">ASRPRO擦除模式</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning erase_burn_prograss">程序区擦除</button>
+                  <button type="button" class="btn btn-default erase_burn_all">全擦除</button>
+                </div>
+                <div class="buildBtns">
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">设置打断（不支持自学习）</div>
+                    <button type="button" id="compile_type_set_break" class="btn btn-warning compile_type_set_break">设置打断&编译</button>
+                    <p style="margin-top: 1rem;">设置唤醒词打断</p>
+                    </div>
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">设置不打断</div>
+                    <button type="button" id="compile_type_set_unbreak" class="btn btn-warning compile_type_set_unbreak">取消打断&编译</button>
+                    <p style="margin-top: 1rem;">取消唤醒词打断设置</p>
+                  </div>
+                </div>
+                <div class="buildBtns">
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">Rebuild编译（解决异常问题，所有文件重新编译）</div>
+                  <button type="button" id="compile_type_rebuild" class="btn btn-warning compile_type_rebuild">Rebuild编译</button>
+                  </div>
+                </div>
+              </div>
+              <div class="inputItem asreasy_compile_type_list">
+                <div>ASREASY编译模式</div>
+                <div class="buildBtns">
+                  <div>
+                    <div class="asrpro_compile_type_list_item3">Rebuild编译</div>
+                  <button type="button" id="compile_type_rebuild_asreasy" class="btn btn-warning compile_type_rebuild">Rebuild编译</button>
+                  <p style="margin-top: 1rem;">解决异常问题，所有文件重新编译。</p>
+                  </div>
+                  <div>
+                    <div class="asrpro_compile_type_list_item4">build编译</div>
+                    <button type="button" id="compile_type_build_asreasy" class="btn btn-warning compile_type_build">build编译</button>
+                    <p style="margin-top: 1rem;">
+                      编译变动文件，未变动文件不编译。
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+              <div class="inputItem Air001_compile_type_list">
+                <div class="asrpro_compile_type_list_item3">Rebuild编译</div>
+                <button type="button" id="compile_type_rebuild_Air001" class="btn btn-warning compile_type_rebuild_Air001">Rebuild编译</button>
+                <p style="margin-top: 1rem;">解决异常问题，所有文件重新编译。</p>
+                <div class="asrpro_compile_type_list_item4">build编译</div>
+                  <button type="button" id="compile_type_build_Air001" class="btn btn-warning compile_type_build_Air001">build编译</button>
+                  <p style="margin-top: 1rem;">
+                    编译变动文件，未变动文件不编译。
+                  </p>
+              </div>
+              <div class="inputItem asrpro_sdk_backup_list">
+                <div>SDK 备份&恢复</div>
+                <div class="">
+                  <div class="btns_box_top">
+                    <button type="button" class="btn btn-info asrpro_sdk_backup">立即备份</button>
+                    <button type="button" class="btn btn-primary sdkCloudPush">同步SDK云记录数据(不含SDK)</button>
+                    <button type="button" class="btn btn-primary sdkCloudPull">拉取SDK云记录数据</button>
+                  </div>
+                  <div class="sdk_backup_input_box" id="creatSdkLabelBox">
+                    <div class="close close_backup">×</div>
+                    <div class="form-inline">
+                      <div class="form-group">
+                        <label for="exampleInputName2">创建SDK标签</label>
+                        <input type="text" class="form-control" id="sdkLabel" placeholder="请输入SDK标签">
+                        <button class="btn btn-default" id="creatSdkLabelBtn">确定</button>
+                      </div>
+                    </div>
+                    <div class="progressBox">
+                      <div class="sdkLabelName" id="sdkLabelName"></div>
+                      <div class="progress">
+                        <div class="progress-bar progress-bar-info progress-bar-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: 10%" id="sdkProgress">
+                          <!-- <span class="sr-only">20% Complete</span> -->
+                          10%
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <button type="button" class="btn btn-danger asrpro_sdk_recover">SDK 恢复</button> -->
+                </div>
+                <div class="manageSdk">
+                  <!-- <button type="button" class="btn btn-info manageSdkBtn">管理备份SDK</button> -->
+                  <h5 class="manageSdkBtn">管理备份SDK</h5>
+                  <ul class="sdk_list" id="sdk_list">
+                    <li>
+                      <div>
+                        <h6>恢复数据</h6>
+                        <div>
+                          <span>上次备份</span>
+                          <span class="backupTime">2024年2月13日 15:36</span>
+                        </div>
+                      </div>
+                      <div class="handleBtn" data-dir="">
+                        <button class="btn btn-danger">删除</button>
+                        <button class="btn btn-success">恢复</button>
+                      </div>
+                    </li>
+                    <!-- <li class="delSdk">
+                        <button class="btn btn-danger">删除备份</button>
+                    </li> -->
+                  </ul>
+                </div>
+                <p style="margin-top: 3rem;">
+                  SDK即“软件开发工具包”，软件开发工具包一般都是一些软件工程师为特定的软件包、软件框架、硬件平台、操作系统等建立应用软件时的开发工具的集合。简单讲，就是通过第三方服务商实现产品功能的软件工具包。
+                </p>
+                <p>
+                  通常，SDK会由专业的公司提供专业的服务的集合。开发者不需要对产品的每一项功能进行开发，使用合适的SDK，可以花费较少的时间，实现产品的功能。
+                </p>
+              </div>
+              <div class="inputItem sunOrNight_list active">
+                <div>亮暗模式</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning sun_modal">日间模式</button>
+                  <button type="button" class="btn btn-default night_modal">暗夜模式</button>
+                </div>
+                <p style="margin-top: 3rem;">目前支持日间和夜间两种可选模式</p>
+              </div>
+              <div class="inputItem httpmode_list httpmode_list_list">
+                <div>网络协议</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning httpmode_https">https</button>
+                  <button type="button" class="btn btn-default httpmode_http">http</button>
+                </div>
+                <p style="margin-top: 3rem;">
+                  针对不同系统网络环境的不同，部分用户需要设置特定的网络协议才可以访问并下载对应的网络资源（扩展加载、生成模型等）,一般情况下都可以使用，无需设置。
+                </p>
+              </div>
+              <div class="inputItem autoSave_list">
+                <div>自动保存</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning autoSave_modal">是</button>
+                  <button type="button" class="btn btn-default unautoSave_modal">否</button>
+                </div>
+                <p style="margin-top: 3rem;">
+                  打开本地项目或项目保存到本地且同时打开自动保存，软件会间隔5分钟自动保存项目，防止因不可控因素导致正在编辑的代码丢失。
+                  关闭则取消自动保存。
+                </p>
+              </div>
+              <div class="inputItem font_set_list">
+                <div>字体大小</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning font_big">大</button>
+                  <button type="button" class="btn btn-default font_middle">中</button>
+                  <button type="button" class="btn btn-default font_small">小</button>
+                </div>
+                <p style="margin-top: 3rem;">
+                  设置字符编程区文字大小
+                </p>
+              </div>
+              <div class="inputItem drive_install_list">
+                <div>驱动安装</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-warning" id="installDriverFast">一键安装驱动</button>
+                </div>
+                <p style="margin-top: 3rem;">驱动类型：CH340和CP210x。</p>
+              </div>
+              <div class="inputItem clearStorage_list">
+                <div>清除缓存</div>
+                <div>
+                  <button type="button" class="btn btn-warning" id="clearLibsStorage">清除扩展缓存</button>
+                  <button type="button" class="btn btn-warning" id="clearSoftWareStorage" style="margin-left: 1rem;">清除软件缓存</button>
+                  <p style="margin-top: 3rem;">
+                    清除扩展缓存：①使用扩展相关功能异常时（扩展页无法打开，扩展文件缺失，头文件缺失，工具栏出现黑块时），可以使用该方法重置扩展环境，恢复正常使用；②或者加载过多扩展需要一键移除时，可以使用该功能。
+                  </p>
+                  <p>
+                    清除软件缓存:部分用户出现登录异常或其他网络请求异常时，使用该功能，该方法会appdata数据包括用户的帐号密码等缓存数据。
+                  </p>
+                </div>
+              </div>
+              <div class="inputItem uninstall_list">
+                <div>软件卸载</div>
+                <div>
+                  <button type="button" class="btn btn-warning" id="uninstall">立即卸载</button>
+                </div>
+              </div>
+              <!-- <div class="inputItem controlBoardSet_list" id="controlBoardSet">
+                <div>控制台</div>
+                <div class="btn-group" role="group" aria-label="...">
+                  <button type="button" class="btn btn-default" id="controlBoardOpen">打开</button>
+                  <button type="button" class="btn btn-warning" id="controlBoardClose">关闭</button>
+                </div>
+                
+              </div> -->
+              <div class="inputItem concatUs_list">
+                <!-- <div>联系我们</div> -->
+                <div class="concatUsInfo">
+                  <div class="logoBox">
+                    <img class="logo" src="../blockly/static/img/logo.png" alt="天问五幺Logo">
+                    <span class="title">天问Block</span>
+                  </div>
+                  <p class="info_01">官方网站：<span class="company_website" data-href="http://twen51.com">http://twen51.com</span></p>
+                  <p class="info_01">官方QQ技术交流群：954461599</p>
+                  <p class="info_01">官方微信公众号：天问51</p>
+                  <p class="info_01">官方抖音：天问五幺</p>
+                  <div class="info_02">
+                    <div class="">
+                      <img src="http://www.twen51.com/new/twen51/static/images/qq_club/51qqq.png" alt="官方QQ技术交流群">
+                      <!-- <img src="../../../web/static/img/qq_ico.jpg" alt="官方QQ技术交流群"> -->
+                      <span>QQ技术交流群</span>
+                    </div>
+                    <div class="">
+                      <img src="../../../app/web/static/img/wechat.jpg" alt="官方微信公众号">
+                      <span>微信公众号</span>
+                    </div>
+                    <div class="">
+                      <img src="../../../app/web/static/img/twen51_douyin.png" alt="官方抖音">
+                      <span>抖音</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- <style>
+      #setting_soft .inputItem{
+        margin-bottom: 1rem;
+      }
+    </style>
+    
+    <div class="modal bs-example-modal-sm" id='setting_soft' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">设置</h4>
+          </div>
+          <div class="modal-body">
+            <div class="inputItem download_type">
+              <div>下载模式</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning download_mode_serial">串口下载</button>
+                <button type="button" class="btn btn-default download_mode_udisk">U盘下载</button>
+              </div>
+            </div>
+            <div class="inputItem">
+              <div>亮暗模式</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning sun_modal">日间模式</button>
+                <button type="button" class="btn btn-default night_modal">暗夜模式</button>
+              </div>
+            </div>
+            <div class="inputItem httpmode_list">
+              <div>联网下载协议选择</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning httpmode_https">https</button>
+                <button type="button" class="btn btn-default httpmode_http">http</button>
+              </div>
+            </div>
+            <div class="inputItem">
+              <div>自动保存</div>
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning autoSave_modal">是</button>
+                <button type="button" class="btn btn-default unautoSave_modal">否</button>
+              </div>
+            </div>
+            <div class="inputItem" style="display: none;">
+              <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-warning" id="logOut">退出登录</button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div> -->
+  </template>
+    <template id="projectSave">
+    <div class="modal bs-example-modal-sm" id='myModalWorkname' tabindex="-1" role="dialog"
+      aria-labelledby="mySmallModalLabel">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">作品保存</h4>
+          </div>
+          <div class="modal-body">
+            <div class="inputItem">
+              <label for="">
+                作品名：
+              </label>
+              <input type="text" class="sign-in-workname">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id='command-couldsave' type="button" class="btn btn-primary workSave">保存</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+  </template>
+    <template id="officeLibModal">
+    <div class="modal" id='officeLibs' tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+      <div role="document" class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title board-title">官方库</h4>
+          </div>
+          <div class="modal-body">
+            <div class="libraryDetail" id="libraryList">
+              <!-- 用户库 -->
+              <div class="allLibList">
+                <ul></ul>
+              </div>
+              <!-- 官方库 -->
+              <div class="officialLibList active">
+                <ul>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+    <template id="selectDisk">
+      <div class="modalselectDiskBox" id="selectDiskBox" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document" style="margin-top: 120px;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+              <h4 class="modal-title">选择设备</h4>
+            </div>
+            <div class="modal-body">
+              <div class="diskList" id="diskList">
+                <!-- <div class="diskListItem" data-path="">
+                  <div class="scratch-ul-img">
+                    <img src="../../web/static/images/moban/HaodaPython.jpg" alt="">
+                  </div>
+                  <p class="scratch-p">HaodaPython</p>
+                </div>
+                <div class="diskListItem">
+                  <div class="scratch-ul-img">
+                    <img src="../../web/static/images/moban/HaodaPython.jpg" alt="">
+                  </div>
+                  <p class="scratch-p">HaodaPython</p>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </template>
+    <template id="selectDiskRun">
+    <div class="modalselectDiskBox" id="selectDiskBoxRun" tabindex="-1" role="dialog">
+      <div class="modal-dialog" role="document" style="margin-top: 120px;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">选择设备</h4>
+          </div>
+          <div class="modal-body">
+            <div class="diskList" id="diskListRun">
+              <!-- <div class="diskListItem" data-path="">
+                <div class="scratch-ul-img">
+                  <img src="../../../web/static/images/moban/HaodaPython.jpg" alt="">
+                </div>
+                <p class="scratch-p">HaodaPython</p>
+              </div>
+              <div class="diskListItem">
+                <div class="scratch-ul-img">
+                  <img src="../../../web/static/images/moban/HaodaPython.jpg" alt="">
+                </div>
+                <p class="scratch-p">HaodaPython</p>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</template>
+    <template id="choose_board_modal">
+  <div class="choose_board" id="choose_board">
+    <!-- 
+    <label for="stc8">
+      <input type="checkbox" value="stc8" name="twboard"> <i>STC8</i>
+    </label> -->
+  </div>
+  
+</template>
+<template id="aiAgentModal">
+  <div class="ai-assistant-icon" id="aiAssistantIcon"><img src="../blockly/static/img/aiEditor.png"></div>
+    <div class="ai-assistant-modal" id="aiAssistantModal">
+        <div class="ai-assistant-backdrop"></div>
+        <div class="ai-assistant-window" id="aiAssistantWindow">
+        <div class="ai-assistant-header" id="aiAssistantHeader">
+            <h4>AI编程助手</h4>
+            <div class="ai-assistant-controls">
+                <!-- 「−」隐藏：只藏窗口，会话保留。
+                     ai_assistant_snap.js 按 #aiAssistantHeader button 把按钮排除在拖拽逻辑外，
+                     新增按钮请沿用 button 标签。 -->
+                <button class="ai-assistant-hide" id="aiAssistantHide" onclick="closeAiAssistant()" title="隐藏窗口（保留当前会话，点击 AI 图标可继续）">&minus;</button>
+            </div>
+        </div>
+        <div class="ai-assistant-body">
+            <iframe id="aiAssistantFrame" src="../blockly/Agent/chat_template.html"></iframe>
+        </div>
+        <div class="ai-assistant-resize ai-assistant-resize--tl" data-dir="nw" title="拖动调整窗口大小"></div>
+        <div class="ai-assistant-resize ai-assistant-resize--tr" data-dir="ne" title="拖动调整窗口大小"></div>
+        <div class="ai-assistant-resize ai-assistant-resize--bl" data-dir="sw" title="拖动调整窗口大小"></div>
+        <div class="ai-assistant-resize ai-assistant-resize--br" data-dir="se" title="拖动调整窗口大小"></div>
+        </div>
+    </div>
+    
+</template>
+    <template id="speechConversionModule">
+    <style>
+        /* 主板选择弹窗：去掉 Bootstrap 的 fade/slide 过渡，避免弱机上显示/关闭时卡顿顿挫感 */
+        #boardSelect.modal {
+            transition: none !important;
+        }
+        #boardSelect.modal .modal-dialog {
+            transform: none;
+            transition: none !important;
+        }
+        /* 背景遮罩也立即出现/消失，不渐变 */
+        .modal-backdrop { transition: none !important; }
+        /* 整体模态框设置 */
+        #speechConversionOut .modal-lg { width: 900px; }
+        
+        /* 列表容器：改为 Flex 纵向布局，统一控制滚动 */
+        #speechConversionOut .file-list { 
+            display: flex; 
+            flex-direction: column;
+            height: 320px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        /* 表头样式 */
+        #speechConversionOut .file-list-header {
+            display: flex;
+            background: #f7f7f7;
+            border-bottom: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+        #speechConversionOut .file-list-header > div {
+            flex: 1;
+            padding: 10px 15px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* 内容区域：左右并列，共用同一个滚动条 */
+        #speechConversionOut .file-list-body {
+            display: flex;
+            flex: 1;
+            overflow-y: auto; 
+        }
+        #speechConversionOut .file-list-body > div {
+            flex: 1;
+            min-width: 0; /* 防止文件名过长导致布局错乱 */
+            border-right: 1px solid #eee;
+        }
+        #speechConversionOut .file-list-body > div:last-child {
+            border-right: none;
+        }
+
+        /* 列表项基础样式 */
+        #audioContainer, #audioContainerNew { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+        }
+        
+        /* 核心对齐逻辑：让新旧列表项具备相同的最小高度、边距和边框 */
+        .audio-item, .audio-item-new { 
+            padding: 8px 15px; 
+            border-bottom: 1px solid #eee; 
+            display: flex; 
+            align-items: center;
+            justify-content: space-between; 
+            min-height: 42px; /* 统一最小高度，保证完美对齐 */
+            box-sizing: border-box;
+        }
+        .audio-item:hover { background: #f9f9f9; }
+        
+        .audio-item .name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-right: 10px;
+        }
+        
+        /* 替换按钮样式优化 */
+        .btn-replace { 
+            padding: 3px 12px; 
+            font-size: 12px; 
+            cursor: pointer; 
+            border: 1px solid #ccc;
+            background: #fff;
+            border-radius: 3px;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .btn-replace:hover {
+            background: #e6e6e6;
+            border-color: #aaa;
+        }
+        
+        /* 替换成功状态样式 */
+        .success { 
+            color: #28a745; 
+            font-weight: bold; 
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* 进度条容器 */
+        #progressContainer { margin-top: 15px; }
+        .pending { color: #999; font-size: 12px; font-style: italic; }
+
+    </style>
+
+    <div class="modal" id="speechConversionOut" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">一键语音替换</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="file-list">
+                        <!-- 表头：固定在顶部 -->
+                        <div class="file-list-header">
+                            <div>原文件列表</div>
+                            <div>替换后的文件 (支持格式mp3/wav/m4a)</div>
+                        </div>
+                        <!-- 内容区：左右两列共用同一个滚动条 -->
+                        <div class="file-list-body">
+                            <!-- 左侧：原文件 -->
+                            <div class="col-left">
+                                <ul id="audioContainer"></ul>
+                            </div>
+                            <!-- 右侧：替换后的文件 -->
+                            <div class="col-right">
+                                <ul id="audioContainerNew"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="progressContainer" style="display:none; margin-top:15px;">
+                        <div class="progress">
+                            <div id="progressBar" class="progress-bar" style="width:0%">0%</div>
+                        </div>
+                        <p id="progressMessage" class="text-center"></p>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button class="btn btn-success" id="coverVoiceFileBtn">一键替换</button>
+                        <button class="btn btn-warning" id="delVoiceFileBtn">重置</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+    <!-- 引入 JS -->
+    <!--  -->
+    
+</template>
+
+<template id="telLogModal">
+    <div class="modal bs-example-modal" id='telLog' tabindex="-1" role="dialog">
+      <div class="modal-dialog telLogBox" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">手机号登录</h4>
+          </div>
+          <div class="modal-body">
+            <div class="tel-box">
+              <label for="">手机号码</label>
+              <input data-val="true" data-val-required="请输入手机号码" id="log_phone" name="phone" type="text" value="" />
+            </div>
+            <div class="code-boxs">
+              <label for="">验证码</label>
+              <input type="text" id="checklogCode" name="checkCode" />
+              <input id="btnSendLogCode" class="btn btn-info" type="button" value="获取验证码"
+                onClick="sendtelMessage('bd')" />
+            </div>
+            <div class="code-boxs savePsdBox">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning logTelBtn">登录</button>
+            <button type="button" class="btn jumpToAccountLoginBtn">使用帐号登录</button>
+          </div>
+        </div>
+      </div>
+
+  </template>
+
+</templates>

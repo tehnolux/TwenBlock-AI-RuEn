@@ -1,0 +1,960 @@
+<!DOCTYPE html
+        PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="utf-8">
+    <title>天问Block</title>
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/vex.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/vex-theme-wireframe.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="static/css/hw-head.css" />
+    <!-- 扩展库覆盖层样式 -->
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/library_overlay.css" />
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/iconfont.css" />
+
+    <link rel="stylesheet" href="../../web/static/css/loadingAnimation.css">
+    <link rel="stylesheet" type="text/css" href="../../web/static/css/monitor.css" />
+    <link rel="stylesheet" type="text/css" href="../blockly/monitor/serial_monitor.css" />
+    <div><input type="text" id="shouji" value="pc" style="display: none;" />" </div>
+    <style>
+        /* .ace-merbivore .ace_print-margin,.ace-sqlserver .ace_print-margin{
+                background: inherit;
+            } */
+    </style>
+    <style>
+        .adminmoban-scratch-ul {
+            margin-top: 0;
+        }
+        
+        @media screen and (max-width: 1000px) {
+            .menu-left {
+                min-width: 45rem;
+            }
+        }
+        /* #menu-middle {
+            cursor: not-allowed;
+        }
+
+        #command-blockly {
+            cursor: pointer;
+        } */
+        
+        #editor {
+            display: none;
+        }
+        
+        #command-blockly1 {
+            display: none;
+        }
+        
+        .menu-middle div:nth-child(2) {
+            border-top-right-radius: 1.3rem;
+            border-bottom-right-radius: 1.3rem;
+        }
+        /* .menu-middle div:nth-child(2) {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .menu-middle div:nth-child(3) {
+            border-top-right-radius: 1.3rem;
+            border-bottom-right-radius: 1.3rem;
+        } */
+        
+        .right_bottom_menu_top,
+        .right_bottom_menu_bottom {
+            bottom: 270px;
+        }
+        
+        .jdc-side {
+            bottom: 320px;
+        }
+        
+        .asrpro_sdk_backups {
+            display: none;
+        }
+        
+        .service-icon {
+            right: 100px;
+        }
+    </style>
+    <script rel="preload" src="../../web/static/js/util.js"></script>
+    <script rel="preload" src="../../web/static/js/qwebchannel.js"></script>
+</head>
+
+<body>
+    <script>
+        function getUrlParam(paramname) {
+            var reg = new RegExp("(^|&)" + paramname + "=([^&]*)(&|$)");
+            // 查询匹配 substr(1)删除? match()匹配
+            var s = window.location.search.substr(1).match(reg);
+            if (s != null) {
+                return unescape(s[2]); // unescape() 函数可对通过 escape() 编码的字符串进行解码。
+            }
+            return null;
+        }
+        // ?id=6666&name=prosper getUrlParam('id'); // s的输出为["id=6666&","","6666","&"]
+        var schoolid = getUrlParam('schoolid') ? getUrlParam('schoolid') : 0;
+        var classid = getUrlParam('classid') ? getUrlParam('classid') : 0;
+        var workid = getUrlParam('workid') ? getUrlParam('workid') : 0;
+        // console.log(schoolid+'+++'+classid+'+++'+workid);
+
+        //读取python作业
+        var ispywork = getUrlParam('ispywork') ? getUrlParam('ispywork') : 0;
+    </script>
+    <script type="application/javascript">
+        // <!-- VERSION INFORMATION -->
+        // VERSION = "0.1.3";
+    </script>
+    <script id="load-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-upload"></i> <strong>{{ title }}</strong></h2>
+        <div class="load-drag-target" id="load-drag-target">
+            <p>{{ instructions }}</p>
+        </div>
+        <div class="load-form">
+            <form id="load-form-form" style="font-size:12.74px;">
+                <input type="file" name="load-form-file-upload" /><br/>
+                <input type="submit" value="{{ submit }}" />
+            </form>
+        </div>
+        <div id="load-alt">
+            <p><a href="#" class="load-form load-toggle">{{ toggle-drop }}</a></p>
+            <p><a href="#" class="load-drag-target load-toggle">{{ toggle-file }}</a></p>
+        </div>
+    </script>
+    <script id="snippet-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-cogs"></i> <strong>{{ title }}</strong></h2>
+        <p>{{ description }}</p>
+        <p>{{ instructions }}</p>
+
+        <table class="snippet-table">
+            <tr>
+                <th>trigger</th>
+                <th>description</th>
+            </tr>
+            {{#snippets}}
+            <tr class="snippet-selection">
+                <td>{{trigger}}<span class="snippet-name">{{name}}</span></td>
+                <td>{{#describe}}{{name}}{{/describe}}</td>
+            </tr>
+            {{/snippets}}
+        </table>
+    </script>
+    <script id="share-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-share-alt"></i> <strong>{{ title }}</strong></h2>
+        <div id="make-link" style="font-size:12.74px;">
+            <p>{{ instructions }}</p>
+            <p><label for="passphrase" class="share-label">{{ passphrase }}</label> <input id="passphrase" type="password" /></p>
+            <p><label for="hint" class="share-label">{{ hint }}</label> <input id="hint" /></p>
+            <p><button id="button-create-link">{{ button }}</button></p>
+        </div>
+        <div id="share-link">
+            <p>{{ description }}</p>
+            <textarea id="direct-link" readonly style="width:100%; height:200px;border:0;"></textarea>
+            <p id="shortener" style="display: none;">{{ shortener }}
+                <a href="#" id="short-link"></a>
+            </p>
+        </div>
+    </script>
+    <script id="decrypt-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-unlock-alt"></i> <strong>{{ title }}</strong></h2>
+        <p>{{ instructions }}</p>
+        <p><label for="passphrase" class="share-label">{{ passphrase }}</label> <input id="passphrase" type="password" /></p>
+        <p>{{ hint }}</p>
+        <p><button id="button-decrypt-link">{{ button }}</button></p>
+    </script>
+    <script id="addnew-template" type="x-tmpl-mustache">
+        <h2><i class="fa fa-unlock-alt"></i> <strong>{{ title }}</strong></h2>
+        <p>{{ instructions }}</p>
+        <p><label for="hint" class="share-label">{{ mac }}</label> <input id="hint" /></p>
+        <p><button id="button-decrypt-link">{{ button }}</button></p>
+    </script>
+    <script id="messagebar-template" type="x-tmpl-mustache">
+        <i class="fa fa-warning"></i> <strong>{{ title }}</strong>
+        <a href="#" id="messagebar-link">{{ link }}</a> {{ instructions }}
+        <a href="#" id="messagebar-close">{{ close }}</a>
+    </script>
+    <div id="main" class="vbox">
+        <div id="messagebar" class="hbox"></div>
+        <!-- 修改的头部html 开始 -->
+        <div class="menu-box">
+            <nav class="menu-nav">
+                <div class="menu-left">
+                    <div class="logo" id='hd-logo'>
+                        <a>
+                            <img src="../blockly/static/img/logo.png" alt="">
+                        </a>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" id='fileBox' type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="../blockly/static/img/icon/fileBox.png" alt="">
+                            <span class="h800">项目</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="fileBox">
+                            <li>
+                                <div class="build-new" id="command-new" tabindex="4">
+                                    <!-- <img src="../blockly/static/img/icon/hw-icon-02.png" alt=""> -->
+                                    <span>新建项目</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div id="command-open">
+                                    <a href="#" tabindex="3">
+                                        <!-- <img src="../blockly/static/img/icon/hw-icon-10.png" alt=""> -->
+                                        <span>打开项目</span>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div id="command-save">
+                                    <a href="#" tabindex="4">
+                                        <!-- <img src="../blockly/static/img/icon/hw-icon-09.png" alt="" title="积木图形程序文件保存到本地"> -->
+                                        <span>保存项目</span>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div id="command-save-as">项目另存为</div>
+                            </li>
+                            <li>
+                                <div id="command-save-model">项目保存（含模型）</div>
+                            </li>
+                            <li>
+                                <div id="command-open-model">打开项目（含模型）</div>
+                            </li>
+                            <li>
+                                <div id="command-recent"><a href="#" tabindex="5"><span>最近编辑</span></a></div>
+                                <ul class="dropdown-menu dropdown-menu-ex" id="recent-files-list"></ul>
+                            </li>
+                            <li>
+                                <div id="command-classManage">班级管理</div>
+                            </li>
+                            <!-- <li class="divider" style="border-top:1px solid #ccc;margin:4px 0;"></li>
+                            <li>
+                                <div id="command-openProject">打开工程</div>
+                            </li>
+                            <li>
+                                <div id="command-saveProject">工程保存</div>
+                            </li>
+                            <li>
+                                <div id="command-newProject">重置工程</div>
+                            </li>
+                            <li class="divider" style="border-top:1px solid #ccc;margin:4px 0;"></li> -->
+                            <li>
+                                <div id="openOnlineRes">项目中心</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="command-personPage" class="dropdown">
+                        <a href="javascript:;" id='accountBox' type="button" data-hover="dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="./../../web/static/img/personPage.png" style="width: 2.4rem;height:2.4rem;" alt="" >
+                            <span class="h800">个人中心</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="accountBox" style="margin-top: -1.15rem;">
+                            <li>
+                                <div id="command-logIn">登录</div>
+                            </li>
+                            <li>
+                                <div id="command-recharge">充值中心</div>
+                            </li>
+                            <li>
+                                <div id="command-logOut">退出登录</div>
+                            </li>
+                            <!-- <li>
+                                <div id="openOnlinePersonPage">我的作品</div>
+                            </li> -->
+                        </ul>
+                    </div>
+                    <div class="local-example">
+                        <div class="row">
+                            <div class="form-group form-group-x" style="margin-bottom: 0;">
+                                <input type="hidden" name="category_id" id="category_id" value="" />
+                                <div class="dropdown">
+                                    <a id="local-example" role="button" data-toggle="dropdown" class="btn btn-white" data-target="#" href="javascript:;"><span
+                                                id="select-title">范例代码&nbsp;</span>
+                                        </a>
+                                    <ul class="dropdown-menu dropdown-menu-ex multi-level" role="menu" aria-labelledby="dropdownMenu">
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="text" id="filename" value='我的第一个程序' placeholder="我的第一个程序">
+                    <div class="share share1" id="exBtn">
+                        <a href="#" title="云保存" type="button" data-toggle="modal">
+                            <img src="../blockly/static/img/icon/share.png" alt="" />
+                            <span class="h800">云保存</span>
+                        </a>
+                    </div>
+                    <div class="share1" id="command-svgCut">
+                        <a href="#" title="截图">
+                            <img src="./../../web/static/img/cutImg.png" alt="">
+                            <span class="h800">截图</span>
+                        </a>
+                    </div>
+                    <div class="share1" id="command-search">
+                        <a href="#" title="搜索">
+                            <img src="./../../web/static/img/search.png" alt="">
+                            <span class="h800">搜索</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-middle" id="menu-middle" style="padding: 8px 2px;">
+                        <div id="command-blockly" title="配置模式" tabindex="4" class="asrpro_primer active">
+                            <a href="#" class="character">
+                                <span id="tuxingwen3">配置模式</span>
+                            </a>
+                        </div>
+                        <!-- <div id="command-blockly3" title="标准模式" tabindex="4" class="asrpro_standard">
+                            <a href="#" class="character">
+                                <span id="tuxingwen4">标准模式</span>
+                            </a>
+                        </div> -->
+                        <div id="command-blockly2" title="编程模式" tabindex="4" class="asrpro_profession">
+                            <a href="#" class="character">
+                                <span id="tuxingwen2">编程模式</span>
+                            </a>
+                        </div>
+                        <!-- <div id="command-blockly1" title="进入可视化编辑器" tabindex="4">
+                            <a href="#" class="figure">
+                                <span id="tuxingwen">字符编程</span>
+                            </a>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="menu-right">
+                    <div>
+                        <a href="#" id="monitor_serial">
+                            <img class="h800" src="./../../web/static/img/monitor.png" alt="">
+                            <span>串口监视器</span>
+                        </a>
+                    </div>
+                    <!--                    onclick="Web2PyQt5Value()" -->
+                    <div id="command-create-modal" tabindex="4">
+                        <a href="#" title="模型优化请点击右上角更多->选择设置->查看优化模型选项">
+                            <img class="h800" src="../blockly/static/img/icon/compile.png" alt="">
+                            <span>生成模型</span>
+                        </a>
+                    </div>
+                    <div id="command-download" tabindex="4">
+                        <a href="#">
+                            <img class="h800" src="../blockly/static/img/icon/running.png" alt="">
+                            <span>编译下载</span>
+                        </a>
+                    </div>
+                    <!-- <div id="command-download" tabindex="4">
+                        <a href="#">
+                            <img class="h800" src="../blockly/static/img/icon/running.png" alt="">
+                            <span>运行</span>
+                        </a>
+                    </div>
+                    <div id="command-download5" tabindex="4" style="display: none;">
+                        <a href="#">
+                            <img class="h800" src="../blockly/static/img/icon/running.png" alt="">
+                            <span>运行中...</span>
+                        </a>
+                    </div> -->
+                    <div id="com-choose" tabindex="4" class="dropdown">
+                        <a href="#" id='command-connecting-a' type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="h800" src="../blockly/static/img/icon/connect.png" alt="">
+                            <span id="comStatus">未连接</span>
+                        </a>
+                        <span style="display: none;" id="scanCom">扫描端口</span>
+                        <span style="display: none;" id="nextTodo">下一步操作</span>
+                        <ul class="dropdown-menu nav-li-hovershow" aria-labelledby="command-connecting-a"></ul>
+                    </div>
+
+                    <div id="command-setting" tabindex="4" class="dropdown">
+                        <a href="#" id='command-setting-a' type="button">
+                            <img class="h800" src="../blockly/static/img/icon/setting.png" alt="">
+                            <span>设备(ASRPRO)</span>
+                        </a>
+                    </div>
+
+                    <div tabindex="4" class="dropdown">
+                        <a href="#" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="../blockly/static/img/icon/question.png" alt="">
+                            <span class="h800">更多</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="command-help-a">
+                            <li id='FAQ'>
+                                <a>常见问题</a>
+                            </li>
+                            <li class="editBook" id="editBook">
+                                <a>编程手册</a>
+                            </li>
+                            <li id="axiom_doc">
+                                <a>原理图</a>
+                            </li>
+                            <li id='core_doc'>
+                                <a>芯片手册</a>
+                            </li>
+                            <li id="videoLearn">
+                                <a>视频学习</a>
+                            </li>
+                            <li id='command-datum'>
+                                <a>资料</a>
+                            </li>
+                            <li id='promptBtn' style="display: none;">
+                                <a>prompt</a>
+                            </li>
+                            <!-- <li id="openOnlineRes">
+                                    <a>项目中心</a>
+                                </li> -->
+                            <!-- <li onclick='liclick(this)' id='command-example'>
+                                    <a>例程</a>
+                                </li> -->
+                            <li id='command-community'>
+                                <a>开发者论坛</a>
+                            </li>
+                            <li id='command-buy'>
+                                <a>购买</a>
+                            </li>
+                            <li id='installDrive'>
+                                <a>安装驱动</a>
+                            </li>
+                            <!-- <li id='importLibFiles'>
+                                <a>导入库文件</a>
+                            </li> -->
+                            <!-- <li id='burningExtLibBtn'>
+                                <a>更新文件</a>
+                            </li> -->
+                            <!-- <li>
+                                <a title="快捷键" type="button" id="openKeyBoard" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">快捷键</a>
+                            </li> -->
+                            <li id='software-setting'>
+                                <a>设置</a>
+                            </li>
+                            <li id='checkPhoneBtn'>
+                                <a>实名认证</a>
+                            </li>
+                            <li>
+                                <a title="公告" type="button" id="openNotice" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">公告</a>
+                            </li>                            
+                            <li id='speechConversBtn'>
+                                <a>一键语音替换</a>
+                            </li>
+                            <li id="call_center">
+                                <a>服务咨询</a>
+                            </li>
+                            <li>
+                                <a title="意见反馈" type="button" id="openOpition" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">意见反馈</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+        <!-- 修改的头部html 结束 -->
+
+        <div class="hbox flex1 layout-pending" id="mainContent">
+            <!-- 左侧面板：图形模式=Blockly / 代码模式=文件树 -->
+            <div id="panelLeft">
+                <div id="blockly"></div>
+                <div id="pyFileBtn">
+                    <span class="pyFileBtnTitle"></span>
+                    <span class="pyFileBtnIcon iconfont icondayu"></span>
+                </div>
+                <div id="pyFileBox" style="display: none;">
+                    <h2 class="pyFileTitle">文件管理</h2>
+                    <ul class="pyFileList" id="pyFileList">
+                        <!-- <li class="pyItem">
+                                <div>
+                                    <input type="checkbox">
+                                    <span class="pyItemFileName">sefef.py</span>
+                                </div>
+                                <span class="pyItemFileComIcon">...</span>
+                                <ul class="commentList">
+                                    <li class="runPro">运行程序</li>
+                                    <li class="stopPro">停止运行</li>
+                                    <li class="exportFile">导出文件</li>
+                                    <li class="viewFile">浏览文件</li>
+                                    <li class="delFile">删除文件</li>
+                                    <li class="renameFile">重命名</li>
+                                    <li class="loadGraphicsFile">加载图形化文件</li>
+                                </ul>
+                            </li> -->
+                    </ul>
+                    <div class="pyFileBottomMenu">
+                        <button class="btn btn-sm" id="importPyFile">导入</button>
+                        <button class="btn btn-sm" id="exportPyFile">导出</button>
+                        <button class="btn btn-sm btn-danger" id="rmPyFile">删除</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 分隔条1：控制左侧面板宽度 -->
+            <div id="splitter1" class="layout-splitter"></div>
+            <!-- 中间面板：代码编辑器 -->
+            <div id="panelCenter">
+                <div id="editor" tabindex="-1"></div>
+                <div id="line"></div>
+                <div id="ajaxbar1">
+                    <p id=title>正在烧写固件，请稍候...</p>
+                    <div class="loader">
+                        <div class="loading-1"></div>
+                        <div class="loading-2">Loading...</div>
+                    </div>
+                </div>
+            </div>
+            <!-- 分隔条2：控制串口面板宽度（串口关闭时隐藏） -->
+            <div id="splitter2" class="layout-splitter collapsed"></div>
+            <!-- 右侧面板：串口监视器（默认折叠） -->
+            <div id="serialMonitorPanel" class="collapsed">
+                <!-- 面板 DOM 由 ../blockly/monitor/serial_monitor_panel.html 提供（此处内联，避免 file:// 下 XHR 限制） -->
+                <!-- ===== 配置区（Grid 对齐） ===== -->
+                <div class="sm-config-section">
+                    <div class="sm-config-title-row">
+                        <span class="sm-config-title">⚙️ 串口配置</span>
+                    </div>
+                    <div class="sm-config-grid">
+                        <!-- 第一行 -->
+                        <div class="sm-config-row">
+                            <div class="sm-config-fields">
+                                <div class="sm-field">
+                                    <span class="sm-field-label">端口号</span>
+                                    <select id="smPort">
+                                        <option value="">未连接</option>
+                                    </select>
+                                </div>
+                                <div class="sm-field">
+                                    <span class="sm-field-label">波特率</span>
+                                    <select id="smBaudRate">
+                                        <option value="1200">1200</option>
+                                        <option value="2400">2400</option>
+                                        <option value="4800">4800</option>
+                                        <option value="9600">9600</option>
+                                        <option value="19200">19200</option>
+                                        <option value="38400">38400</option>
+                                        <option value="57600">57600</option>
+                                        <option value="115200" selected>115200</option>
+                                        <option value="230400">230400</option>
+                                        <option value="460800">460800</option>
+                                        <option value="921600">921600</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sm-config-row-right" style="justify-self: end;">
+                            <button id="smConnectBtn">
+                                <span class="sm-connect-dot sm-dot-disconnected"></span>
+                                <span id="smConnectText">打开串口</span>
+                            </button>
+                        </div>
+
+                        <!-- 第二行 -->
+                        <div class="sm-config-row sm-config-row-nowrap">
+                            <div class="sm-config-fields">
+                                <div class="sm-field">
+                                    <span class="sm-field-label">数据位</span>
+                                    <select id="smDataBits">
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8" selected>8</option>
+                                    </select>
+                                </div>
+                                <div class="sm-field">
+                                    <span class="sm-field-label">停止位</span>
+                                    <select id="smStopBits">
+                                        <option value="1" selected>1</option>
+                                        <option value="1.5">1.5</option>
+                                        <option value="2">2</option>
+                                    </select>
+                                </div>
+                                <div class="sm-field">
+                                    <span class="sm-field-label">校验</span>
+                                    <select id="smParity">
+                                        <option value="none" selected>无</option>
+                                        <option value="odd">奇</option>
+                                        <option value="even">偶</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sm-config-row-right" style="justify-self: start;">
+                            <label class="sm-signal-label">
+                                <input type="checkbox" id="smDTR" /> DTR
+                            </label>
+                            <label class="sm-signal-label">
+                                <input type="checkbox" id="smRTS" /> RTS
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 接收区 ===== -->
+                <div class="sm-recv-section">
+                    <div class="sm-section-header">
+                        <span class="sm-section-title">📥 接收区</span>
+                        <div class="sm-tabs">
+                            <button class="sm-tab active" data-tab="data">数据</button>
+                            <button class="sm-tab" data-tab="waveform">波形</button>
+                        </div>
+                        <div class="sm-section-actions">
+                            <span id="smDataModeActions">
+                                <label class="sm-checkbox-label">
+                                    <input type="checkbox" id="smHexRecv" /> HEX
+                                </label>
+                                <label class="sm-checkbox-label">
+                                    <input type="checkbox" id="smTimestamp" /> 时间戳
+                                </label>
+                                <label class="sm-checkbox-label">
+                                    <input type="checkbox" id="smShowSent" /> 显示发送的数据
+                                </label>
+                            </span>
+                            <span id="smWaveModeActions" style="display:none;">
+                                <button class="sm-tool-btn" id="smWaveResetBtn" title="复位波形视图">↺ 复位</button>
+                            </span>
+                            <button class="sm-tool-btn" id="smClearRecvBtn">🗑 清空</button>
+                        </div>
+                    </div>
+
+                    <div class="sm-output-wrap">
+                        <div id="smOutput"></div>
+                        <canvas id="smWaveformCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- ===== 文件进度 ===== -->
+                <div class="file-progress-wrap" id="fileProgressWrap">
+                    <div class="file-progress-row">
+                        <span style="font-size:12px;color:#008CFF;font-weight:500;">⏳ 发送中</span>
+                        <span id="fileNameDisplay" style="font-size:11px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">file.bin</span>
+                        <div style="flex:1;"></div>
+                        <button id="smStopFileBtn">停止</button>
+                    </div>
+                    <div class="file-progress-row">
+                        <div class="file-progress-bar-bg">
+                            <div class="file-progress-bar-fill" id="progressFill"></div>
+                        </div>
+                        <span class="file-progress-text" id="progressPercent">0%</span>
+                    </div>
+                </div>
+
+                <!-- ===== 发送区 ===== -->
+                <div class="sm-send-section">
+                    <div class="sm-section-header">
+                        <span class="sm-section-title">📤 发送区</span>
+                        <div class="sm-tabs">
+                            <button class="sm-tab sm-send-tab active" data-send-tab="single">单条</button>
+                            <button class="sm-tab sm-send-tab" data-send-tab="multi">多条</button>
+                        </div>
+                    </div>
+
+                    <!-- 单条 -->
+                    <div class="sm-send-content active" id="smSendSingleView">
+                        <div class="sm-single-body">
+                            <textarea id="smSendInput" placeholder="输入要发送的内容… (Enter 发送)"></textarea>
+                            <div class="sm-single-buttons">
+                                <button class="sm-btn-primary" id="smSendBtn">发送</button>
+                                <button class="sm-btn-secondary" id="smClearSendBtn">清除</button>
+                            </div>
+                        </div>
+                        <div class="sm-single-actions">
+                            <label class="sm-checkbox-label">
+                                <input type="checkbox" id="smHexSend" /> HEX
+                            </label>
+                            <label class="sm-checkbox-label">
+                                <input type="checkbox" id="smSendNewLine" checked /> 换行
+                            </label>
+                            <span class="sm-auto-send-group">
+                                <label class="sm-checkbox-label">
+                                    <input type="checkbox" id="smAutoSend" /> 定时发送
+                                </label>
+                                <input type="number" id="smAutoSendInterval" value="1000" /> ms
+                            </span>
+                            <span id="selectedFileName" style="font-size:11px;color:#666;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;margin-left:auto;">未选择</span>
+                            <button class="sm-tool-btn" id="smOpenFileBtn">📂 打开</button>
+                            <button class="sm-tool-btn" id="smSendFileBtn">📤 文件</button>
+                        </div>
+                    </div>
+
+                    <!-- 多条 -->
+                    <div class="sm-send-content" id="smSendMultiView">
+                        <div class="sm-multi-grid" id="multiGrid">
+                            <!-- 动态生成 -->
+                        </div>
+                        <div class="sm-send-options sm-send-options-bordered">
+                            <label class="sm-checkbox-label">
+                                <input type="checkbox" id="smHexSend2" /> HEX
+                            </label>
+                            <label class="sm-checkbox-label">
+                                <input type="checkbox" id="smSendNewLine2" checked /> 换行
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 底部状态栏 ===== -->
+                <div class="sm-footer">
+                    <div class="sm-footer-status">
+                        <span id="smStatusIcon" class="sm-status-icon sm-status-disconnected"></span>
+                        <span id="smStatusText">未连接</span>
+                    </div>
+                    <div class="sm-footer-stats">
+                        <span>RX <b id="rxCount">0</b></span>
+                        <span>TX <b id="txCount">0</b></span>
+                    </div>
+                </div>
+                <!-- 隐藏 file input -->
+                <input type="file" id="fileInput" style="display:none;" />
+            </div>
+        </div>
+        <div class="load-target" style="display: none;"></div>
+    </div>
+    <section class="container" id="prsBox" style="display: none;">
+        <i type="button" class="proClose">&times;</i>
+        <div class="progress">
+            <span id="prsSytle" class="blue"><span id="prsNum">0%</span></span>
+        </div>
+        <p class="BurnInfo" style="text-align: center;
+            color: #337ab7;
+            font-size: 2rem;
+            position: relative;
+            font-weight: bold;">固件正在烧写中，请稍等。。。</p>
+    </section>
+    <div><input type="file" id="load" style="display: none;" /> </div>
+    <div><input type="file" multiple="multiple" id="loadPy" style="display: none;" /> </div>
+    <div class="renameFileMod"> <input class="fileNameInput" type="text" value="" placeholder="请输入文件名">
+        <div class="renameFileBtn" id="renameFileY">确定</div>
+        <div class="renameFileBtn renameFile_no">取消</div>
+    </div>
+    <div id="initBlock_02" style="display: none;"></div>
+    <!-- <div slot="monitorModule"></div> -->
+    <div slot="onlineResourceModule"></div>
+    <div slot="subWorksModule"></div>
+    <div slot="workPreviewModule"></div>
+    <div slot="workCorrectModule"></div>
+    <div slot="selectBoard"></div>
+    <div slot="projectSave"></div>
+    <div slot="settingModal"></div>
+    <div slot="loginModal"></div>
+    <div slot="telLogModal"></div>
+    <div slot="cutKeyList"></div>
+    <div slot="opitionModule"></div>
+    <div slot="noticeModal"></div>
+    <div slot="right_bottom_memu"></div>
+    <div slot="checkPhoneModal"></div>
+    <div slot="speechConversionModule"></div>
+    <div class="ai-assistant-icon" onclick="alert('请切换到编程模式体验AI编程助手')"><img src="../blockly/static/img/aiEditor.png"></div>
+
+    <script>
+        if (typeof module === 'object') {
+            window.module = module;
+            module = undefined;
+        }
+    </script>
+    <script src="../../web/ace/src-noconflict/ace.js" type="application/javascript" charset="utf-8"></script>
+    <script src="../../web/ace/src-noconflict/ext-language_tools.js" type="application/javascript" charset="utf-8">
+    </script>
+    <script src="../blockly/static/js/jquery-2.1.4.min.js" type="application/javascript"></script>
+
+    <script src="../blockly/static/js/forge.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/FileSaver.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/vex.combined.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/encoding.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/mustache.min.js" type="application/javascript"></script>
+    <script src="../blockly/static/js/bootstrap.min.js" type="application/javascript"></script>
+    <script src="../blockly/blockly_compressed.js"></script>
+    <script src="../blockly/blocks_compressed.js"></script>
+    <script src="../blockly/Arduino_compressed.js"></script>
+    <script src="ext_blocks/control.js"></script>
+
+    <script src="haodabit_blocks/blocks/pins.js"></script>
+    <script src="haodabit_blocks/generators/pins.js"></script>
+    <script src="haodabit_blocks/blocks/serial.js"></script>
+    <script src="haodabit_blocks/generators/serial.js"></script>
+    <script src="haodabit_blocks/blocks/softserial.js"></script>
+    <script src="haodabit_blocks/generators/softserial.js"></script>
+    <script src="haodabit_blocks/blocks/twen_asr.js"></script>
+    <script src="haodabit_blocks/generators/twen_asr.js"></script>
+    <script src="haodabit_blocks/blocks/iot.js"></script>
+    <script src="haodabit_blocks/generators/iot.js"></script>
+    <script src="haodabit_blocks/blocks/asr_jiaxing.js"></script>
+    <script src="haodabit_blocks/generators/asr_jiaxing.js"></script>
+    <script src="haodabit_blocks/blocks/asr_event.js"></script>
+    <script src="haodabit_blocks/generators/asr_event.js"></script>
+    <script src="haodabit_blocks/blocks/asr_pro.js"></script>
+    <script src="haodabit_blocks/generators/asr_pro.js"></script>
+
+    <script src="../blockly/msg/js/zh-hans.js"></script>
+    <script src="../blockly/static/js/ResizeSensor.js"></script>
+    <script src="../blockly/static/js/ElementQueries.js"></script>
+    <script src="../blockly/static/js/rightmenu.js"></script>
+    <script src="../../web/board-common.js" type="application/javascript"></script>
+    <script src="../blockly/monitor/serial_monitor.js" type="application/javascript"></script>
+    <script src="../blockly/layout/layout_manager_local.js" type="application/javascript"></script>
+    <script src="Arduino-main_e.js" type="application/javascript"></script>
+    <!-- 测试环境 -->
+    <!--    <script src="../../../ext_blocks/innerLib/wulink_python/myblock.js" type="application/javascript"></script>-->
+    <script src="../../../ext_blocks/innerLib/wulink_python/company_block.js" type="application/javascript"></script>
+    <!-- 生产环境 -->
+    <!-- <script src="../../../../ext_blocks/innerLib/wulink_python/myblock.js" type="application/javascript"></script>
+    <script src="../../../../ext_blocks/innerLib/wulink_python/company_block.js" type="application/javascript"></script> -->
+    <script src="../../web/static/js/saveSvgAsPng.js" type="application/javascript"></script>
+    <script src="../../web/static/js/jquery.ba-resize.min.js"></script>
+    <script>
+        vex.defaultOptions.className = 'vex-theme-wireframe';
+    </script>
+    <script>moduleLoad("../blockly/templates/PublicModule.html");</script>
+    <script>
+        // Call the web_editor function to start the editor running.
+        web_editor({
+            'translate': {
+                'code_snippets': {
+                    'title': '代码片段',
+                    'description': "代码片段是在自己的程序中重用的一小段代码。是微小的python程序中最为常用的小段代码。",
+                    'instructions': "选择下面的代码片段，或者输入代码片段的触发器，然后点击TAB键。",
+                    'trigger_heading': '名称',
+                    'description_heading': '描述',
+                    'docs': '创建注释来描述代码',
+                    'wh': '需要创建循环代码',
+                    'with': '使用想要使用的对象来执行一些操作。',
+                    'cl': '创建一个新类，可以定义新对象以及其属性。',
+                    'def': '定义一个函数，可设置需要的参数，并可选地添加一个描述。',
+                    'if': '判定某些条件是真的，那就执行代码。',
+                    'ei': '判定其他条件是真的，那就执行代码。',
+                    'el': '如果是其他的情况，那就执行这里的代码。',
+                    'for': '遍历所有的内容，当然可以对相应的内容做些操作。',
+                    'try': '尝试执行代码，并捕获代码发生的异常或错误。'
+                },
+                'share': {
+                    'title': '分享代码',
+                    'instructions': '使用密码和可选提示(帮助您记住密码)，以安全地创建一个链接，以便与他人共享代码。',
+                    'passphrase': '密码: ',
+                    'hint': '密码提示: ',
+                    'button': '创建链接',
+                    'description': '这个URL指向您的代码:',
+                    'shortener': '这是您的短链接:'
+                },
+                'decrypt': {
+                    'title': '解密源代码',
+                    'instructions': '输入密码来解密源代码。',
+                    'passphrase': '密码: ',
+                    'button': '解密'
+                },
+                'addnew': {
+                    'title': '添加新设备',
+                    'instructions': '序列号在产品标签上格式如：60-01-94-5B-1C-C8',
+                    'mac': '序列号: ',
+                    'button': '添加'
+                },
+                'alerts': {
+                    'download': '建议使用使用Firefox或Chrome，Safari中将被下载为一个未命名的文件。请将其重命名为以.hex结尾的文件',
+                    'save': '建议使用使用Firefox或Chrome，Safari中将被下载为一个未命名的文件。请将其重命名为以.py结尾的文件',
+                    'length': '代码长度过长，已超过内存限制',
+                    'snippets': '当启用了"可视化编辑"时，"代码片段"就会被禁用'
+                },
+                'confirms': {
+                    'quit': "有未保存的代码，确定要退出？",
+                    'blocks': "有未保存的代码，使用“可视化编辑”会改变代码，可能会造成代码丢失。你想继续吗？"
+                },
+                'code': {
+                    'start': "# 在这里添加Python代码\n" +
+                        "from microbit import *\n\n\n" +
+                        "while True:\n" +
+                        "    display.scroll('Hello, haohaodada!')\n" +
+                        "    display.show(Image.HEART)\n" +
+                        "    sleep(2000)\n\n" +
+                        "Image.HEART"
+                },
+                'drop': {
+                    'python': '从Python文件中提取',
+                    'hex': '从hex文件中提取'
+                },
+                'messagebar': {
+                    'title': '这个编辑器已经过时',
+                    'link': '点击这里',
+
+                    'instructions': '打开最新版本',
+                    'close': '关闭'
+                },
+                'load': {
+                    'title': '加载脚本或hex文件',
+                    'instructions': '拖拽并打开hex文件或py文件',
+                    'submit': '加载',
+                    'toggle-drop': '或拖拽一个文件',
+                    'toggle-file': '或选择一个文件'
+                }
+            },
+            'flags': {
+                'blocks': true,
+                'snippets': true,
+                'share': true
+            },
+        });
+    </script>
+    <xml id="blockly-toolbox" style="display: none">
+        <category colour="300" name="配置模式">
+            <block type="asr_easystart_setup">
+                <field name="PIN0">0</field>
+                <field name="STATE0">input</field>
+                <field name="PIN1">1</field>
+                <field name="STATE1">input</field>
+                <field name="PIN2">2</field>
+                <field name="STATE2">input</field>
+                <field name="PIN3">3</field>
+                <field name="STATE3">input</field>
+                <field name="PIN4">4</field>
+                <field name="STATE4">input</field>
+                <field name="PIN5">5</field>
+                <field name="STATE5">input</field>
+                <field name="PIN6">6</field>
+                <field name="STATE6">input</field>
+                <field name="PIN7">13</field>
+                <field name="STATE7">input</field>
+                <field name="PIN8">14</field>
+                <field name="STATE8">input</field>
+                <field name="PIN9">20</field>
+                <field name="STATE9">input</field>
+            </block>
+            <block type="asr_volume_settings"></block>
+            <block type="asr_easystart_wakeup"></block>
+            <block type="asr_easystart_recognize"></block>
+            <block type="asr_easystart_io_int"></block>
+            <block type="asr_easystart_serial_rec"></block>
+        </category>
+
+    </xml>
+    <script>
+        if (company_block != null) {
+            // $('#otherLib').append(company_block);
+        }
+        // if (myblock != null) {
+        //  $('#otherLib').append(myblock);
+        // }
+    </script>
+    <div id="firmware" style="display: none;">:020000040000FA :1000000000400020ED530100295401002B54010051 ::::::::::::::::::::::::::::::::::::::::::: :04000005000153EDB6 :00000001FF
+    </div>
+    <script>
+        if (typeof module === 'object') {
+            window.module = module;
+            module = undefined;
+        }
+        $(function() {
+            //$("#command-blockly").click();
+            //var blockly = $('#blockly');
+
+            $("#blockly").height($("#blockly").parent().height());
+            //$("#blockly").width("20%");
+            $('.flex1').resize(function() {
+                $("#blockly").css('height', '100%');
+            });
+            $("#command-blockly").click();
+            // $("#tuxing-couldsave").click();
+
+            // 加载初始程序结构
+            var xml = Blockly.Xml.textToDom('<xml xmlns="http://www.w3.org/1999/xhtml"><block type="asr_easystart_setup" id=",vvfBQ;N;Bh5eh})1TpC" x="0" y="0"><field name="VOICE_SET">小蝶-清新女声</field><field name="vol">10</field><field name="speed">10</field><field name="WELCOME">欢迎使用语音助手，用天问五幺唤醒我。</field><field name="SLEEP">我退下了，用天问五幺唤醒我</field><field name="play_vol">7</field><field name="mode">1</field><field name="second">15</field><field name="PIN0">0</field><field name="STATE0">0</field><field name="PIN1">1</field><field name="STATE1">0</field><field name="PIN2">2</field><field name="STATE2">0</field><field name="PIN3">3</field><field name="STATE3">0</field><field name="PIN4">4</field><field name="STATE4">input</field><field name="PIN5">5</field><field name="STATE5">input</field><field name="PIN6">6</field><field name="STATE6">input</field><field name="PIN7">13</field><field name="STATE7">input</field><field name="PIN8">14</field><field name="STATE8">input</field><field name="PIN9">20</field><field name="STATE9">input</field><field name="baud">-</field><field name="baud1">-</field><field name="TX_1">2</field><field name="RX_1">3</field><field name="baud2">-</field><field name="TX_2">5</field><field name="RX_2">6</field></block><block type="asr_easystart_wakeup" id="]L/LZ-NG2nmX9maC51.s" x="0" y="503"><field name="ASR">天问五幺</field><field name="IO">-</field><field name="IO_mode">-</field><field name="IO_status">-</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">我在呢</field><next><block type="asr_easystart_recognize" id="K~3hZ0vj/^,q;d?Qq_r9"><field name="ASR">打开客厅灯</field><field name="IO">0</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已打开</field><next><block type="asr_easystart_recognize" id="0sOV.J!nHUHwTobg!%sf"><field name="ASR">关闭客厅灯</field><field name="IO">0</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已关闭</field><next><block type="asr_easystart_recognize" id="x08B9dN_-G+D^8;2qn)Q"><field name="ASR">打开厨房灯</field><field name="IO">1</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已打开</field><next><block type="asr_easystart_recognize" id="nXU|o~B8?cwBEdA8[2sT"><field name="ASR">关闭厨房灯</field><field name="IO">1</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已关闭</field><next><block type="asr_easystart_recognize" id="0ditzl:f{C6tNFUDlcRT"><field name="ASR">打开卧式灯</field><field name="IO">2</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已打开</field><next><block type="asr_easystart_recognize" id="E5}lNohz;$fAducxNRZ$"><field name="ASR">关闭卧式灯</field><field name="IO">2</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已关闭</field><next><block type="asr_easystart_recognize" id="S=^TacK#bSlRU5X,94[5"><field name="ASR">打开背景灯</field><field name="IO">3</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已打开</field><next><block type="asr_easystart_recognize" id=")${#fk3dze:$X~*mpknG"><field name="ASR">关闭背景灯</field><field name="IO">3</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">灯已关闭</field><next><block type="asr_easystart_recognize" id="M}(:eDK2yym/;NWO_Lk+"><field name="ASR">打开所有灯</field><field name="IO">0</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已打开</field><next><block type="asr_easystart_recognize" id="Y($seP$h2788P;x_Bw14"><field name="ASR">打开所有灯</field><field name="IO">1</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已打开</field><next><block type="asr_easystart_recognize" id="8FUvaIr/13vqscEtga#I"><field name="ASR">打开所有灯</field><field name="IO">2</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已打开</field><next><block type="asr_easystart_recognize" id="n`./:iLViupXP!(W%K2p"><field name="ASR">打开所有灯</field><field name="IO">3</field><field name="IO_mode">高电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已打开</field><next><block type="asr_easystart_recognize" id="xJ=L4WJif|OH(UP-D=P^"><field name="ASR">关闭所有灯</field><field name="IO">0</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已关闭</field><next><block type="asr_easystart_recognize" id="U|6X%%#|;BJFY(d8%:Gf"><field name="ASR">关闭所有灯</field><field name="IO">1</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已关闭</field><next><block type="asr_easystart_recognize" id="g4/VbqhDbd.|ww$(Qh2^"><field name="ASR">关闭所有灯</field><field name="IO">2</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已关闭</field><next><block type="asr_easystart_recognize" id="4.JB,G9yr;|KfQ7QEWef"><field name="ASR">关闭所有灯</field><field name="IO">3</field><field name="IO_mode">低电平</field><field name="IO_status">-------</field><field name="serial">-</field><field name="serial_bin">HEX</field><field name="NAME"></field><field name="huifu">所有灯已关闭</field></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></xml>');
+            Blockly.Xml.domToWorkspace(xml, Blockly.mainWorkspace);
+
+
+        });
+    </script>
+</body>
+
+</html>
