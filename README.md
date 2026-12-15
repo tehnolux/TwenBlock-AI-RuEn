@@ -4,6 +4,7 @@ Localization of the Chinese program twenblock into Russian.
 Tianwen Block AI 2026 поддерживает ASRPRO, APM32F103, TW32F003, ESP32C3, C51, STC12, STC15, STC8, STC32G12K, STC32G144K, CH32V003, CH32V103, Tianwen Vision и другие аппаратные чипы. В будущем она будет поддерживать больше типов чипов, программирование в автономных средах и программирование с использованием искусственного интеллекта — это позволит быстро завершить разработку проекта. Версия подходит для Windows 7 и выше, а также для 32‑битных и 64‑битных операционных систем.
 
 Скачать программу можно по ссылкам
+
 https://drive.google.com/file/d/1j9sc1b6IW1iR2B7MuSE9mij4BpVSJQJD/view?usp=sharing
 http://twen51.com/video/new/zipfiles/aisoftware_download/twenBlock_AI_2026_1207.zip
 
