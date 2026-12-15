@@ -95,7 +95,7 @@
 
 ### Статус проверки
 
-В Chromium проверены переключение и сохранение языка, два примера Blockly и карточки расширений. Проверены синтаксис английских файлов JavaScript и структура изменённого EXE. Полный запуск в Windows, сборка проектов, синтез речи и работа с физической платой не проверялись. Для ST7789 проверены 203 блока в 11 вариантах библиотеки, включая 109 уникальных типов. Для версии 4.4 проверена неизменность байткода модуля завершения работы.
+Проверены синтаксис английских файлов JavaScript и структура изменённого EXE. Полный запуск в Windows, сборка проектов, синтез речи и работа с физической платой не проверялись. Для ST7789 проверены 203 блока в 11 вариантах библиотеки, включая 109 уникальных типов. Для версии 4.4 проверена неизменность байткода модуля завершения работы.
 
 [К началу](#ru) · [English](#en) · [Контрольная сумма](#sha-256)
 
@@ -194,28 +194,12 @@ Close TwenBlock. Restore the application folder from your backup to recover the 
 
 ### Test coverage
 
-Chromium checks covered language switching and persistence, two Blockly examples and the extension catalog. The English JavaScript files passed syntax checks, and the modified EXE structure was verified. Full Windows operation, project builds, speech synthesis and physical board operation remain untested. ST7789 checks covered 203 blocks across 11 variants, including 109 distinct block types. The shutdown module’s bytecode was verified to be unchanged in 4.4.
+The English JavaScript files passed syntax checks, and the modified EXE structure was verified. Full Windows operation, project builds, speech synthesis and physical board operation remain untested. ST7789 checks covered 203 blocks across 11 variants, including 109 distinct block types. The shutdown module’s bytecode was verified to be unchanged in 4.4.
 
 [Back to English](#en) · [Русский](#ru) · [Checksum](#sha-256)
 
 ---
 
 ## SHA-256
-
-Контрольные суммы относятся только к двум архивам перевода 4.4. Для проверки выполните в PowerShell команду для скачанного файла и сравните результат с таблицей.
-
-These checksums apply only to the two 4.4 language pack archives. Run the command for your download in PowerShell and compare the result with the table.
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\TwenBlock_AI_0.2.12_RU_EN_4.4_FULL.zip
-Get-FileHash -Algorithm SHA256 .\TwenBlock_RU_EN_4.4_Exit.zip
-```
-
-| Архив / Archive | SHA-256 |
-| --- | --- |
-| `TwenBlock_AI_0.2.12_RU_EN_4.4_FULL.zip` | `d3d3f14da97a3a438191a9ae34b0306aac9784d66f0607adf380c48fc32d343a` |
-| `TwenBlock_RU_EN_4.4_Exit.zip` | `f2cc54bec9c4fbdbd2bf39f075f007b021d5047de2dba05692eb67dbc237459d` |
-
-Контрольные суммы отдельных файлов находятся в `SHA256SUMS.txt` внутри архива.
 
 The archive includes per-file checksums in `SHA256SUMS.txt`.
