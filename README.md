@@ -24,8 +24,6 @@
 | Параметр | Значение |
 | --- | --- |
 | Требуемая версия TwenBlock AI | 0.2.12 от 7 декабря 2026 года |
-| Полный пакет перевода | `TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip` |
-| Обновление с 4.4 | `TwenBlock_RU_EN_4.5_Patch.zip` |
 | Файл запуска | `twenblock_RU_EN.exe` |
 | Язык при первом запуске | Русский |
 
@@ -134,8 +132,6 @@ Supported platforms include ASRPRO, APM32F103, TW32F003, ESP32C3, C51, STC12, ST
 | Item | Value |
 | --- | --- |
 | Required TwenBlock AI version | 0.2.12, December 7, 2026 |
-| Full language pack | `TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip` |
-| Patch for 4.4 | `TwenBlock_RU_EN_4.5_Patch.zip` |
 | Launcher | `twenblock_RU_EN.exe` |
 | First launch | Russian |
 
@@ -227,17 +223,3 @@ Earlier checks covered language switching and persistence, two Blockly examples,
 Контрольные суммы относятся только к двум архивам перевода 4.5. Для проверки выполните в PowerShell команду для скачанного файла и сравните результат с таблицей.
 
 These checksums apply only to the two 4.5 language pack archives. Run the command for your download in PowerShell and compare the result with the table.
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip
-Get-FileHash -Algorithm SHA256 .\TwenBlock_RU_EN_4.5_Patch.zip
-```
-
-| Архив / Archive | SHA-256 |
-| --- | --- |
-| `TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip` | `1f61353ace8d2d83dd70c8c5c3973885f67bea27102562363a28b2356ec49d46` |
-| `TwenBlock_RU_EN_4.5_Patch.zip` | `73e8106ce2a16ad96f0e2f25a1c7495aab22e73fab2a791865013324fa7bf62b` |
-
-Контрольные суммы отдельных файлов находятся в `SHA256SUMS.txt` внутри архива.
-
-The archive includes per-file checksums in `SHA256SUMS.txt`.
