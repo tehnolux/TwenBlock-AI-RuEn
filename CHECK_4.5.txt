@@ -1,0 +1,67 @@
+﻿RU/EN 4.5 • Проверка / Verification
+Исходный дистрибутив / Source package: twenBlock_AI_2026_1207.zip
+SHA-256: bd28bcfa788ac5a97584cf9fc563d2bf3f52dc0cfb9400c11a76a6634f92b1cc
+Проверены файлы из установщика / Installer files scanned: 24 284
+Вложенные ZIP-контейнеры и записи / Embedded ZIP containers and entries: 119 / 3 661
+Записи PYZ в каждом из двух проверенных EXE / PYZ records per executable: 2 232
+Файлы с ключом в установке до исправления / Affected installed files before patch: 17
+Файлы с ключом в комплекте перевода до исправления / Affected files in 4.4: 51
+После исправления в комплекте / Remaining key and endpoint matches in 4.5: 0
+Проверка JavaScript и кнопки создания полной ссылки / Syntax and direct link tests: 51 / 51
+Сеть при тестах кнопки / Network requests during button tests: 0
+
+Проверка ограничена искомым ключом, форматом ключей Google и адресом устаревшего сервиса. Обработчики кнопки проверены в Chromium на тестовых данных с имитацией редактора. Полноценный запуск в Windows и на оборудовании не проверялся.
+Checks targeted the reported key, Google key patterns and the retired endpoint. Button handlers were tested in Chromium with mock editor data. Full Windows operation and physical hardware remain untested.
+
+Изменённые скрипты / Updated scripts
+ORIGINAL/app/dist/ESP32C3/python-main.js
+ORIGINAL/app/dist/Vision/python-main.js
+ORIGINAL/app/dist/apm32f103/Arduino-main.js
+ORIGINAL/app/dist/apm32f407/Arduino-main.js
+ORIGINAL/app/dist/asrpro/Arduino-main.js
+ORIGINAL/app/dist/asrpro/Arduino-main_e.js
+ORIGINAL/app/dist/c51/Arduino-main.js
+ORIGINAL/app/dist/ch32v003/Arduino-main.js
+ORIGINAL/app/dist/ch32v103/Arduino-main.js
+ORIGINAL/app/dist/lib_view/lib-main.js
+ORIGINAL/app/dist/lib_view/lib-main_python.js
+ORIGINAL/app/dist/stc12/Arduino-main.js
+ORIGINAL/app/dist/stc15/Arduino-main.js
+ORIGINAL/app/dist/stc32g/Arduino-main.js
+ORIGINAL/app/dist/stc32g144k/Arduino-main.js
+ORIGINAL/app/dist/stc8/Arduino-main.js
+ORIGINAL/app/dist/tw32f003/Arduino-main.js
+RU_EN/app/dist/ESP32C3/python-main.en.js
+RU_EN/app/dist/ESP32C3/python-main.js
+RU_EN/app/dist/Vision/python-main.en.js
+RU_EN/app/dist/Vision/python-main.js
+RU_EN/app/dist/apm32f103/Arduino-main.en.js
+RU_EN/app/dist/apm32f103/Arduino-main.js
+RU_EN/app/dist/apm32f407/Arduino-main.en.js
+RU_EN/app/dist/apm32f407/Arduino-main.js
+RU_EN/app/dist/asrpro/Arduino-main.en.js
+RU_EN/app/dist/asrpro/Arduino-main.js
+RU_EN/app/dist/asrpro/Arduino-main_e.en.js
+RU_EN/app/dist/asrpro/Arduino-main_e.js
+RU_EN/app/dist/c51/Arduino-main.en.js
+RU_EN/app/dist/c51/Arduino-main.js
+RU_EN/app/dist/ch32v003/Arduino-main.en.js
+RU_EN/app/dist/ch32v003/Arduino-main.js
+RU_EN/app/dist/ch32v103/Arduino-main.en.js
+RU_EN/app/dist/ch32v103/Arduino-main.js
+RU_EN/app/dist/lib_view/lib-main.en.js
+RU_EN/app/dist/lib_view/lib-main.js
+RU_EN/app/dist/lib_view/lib-main_python.en.js
+RU_EN/app/dist/lib_view/lib-main_python.js
+RU_EN/app/dist/stc12/Arduino-main.en.js
+RU_EN/app/dist/stc12/Arduino-main.js
+RU_EN/app/dist/stc15/Arduino-main.en.js
+RU_EN/app/dist/stc15/Arduino-main.js
+RU_EN/app/dist/stc32g/Arduino-main.en.js
+RU_EN/app/dist/stc32g/Arduino-main.js
+RU_EN/app/dist/stc32g144k/Arduino-main.en.js
+RU_EN/app/dist/stc32g144k/Arduino-main.js
+RU_EN/app/dist/stc8/Arduino-main.en.js
+RU_EN/app/dist/stc8/Arduino-main.js
+RU_EN/app/dist/tw32f003/Arduino-main.en.js
+RU_EN/app/dist/tw32f003/Arduino-main.js

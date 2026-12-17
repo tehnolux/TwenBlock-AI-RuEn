@@ -1,4 +1,18 @@
-﻿TwenBlock AI 0.2.12 • RU/EN 4.4
+﻿For board training and Russian audio replies, see Speech/README_EN.txt.
+
+TwenBlock AI 0.2.12 • RU/EN 4.6
+Расширения → Создать с ИИ. Переведены выбор ядра МК, пустая панель блоков, роли файлов, сообщения чата, проверки формы и сообщения об ошибках. Исправлено отображение Tianwen Vision. Язык ответов ИИ и данные пользователя не меняются. В заголовке программы остаётся RU/EN 4.0.
+Проверено в Chromium с имитацией связи с приложением. Работа с сервером ИИ и запуск в Windows не проверялись.
+Extensions → Create with AI. Updated the MCU selector, empty toolbox, file roles, chat labels, validation and error messages. Fixed the Tianwen Vision label. AI replies and user data remain unchanged. The title still shows RU/EN 4.0. Tested in Chromium with a simulated application bridge. Windows and live AI service operation remain untested.
+
+TwenBlock AI 0.2.12 • RU/EN 4.5
+Removed the exposed Google key, the obsolete link shortening request and its response handler. Direct links are still built locally. The fix covers 34 RU_EN scripts and 17 ORIGINAL copies. ORIGINAL restores the original interface with this fix. The EXE title remains RU/EN 4.0.
+
+Upgrading from 4.4. Save your project and close TwenBlock. Extract to a new folder. Merge RU_EN/app into the installed app directory next to twenblock_RU_EN.exe and replace matching files. Keep ORIGINAL separate from the localized installation. For a distribution tree, update both corresponding folders. Prefer the full 4.5 package for publication.
+
+Older archives and commits may still contain the key. This update does not revoke the key or rewrite Git history. Keep older backups out of new releases.
+
+TwenBlock AI 0.2.12 • RU/EN 4.4
 При выходе в обоих языковых режимах отображается «Завершение работы… / Closing…». Заголовок главного окна остаётся RU/EN 4.0. Изменена только одна строка в twenblock_RU_EN.exe. Проверены структура файла и неизменность байткода. Запуск приложения в Windows не проверялся.
 The closing screen shows “Завершение работы… / Closing…” in both modes. The main window title remains RU/EN 4.0. Only one text string in twenblock_RU_EN.exe changed. The archive structure and unchanged bytecode were verified. Windows operation remains untested.
 
@@ -27,4 +41,4 @@ The default language is Russian. Choose Ещё → Язык / EN → English. Sa
 
 The language setting affects the interface. It leaves project data, firmware and speech recognition unchanged. The Russian speech helper retains Russian sample phrases. Choose Keep current files when opening an ASRPRO example to preserve existing model files.
 
-Some English text is machine translated. Native dialogs, external services and custom extensions may use other languages. To roll back, close the application and restore your backup.
+Some English text is machine translated. Native dialogs, external services and custom extensions may use other languages. Selected interface components were tested in Chromium. Windows and device operation have not been verified. To roll back, close the application and restore your backup.

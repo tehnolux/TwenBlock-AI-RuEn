@@ -1,4 +1,4 @@
-# TwenBlock AI 2026 · RU/EN 4.4
+# TwenBlock AI 2026 · RU/EN 4.5
 
 [Русский](#ru) · [English](#en) · [SHA-256](#sha-256)
 
@@ -19,12 +19,13 @@
 
 ### Двуязычный интерфейс RU/EN
 
-**RU/EN 4.4** — неофициальное обновление интерфейса для установленной программы. Если вы устанавливаете TwenBlock впервые, сначала скачайте программу по одной из ссылок выше. Для перевода используйте отдельный архив из таблицы.
+**RU/EN 4.5** — неофициальное обновление интерфейса для установленной программы. Если вы устанавливаете TwenBlock впервые, сначала скачайте программу по одной из ссылок выше. Затем установите полный пакет перевода. Если у вас уже есть RU/EN 4.4, достаточно обновления.
 
 | Параметр | Значение |
 | --- | --- |
 | Требуемая версия TwenBlock AI | 0.2.12 от 7 декабря 2026 года |
-| Полный пакет перевода | `TwenBlock_AI_0.2.12_RU_EN_4.4_FULL.zip` |
+| Полный пакет перевода | `TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip` |
+| Обновление с 4.4 | `TwenBlock_RU_EN_4.5_Patch.zip` |
 | Файл запуска | `twenblock_RU_EN.exe` |
 | Язык при первом запуске | Русский |
 
@@ -32,6 +33,7 @@
 
 | Версия | Изменения |
 | --- | --- |
+| **4.5** | Удалены встроенный ключ Google API и запрос к Google URL Shortener. Полная ссылка на проект формируется локально. |
 | **4.4** | При закрытии в обоих языковых режимах отображается «Завершение работы… / Closing…». |
 | **4.3** | Переведены блоки, списки и подсказки 11 вариантов ST7789, включая ASRPRO и сенсорные экраны. Уточнены описания драйверов. |
 | **4.2** | В меню «Проект» команда сохранения меняется в зависимости от режима редактора. Теперь отображается «Сохранить (блоки)» или «Сохранить (код)». |
@@ -49,15 +51,22 @@
 
 ### Установка
 
-**Полная установка.** Полный пакет 4.4 включает все предыдущие исправления. Его можно установить поверх оригинальной версии 0.2.12 или предыдущего перевода.
+**Полная установка.** Полный пакет 4.5 включает все предыдущие исправления. Его можно установить поверх оригинальной версии 0.2.12 или предыдущего перевода.
 
 1. Сохраните проект и закройте TwenBlock. В файле `version.json` рядом с `twenblock.exe` проверьте версию программы. Совместимость с другими версиями не проверялась.
 2. Создайте резервную копию папки программы, проектов, моделей и списков фраз. Все варианты запуска используют общую папку `app`.
 3. Распакуйте полный пакет перевода в отдельную папку. Откройте в ней **`RU_EN`**.
 4. Скопируйте **`app`** и **`twenblock_RU_EN.exe`** в каталог с исходным `twenblock.exe`, например `C:\twenblock\`. Объедините папки и подтвердите замену совпадающих файлов. Сохраните папку `_internal` и остальные файлы установленной программы.
-5. Запустите **`twenblock_RU_EN.exe`**. В заголовке окна по-прежнему указано **RU/EN 4.0**. Для проверки версии 4.4 закройте программу и убедитесь, что появилось сообщение «Завершение работы… / Closing…».
+5. Запустите **`twenblock_RU_EN.exe`**. В заголовке окна по-прежнему указано **RU/EN 4.0**. Номер выпуска перевода указан в файле `UPDATE_4.5.txt` в корне архива.
 
-**Обновление с 4.3 до 4.4.** Если версия 4.3 уже установлена, достаточно архива `TwenBlock_RU_EN_4.4_Exit.zip`. Сохраните проект, закройте программу и дождитесь исчезновения окна завершения. Сделайте копию `twenblock_RU_EN.exe` и замените только этот файл его новой версией из папки `RU_EN`. Оригинальный `twenblock.exe` оставьте без изменений.
+### Обновление с 4.4 до 4.5
+
+1. Сохраните проект, закройте TwenBlock и сделайте резервную копию папки `app`.
+2. Распакуйте `TwenBlock_RU_EN_4.5_Patch.zip` в отдельную папку.
+3. Скопируйте папку `app` из `RU_EN` в каталог с `twenblock_RU_EN.exe`. Объедините папки и подтвердите замену 34 файлов JavaScript. Файл запуска остаётся прежним.
+4. Запустите программу. При создании ссылки на проект используйте полную ссылку. Автоматическое сокращение через Google отключено.
+
+> **Для публикации на GitHub** используйте полный комплект 4.5. В нём исправлены и 17 копий скриптов в `ORIGINAL`. Если вы обновляете распакованный комплект вручную, обновите обе папки — `RU_EN` и `ORIGINAL`. В старых архивах и истории Git ключ может сохраняться. Обновление не отзывает ключ и не меняет историю репозитория.
 
 ### Как сменить язык
 
@@ -89,13 +98,15 @@
 
 ### Восстановление
 
-Закройте TwenBlock. Для точного возврата к прежнему состоянию восстановите резервную копию папки программы. Для возврата к заводскому интерфейсу 0.2.12 скопируйте папку `app` из `ORIGINAL` поверх установленной `app` с заменой файлов и запустите `twenblock.exe`. Дополнительные файлы обновления останутся на диске.
+Закройте TwenBlock. Чтобы вернуть исходный интерфейс 0.2.12 и сохранить исправление 4.5, скопируйте `ORIGINAL/app` из **полного комплекта 4.5** поверх установленной папки `app` с заменой файлов. Запустите `twenblock.exe`. Дополнительные файлы перевода останутся на диске. Восстановление из старой резервной копии может вернуть ключ и устаревший запрос.
 
 **Восстановление интерфейса не возвращает перезаписанные модели.** Для них используйте отдельную резервную копию.
 
 ### Статус проверки
 
-В Chromium проверены переключение и сохранение языка, два примера Blockly и карточки расширений. Проверены синтаксис английских файлов JavaScript и структура изменённого EXE. Полный запуск в Windows, сборка проектов, синтез речи и работа с физической платой не проверялись. Для ST7789 проверены 203 блока в 11 вариантах библиотеки, включая 109 уникальных типов. Для версии 4.4 проверена неизменность байткода модуля завершения работы.
+**Проверка 4.5** описана в `CHECK_4.5.txt`. Проверены 24 284 файла из установщика и 3 661 запись в 119 вложенных ZIP-контейнерах. В обоих пакетах 4.5 не обнаружены опубликованный ключ и адрес Google URL Shortener. В Chromium все 51 обработчик создали полную ссылку на тестовых данных без сетевых запросов.
+
+В предыдущих выпусках проверены переключение и сохранение языка, два примера Blockly, каталог расширений и 203 блока в 11 вариантах ST7789. Полноценный запуск в Windows, сборка проектов, синтез речи и работа с физической платой не проверялись.
 
 [К началу](#ru) · [English](#en) · [Контрольная сумма](#sha-256)
 
@@ -118,12 +129,13 @@ Supported platforms include ASRPRO, APM32F103, TW32F003, ESP32C3, C51, STC12, ST
 
 ### Bilingual RU/EN interface
 
-**RU/EN 4.4** is an unofficial interface update for an existing installation. If you are new to TwenBlock, first install the application from either link above. Then use the separate language pack listed below.
+**RU/EN 4.5** is an unofficial interface update for an existing installation. If you are new to TwenBlock, first install the application from either link above. Then install the full language pack. If you already have RU/EN 4.4, use the smaller patch.
 
 | Item | Value |
 | --- | --- |
 | Required TwenBlock AI version | 0.2.12, December 7, 2026 |
-| Full language pack | `TwenBlock_AI_0.2.12_RU_EN_4.4_FULL.zip` |
+| Full language pack | `TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip` |
+| Patch for 4.4 | `TwenBlock_RU_EN_4.5_Patch.zip` |
 | Launcher | `twenblock_RU_EN.exe` |
 | First launch | Russian |
 
@@ -131,6 +143,7 @@ Supported platforms include ASRPRO, APM32F103, TW32F003, ESP32C3, C51, STC12, ST
 
 | Version | Changes |
 | --- | --- |
+| **4.5** | Removed the embedded Google API key and the request to Google URL Shortener. The editor still generates the full project link locally. |
 | **4.4** | The closing screen displays “Завершение работы… / Closing…” in both language modes. |
 | **4.3** | Translated blocks, dropdowns and tooltips for 11 ST7789 variants, including ASRPRO and touch panels. Updated driver descriptions. |
 | **4.2** | The Project menu now shows “Save (blocks)” or “Save (code)” depending on the active editor. |
@@ -148,15 +161,22 @@ Supported platforms include ASRPRO, APM32F103, TW32F003, ESP32C3, C51, STC12, ST
 
 ### Installation
 
-**Full installation.** The full 4.4 package includes all earlier fixes. Install it over the original 0.2.12 application or an earlier translation.
+**Full installation.** The full 4.5 package includes all earlier fixes. Install it over the original 0.2.12 application or an earlier translation.
 
 1. Save your project and close TwenBlock. Check `version.json` next to `twenblock.exe` for the installed version. Compatibility with other versions has not been tested.
 2. Back up the application folder, projects, models and phrase lists. All launchers share the same `app` folder.
 3. Extract the full language pack to a separate directory and open **`RU_EN`**.
 4. Copy **`app`** and **`twenblock_RU_EN.exe`** into the directory containing the original `twenblock.exe`, such as `C:\twenblock\`. Merge the folders and replace matching files. Keep `_internal` and all other installed files.
-5. Start **`twenblock_RU_EN.exe`**. The title still shows **RU/EN 4.0**. To verify the 4.4 update, close the application and look for “Завершение работы… / Closing…”.
+5. Start **`twenblock_RU_EN.exe`**. The window title still shows **RU/EN 4.0**. See `UPDATE_4.5.txt` at the root of the archive for the language pack version.
 
-**Updating from 4.3 to 4.4.** If you already have 4.3, use `TwenBlock_RU_EN_4.4_Exit.zip`. Save your project, close TwenBlock and wait for the closing window to disappear. Back up `twenblock_RU_EN.exe` and replace only that file with the copy from `RU_EN`. Keep the original `twenblock.exe` unchanged.
+### Updating from 4.4 to 4.5
+
+1. Save your project, close TwenBlock and back up the `app` folder.
+2. Extract `TwenBlock_RU_EN_4.5_Patch.zip` to a separate folder.
+3. Copy the `app` folder from `RU_EN` into the directory containing `twenblock_RU_EN.exe`. Merge the folders and replace the 34 matching JavaScript files. Keep the existing launcher.
+4. Start TwenBlock. When sharing a project, use the full link. Automatic shortening through Google is disabled.
+
+> **For GitHub releases**, use the full 4.5 package. It also includes 17 corrected script copies in `ORIGINAL`. If you patch an unpacked distribution manually, update both `RU_EN` and `ORIGINAL`. Older archives and Git history may still contain the key. This update does not revoke the key or rewrite repository history.
 
 ### Switching languages
 
@@ -188,13 +208,15 @@ The interface language does not change the firmware or speech model. The editor 
 
 ### Restoring a previous installation
 
-Close TwenBlock. Restore the application folder from your backup to recover the exact previous installation. To restore the original 0.2.12 interface, merge `ORIGINAL/app` into the installed `app` folder, replace matching files and launch `twenblock.exe`. Additional update files will remain on disk.
+Close TwenBlock. To restore the original 0.2.12 interface while keeping the 4.5 fix, merge `ORIGINAL/app` from the **full 4.5 package** into the installed `app` folder. Replace matching files and launch `twenblock.exe`. Additional language pack files will remain on disk. Restoring an older backup may reintroduce the key and the obsolete request.
 
 **Restoring the interface does not recover overwritten models.** Restore those from a separate backup.
 
 ### Test coverage
 
-Chromium checks covered language switching and persistence, two Blockly examples and the extension catalog. The English JavaScript files passed syntax checks, and the modified EXE structure was verified. Full Windows operation, project builds, speech synthesis and physical board operation remain untested. ST7789 checks covered 203 blocks across 11 variants, including 109 distinct block types. The shutdown module’s bytecode was verified to be unchanged in 4.4.
+**Verification for 4.5** is documented in `CHECK_4.5.txt`. The scan covered 24,284 installer files and 3,661 entries in 119 embedded ZIP containers. Neither 4.5 package contained the reported key or the Google URL Shortener endpoint. All 51 link handlers generated a full link in Chromium using mock editor data without making a network request.
+
+Earlier checks covered language switching and persistence, two Blockly examples, the extension catalog and 203 blocks across 11 ST7789 variants. Full Windows operation, project builds, speech synthesis and physical board operation remain untested.
 
 [Back to English](#en) · [Русский](#ru) · [Checksum](#sha-256)
 
@@ -202,19 +224,19 @@ Chromium checks covered language switching and persistence, two Blockly examples
 
 ## SHA-256
 
-Контрольные суммы относятся только к двум архивам перевода 4.4. Для проверки выполните в PowerShell команду для скачанного файла и сравните результат с таблицей.
+Контрольные суммы относятся только к двум архивам перевода 4.5. Для проверки выполните в PowerShell команду для скачанного файла и сравните результат с таблицей.
 
-These checksums apply only to the two 4.4 language pack archives. Run the command for your download in PowerShell and compare the result with the table.
+These checksums apply only to the two 4.5 language pack archives. Run the command for your download in PowerShell and compare the result with the table.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\TwenBlock_AI_0.2.12_RU_EN_4.4_FULL.zip
-Get-FileHash -Algorithm SHA256 .\TwenBlock_RU_EN_4.4_Exit.zip
+Get-FileHash -Algorithm SHA256 .\TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip
+Get-FileHash -Algorithm SHA256 .\TwenBlock_RU_EN_4.5_Patch.zip
 ```
 
 | Архив / Archive | SHA-256 |
 | --- | --- |
-| `TwenBlock_AI_0.2.12_RU_EN_4.4_FULL.zip` | `d3d3f14da97a3a438191a9ae34b0306aac9784d66f0607adf380c48fc32d343a` |
-| `TwenBlock_RU_EN_4.4_Exit.zip` | `f2cc54bec9c4fbdbd2bf39f075f007b021d5047de2dba05692eb67dbc237459d` |
+| `TwenBlock_AI_0.2.12_RU_EN_4.5_FULL.zip` | `1f61353ace8d2d83dd70c8c5c3973885f67bea27102562363a28b2356ec49d46` |
+| `TwenBlock_RU_EN_4.5_Patch.zip` | `73e8106ce2a16ad96f0e2f25a1c7495aab22e73fab2a791865013324fa7bf62b` |
 
 Контрольные суммы отдельных файлов находятся в `SHA256SUMS.txt` внутри архива.
 
